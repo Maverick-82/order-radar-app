@@ -1846,6 +1846,42 @@ header.top::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
   .btn{font-size:14px;font-weight:700}
   .yt-h .muted,.es-h span{font-size:12.5px}
 }
+
+/* ===== v4.05 영업대상: 한 화면에 카드 한 장씩, 핵심만 크게 ===== */
+.ct-head{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface));border:1px solid var(--line);border-radius:22px;padding:22px 26px;display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;box-shadow:0 14px 34px -22px rgba(20,28,60,.3)}
+.ct-hl{display:flex;gap:14px;align-items:center}
+.ct-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 16px -10px rgba(20,28,60,.4)}
+.ct-t{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.ct-s{font-size:14px;color:var(--muted);margin-top:2px}
+.ct-big{text-align:right;display:flex;align-items:baseline;justify-content:flex-end;gap:8px}
+.ct-big b{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;background:linear-gradient(100deg,#f97316,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ct-big span{font-size:16px;font-weight:700;color:var(--ink-2)}
+.ct-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:10px;border-top:1px dashed var(--line)}
+.ct-meta b{color:var(--ink);font-weight:800}
+.ct-meta .btn{margin-left:auto}
+.ct-cats{margin:14px 0 4px}
+.ct-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px;margin-top:12px}
+.ct-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;cursor:pointer;box-shadow:0 1px 2px rgba(20,28,60,.04),0 12px 28px -22px rgba(20,28,60,.3);transition:transform .15s,box-shadow .15s,opacity .3s}
+.ct-card:hover{transform:translateY(-2px);box-shadow:0 18px 34px -20px rgba(20,28,60,.38)}
+.ct-card.due{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 14%,transparent)}
+.ct-card.done-row{opacity:0;transform:scale(.97)}
+.ct-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ct-no{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,#6366f1,#8b5cf6);flex:none}
+.ct-nm{flex:1;min-width:0;display:flex;flex-direction:column}
+.ct-nm b{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;overflow-wrap:anywhere}
+.ct-ty{font-size:12.5px;color:var(--muted)}
+.ct-why{font-size:15px;line-height:1.55;color:var(--ink-2)}
+.ct-why b{color:var(--ink);font-weight:800}
+.ct-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ct-stats>div{background:var(--surface-2);border-radius:14px;padding:10px 12px}
+.ct-stats small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.ct-stats b{display:block;white-space:nowrap;font-size:17px;font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.ct-contact{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.ct-card .outbtns{margin-top:0}
+.ct-det summary{font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.ct-more{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--surface-2)}
+.ct-more>summary{cursor:pointer;font-weight:700;font-size:14.5px}
+@media(max-width:700px){.ct-stats b{font-size:15.5px}.ct-head{grid-template-columns:1fr;padding:18px}.ct-big{justify-content:flex-start}.ct-big b{font-size:44px}.ct-list{grid-template-columns:1fr}.ct-meta .btn{margin-left:0}}
 </style>
 </head>
 <body>
@@ -1918,7 +1954,7 @@ header.top::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIkAAABACAYAAAAuw1S1AAAOZklEQVR4nO2ce5zU1XXAv+f+Zl+z7EMIMLvgg4AKiAhBMSgamsbWFyjiLsguIDQ11tpqm6YmUePqp0Y00cakNZKHymN5jAREC5IoaLVoY2M0NiiKBiywsyAuj33P43fyx+zsznt22Vl3Q3/fz2f/mHvPPffM73fmPs65d8HBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHB4eRB+tuAjLykLvYdHItlnwUyHLAIqR+MDzHvsWDoRyDaL7Y9dXA0LntZXOmvqC57qMe6Vu4/D7EejivdQHXZYydsX5Zw9bcBKVm+fwguq5I6319gpAiN8mcjgAIhqK3/BOq2kOPaSOWwpv4y92TG9LcBCagKK+vm4LJWoMxBpSi9PENRWUQguJwVvi99Rlb+v2JgOckyzWF1/XcQ+RuUvB61VSnBcDcr6m5CdeBPo39CDBwnqVFDoe87KJf0So+RSlbX39wLO1x4Dw2iRgfOs+lnBs6aZHT9IpBpWdGlzGFV/QdUe7Z1S35F3flYcjUwAa0vxQ+M8QWp9e3G1m0MaX6eK89s75ENW3bn0VA0HbEvBCkDLOAgar/Oh+XbqZFgT79WJzXqYnT9dOB8BA+qRRgJoboPo7/BdeQ/qZzgP2H9cQyMYbm2/vNgP45K9n69qo3k5d9I5eBjKWW8+wbjd90BTEmvi08gtJQFI38XU55qd2PMVmz728DnkuoTDmCF7mfeyA86y7q7u1lZdwlGbkEZmsbiT7HlERZ6fp32e3WTATKk6o1ZdRAAkSLaWytS1i/fPwS/9QMyOQiAMBQxD7Km7vyMssqpqP0AqRwkLDOCkPV9avedmVFfNKvqlyByTwYHARiC0ftZVX91j/SnoP+dxOsbimp2ppl4RK6kRhOn1Bo1uKwakPLk7TRJ3EVc2NzJk3tK0/fJuG4tuhU3uO5Kal8yVtddCzo/iZ520IOgidOX2Lexon5Ct/Snof+dJGBfBNJH054UM6ru3ITizx+cgTIuoVz1OWyZT1X5Zdjy16BvxNZLETn5Vd3vngaQ1aD/DuxI7I8RjKn7ckY9K+qHYctNcY2PoXovH3lmUl1eRW7DLODxGAdXEcS+HXq32+t/J1FJfFnZxCXjE8ose26iHdSyoPxRFnoOAbDQs4cPy+4i/uUKf8kyzcnYr/IeOdYSqj1PUF2+keqyexC9L3GUMtdk1GW0AsjtskGVkP0tFpS/So3YAFRO8FNdth7lF7H2yhnUHjgvYx/puu9N46wgMqJP9at4Yj7/bN9gVEbHynCAPM+KhLY1YiP+H4AGomTdFB1K79hCOwHuS4gAV5W/kvAS4WxW1Bdm+BIXx36U37IoatEbTa7E6wdMr4KM/b8FtjW3z2YbACE2Yuu2xmPHyRh9kUoJJW1fdfoRan2/RpneWRbSM4B3UvZp8xJLyj5JWtcW8pJvzYmdYu3TUupa+UkZBIfFlKnmsLpuTlL5oIJIS3jNE5FPMrX2gP53kr4nbrQ0p4TzPtFF+lFaDbbuRqTLSYymX5gaeTtl3VdPbaDWV4fSNYLmmGKCdltSeQ0NSQhUiEzEZmJaG2J0yKndlk3CZ+okzZsot4QJIgxVoRBg2vbynbuO8153ddhA+6ApBXhmDsMzdwyu0oKeWWHnJoaHJEPgSQIxH23S9xmyj6bXp59C1DQb0HyE5E5iQiW9XhVID1MccfS5k+gLlLS3cSNCBcqZ0PE77vgxv/5nJ6L1TeBNbK0J/fIQb8z+4PK3mPiz6WB1Y97S4wlOEpBhyWU7MOqJ2yBYaeVdpji9CVISq5+W+MGtE9s6homrFA4AH6ftI4v0mZOoIoHNLGxv406gJOVD6AVGsK4YzrS24VunvXNs5K6phx57l2Gz0weo/KYu4VtbejGwJXkDFdR3YUyRZBhJ1J4AbE9a520oIdB2WozTqX0cyE8qnx84gj/OYNHfMb/8kbQ2ZJE+2d3oS+S3b+antvIQUJKxQRaYWMLYpjG3zOK1qVvTCu71vB8OQEWhTOUp3zlJ5VcdvKrjsFMXkmkLLF9hWUPy7x1ovwaNWrSKKiWyL6WqylMPAIdjykIkbutjbN4/kpX7z+v8W+M7I7296cm6k+gycvxNrESZmW3dmXAJrrYr9n2DbWXPphQKJ9ZeiS0UwaX3sbpubEzxat+XwL41QYdK+jlecVPYdgfe3+fGlC8/MBnVG+Kk/5dZ5S1p9SFxsRo5gzUHLkoquqyhBLW+h1gPd/6FyJxOSEPWp5v2EXwX5dJs6+0JrdfxrYK3H61l1G2TkgoYXQv8eWy+SEqw9UfU+t7GVh9GxmBzVvIcqKY/CBXWN5XAkMdZWfcsKkcQnYThqoQclc3GjKps1mH0apCutZBt7mSV70kCbS+yeNRRtuzO43DhBVhtN6MSndtphtxfZbY3NVkdSVo3cynKwmzqPBEEzB/GLr2M4PHkO4aq8o9REoNniKBMRuRKlLPSdOBJWReNchoit2K4G5GZCQ6ifMCCsv/KqGeh5xASZ284P3QzOfnrWeXbQsOgzRipSQgeok9RPeR4t+xNQdacRBURm3uypa+3lOfjGfPm2a+mFKgqq8VW7wmqPx3voUHJq+LyPSnRY+QF7+/2Ie75ZatBNqWozU1R/jxVZc90z57UZM1JAs9xIdDrjGM2eeFS5hPyJ38JIsrC8p8gegfwbkolwlGU12LKVAztwelJ5Q1vovaDQHNqnfp7rJy/61iUdg8RpdrzI2z5LkLyaG6Xgccw8ijVZQ8jvb9JkLU1iRqu7ottbm8oy8fDuw/UpRWqKg8HXbyHPARDZ6N2KSGrANFGhD3s9uziC758juvkuJaHMVoPduzoKbl7WDC0jmV1O3DLVETOBT0FxYVQj2W/zg0j3kqwI8+9F39rrC7bSrR9oWc7L+kr7PNNwpiJYA8HCkH82FqP0Z00l7/B1+ICgL0ga0mTtud4EUhMy/czS/6Hpavv41/7244/ZbK3uxHGDLSRBOAyD6NW97cRKWhaz0QJ8VUAUV52z2NDb3W2ehllK48AqOGNQRU80Fud2XMSzRCF7CeG5pM+RN6PiDICYS6ACseh904StCk0hosAxKZXu5oIJ30W2G0REx3VZeQ0lXA2gMnhU/d11LeuZ5oq4wQa2mD74EqOATR7mYJynhHaNMSr7huIiYxqDaZpPDOM8kWEPBX2Bv08U1rFkYhM4waG4WcYwKBWPuRj/E3jmSHC6dgcTjbhqxerye5K7wfz2H/KbI4e2UhpboAbUCYDecBuS1mTP4+PIvaqTVdAUBjcsoaLgjk0FF/PrhN9hllzEoFDCukTZf1AgcROgq3FeIxhG4CEWN76NCMUvgLhnGO+crRxLdeKcDMwDwlnnrGwm73cVVjJzwGavHha4AkDUyIvWhRycrir+Wn+sbCCTQASZJEY/gmgzU2FPZ47DUxCQeCWZDN0s/J9Y4icZ91RGqCqZT0XEuAphcFRjnV5SPhay1puc89jA8pPxDAyStVUtdhohdgKLDrRZ5i9YJqk2Ub2IyV5qVdKCvMjDtJZJpRahmdFmBcnboB7m7x4dAt5BtYQOWmvqNA5tA9Cebx5LRck6a8GmJTO3qan+WeRTgd5yw1VLRal2KxUGAwEgC0Im4BWIFcNP2xcyziB94GuszFKoyg7gf9L12cmshdMg5ezpSubeNI4CZAD1LihXJTr6Bg0FIpRnnfnMyoU5BwgclQwR5QvNjdRqXQm2fZaysXuSs5EWUz4JRo1fCO+MxXOEWUXwr0qfFOFmG1q0zoWifL1jo9vt/mplEpaJcTfa0eiVGFxYSWLCyu4SUKdzpRjhNvcc5lv20QfmN7hnsuXC+dydw8eWQJZc5JgiA1A1vbm2aLQSuMkyu7CSn4slYTcc9lB9BkN5Ycyi5bi+RwWovIrwjDoSl5KiH+IrAkK57IFwtORwCXqTVjM7y0o4IrCCh4bVMGTRDmJKJeIsDRiV8jF/CHV4dFJlSs6xA6qja9xLRMa1zIhFF7sHuyoixkRs0nWnGTQNRxEeDpb+j4LRBIO7nTe9gvZXUO0QsyBZoHImZXWgvf575g6JZJMM62h2AtaonhlFkkzviqMJfI+hMKiYPg4g3rJRSjrEBtuDNui/4DhHW2KGjf0zZowq7sbv839uYYrUUqzqbevUCX2QpPSElkUBl1pR0ULQCAgNXHHqqNGh1AOxWLH1HX3NFl5C3wTuItmDJGz9Eq7wIepGkkw4QxbVsiqkxTP4nDbZm4FVqAD4LpG31EHDFcoblzPOUXXszOqrus2YhCJfgoqafI5is8YbreVVYTXSkua1uOV63mnxUtDx66m0V1J2stcjWvTXC89QbL+IvOv4gVRbkcSLi6cNEQv0o3Ng7opfG2jcS0TgM5DSpbVg0Ce8B8FFbwM/DjSXGy+pzUYVSL/HeFzrV4679Col4JmL1tbvOxuXsf6BJW9PAAdoU9+7XkzWadKNXQFlU4m1MUT0rV+uaC1jd80e3neCL9UuhxDyXixOwE3PAqdWd5JLeNZHLL4Nzo2BTasal7HT1vWsbQFXgMmd/S5CiDH1XU0U+HS5nUsb/GSeLquB/TZlFAwk23+8IWmVQzAXU9vKLqOQyL8FR0LWhVKgS8gsdO3KKOTNE+LVNIkwr9EFX3b+DmC8LeAH8hFmKXCYiB84V35eeFcngHIs/kDEDmCYCFcrpoYs+kJfRqWL57FYeDrTZt4yGWYLTADYbwqwzM27iNCebSbQPh8iJq4ULWwM7JhPqU9alGr+KDzTIkPoKCCVxs3MM0KUAVMsYVcI+xX5WW0YzsqhIxQp3a4rRgaYroTGiJ1CHsi5QU78baMYwYdOxcxXFtYwbKWNfzWtqgycK5CvsBelA0d2/ewmkpCrb9gtga5BeF0VfJESTya4ODg4ODg4ODg4ODg4ODg4ODg4ODg4OAwEPkjAM/rqjCoYzwAAAAASUVORK5CYII=" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.04</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.05</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
@@ -6479,21 +6515,31 @@ async function renderCoreTargets(){
   }).join('');
   const outBtns = c=>`<div class="outbtns">${OUTCOMES.map(o=>`<button class="outbtn ${o.cls}" data-o="${o.k}" data-cid="${c.customer_id}">${esc(o.label)}</button>`).join('')}</div>`;
 
-  const _poolAmt = pool.reduce((t,c)=>t+(Number(c.total_amount)||0),0);
-  const _poolDays = pool.length ? pool.reduce((t,c)=>t+(Number(c.days_since_last_order)||0),0)/pool.length : 0;
-  const ctHero = pageHero({icon:'🔥', title:'영업대상 현황', asof:`${dateLabel} · 기준: ${esc(poolLabel)} · 판매 ${CFG.minOrders}회↑`, value:num(pool.length), unit:'곳',
-    sub:`지금 연락을 검토할 만한 후보 거래처 · 이 거래처들의 과거 누적 판매 <b>${won(_poolAmt)}</b>`,
-    tiles:[
-      {k:`${cat.icon} 오늘 차례: ${esc(cat.name)}`, v:num(inCat.length), u:'곳', s:isToday?'오늘의 카테고리':'선택한 카테고리'},
-      {k:'평균 끊긴 기간', v:heroDays(_poolDays), s:'마지막 판매 이후'},
-      {k:'오늘 연락 기록', v:num(doneToday), u:'건', s:'통화·방문·문자'},
-      {k:'골든타임 구간', v:num(pool.filter(c=>coreRecovery(c).band==='golden').length), u:'곳', s:'평소 주기의 1.5~6배 · 지금 연락 효과 큼'}
-    ]});
-  body.innerHTML = ctHero + `<div class="panel">
-    <div class="panel-h"><h2>🔥 영업대상</h2><div class="filters"><span class="period-tag">${esc(dateLabel)}</span><button class="btn" id="ctcopy">목록 복사</button></div></div>
-    <details class="core-cfg" ${CUSTOM?'open':''} style="margin:6px 0 10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface-2)">
-      <summary style="cursor:pointer;font-weight:600">⚙️ 기준 바꾸기 ${CUSTOM?'<span class="pill s-info" style="margin-left:6px">내 기준 적용 중</span>':''}</summary>
-      <div id="coreCfgBox" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 16px;margin-top:10px;align-items:end">
+  const headline = c=>{
+    const d = Number(c.days_since_last_order)||0, cyc = Math.round(Number(c.typical_cycle_days)||0);
+    let h = (cyc && c._overdueX!=null) ? `평소 <b>${cyc}일</b>마다 주문하던 곳인데 <b>${num(d)}일째</b> 조용해요` : `마지막 주문 후 <b>${num(d)}일째</b> 조용해요`;
+    if(c._next) h += ` · '${esc(c._next.item_name)}' 곧 재구매 시기`;
+    return h;
+  };
+  const card = (c,ri)=>`<div class="ct-card${c._due?' due':''}" data-id="${c.customer_id}">
+      <div class="ct-top"><span class="ct-no">${ri+1}</span><div class="ct-nm"><b>${esc(c.name)}</b><span class="ct-ty">${esc(c.ctype||'')}</span></div>
+        <span class="pill ${REC[c._rec.band].cls}">${REC[c._rec.band].label}</span>${c._due?'<span class="pill s-bad">약속한 날</span>':''}</div>
+      <div class="ct-why">${headline(c)}</div>
+      <div class="ct-stats"><div><small>누적 매출</small><b>${amtShort(Number(c.total_amount)||0)}원</b></div><div><small>판매 횟수</small><b>${num(c.order_count)}회</b></div><div><small>마지막 주문</small><b>${daysAgoStr(c.days_since_last_order)}</b></div></div>
+      <div class="ct-contact"><span>📞</span><div>${contactInline(c.customer_id)}</div></div>
+      ${outBtns(c)}
+      <details class="ct-det"><summary>왜 이 곳을 추천했나요?</summary><div class="small muted" style="line-height:1.7;margin-top:6px">${tipLines(c).map(t=>'· '+esc(t)).join('<br>')}</div></details>
+    </div>`;
+  body.innerHTML = `<div class="ct-head">
+      <div class="ct-hl"><div class="ct-ico">${cat.icon}</div><div><div class="ct-t">${isToday?'오늘의 영업대상':'영업대상'}</div><div class="ct-s">${esc(dateLabel)} · ${esc(cat.name)} 차례</div></div></div>
+      <div class="ct-big"><b id="ctcount">${num(list.length)}</b><span>곳에 연락하기</span></div>
+      <div class="ct-meta"><span>오늘 연락 기록 <b>${num(doneToday)}건</b></span>${coolingCount>0?`<span>쉬는 중 <b>${num(coolingCount)}곳</b></span>`:''}<span>후보 전체 <b>${num(pool.length)}곳</b></span><button class="btn" id="ctcopy">목록 복사</button></div>
+    </div>
+    <div class="chip-row ct-cats" id="catChips">${chips}</div>
+    ${list.length ? `<div class="ct-list" id="ctList">${list.map(card).join('')}</div>` : `<div class="panel"><p class="small muted">이 카테고리는 지금 연락할 곳이 없습니다 — 모두 연락해서 쉬는 중이거나 대상이 없습니다. 다른 카테고리를 눌러 보십시오.</p></div>`}
+    <details class="core-cfg ct-more" ${CUSTOM?'open':''}>
+      <summary>⚙️ 기준 바꾸기 · 선정 방식 보기 ${CUSTOM?'<span class="pill s-info" style="margin-left:6px">내 기준 적용 중</span>':''}</summary>
+      <div id="coreCfgBox" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 16px;margin-top:12px;align-items:end">
         <div style="grid-column:1/-1"><div class="small muted" style="margin-bottom:4px">대상 상태 (체크한 상태의 거래처만 대상)</div>
           ${CORE_STATUS_OPTS.map(st=>`<label style="margin-right:14px"><input type="checkbox" name="cfg-st" value="${st}" ${CFG.statuses.includes(st)?'checked':''}> ${st}</label>`).join('')}</div>
         <label class="small">최소 판매건수(회)<br><input type="number" min="0" id="cfg-minOrders" value="${CFG.minOrders}" style="width:100%"></label>
@@ -6507,37 +6553,16 @@ async function renderCoreTargets(){
         <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="cfg-apply">이 기준으로 조회</button><button class="btn" id="cfg-reset">기본값으로</button></div>
       </div>
       <p class="small muted" style="margin:8px 0 0">기준은 이 브라우저에 저장됩니다. 내 기준을 쓰는 동안은 점수 높은 순서대로 보여주고, 기준을 바꾸면 바로 대상이 바뀝니다.</p>
-    </details>
-    <div class="chip-row" id="catChips" style="margin:6px 0 10px">${chips}</div>
-    <p class="explain">${isToday?'오늘은':'선택한 카테고리는'} <b>${cat.icon} ${esc(cat.name)}</b> 차례입니다. ${esc(poolLabel)} 거래처 <b>${num(inCat.length)}곳</b> 중 <b>${num(list.length)}곳</b>을 골랐고, 아래 버튼으로 연락 결과를 남기면 그 곳은 쉬었다가 다시 올라옵니다.
-      ${doneToday?`<br>오늘 남긴 연락 기록 <b>${num(doneToday)}건</b>`:''}${coolingCount>0?` · 최근 연락해서 쉬는 중 ${num(coolingCount)}곳`:''}${seenCount>0?` · 이미 추천한 곳 ${num(seenCount)}곳은 제외`:''}${repeatNote?`<br>${esc(repeatNote)}`:''}
-    ${critHelp('선정 방식', `
+      <p class="explain" style="margin-top:10px">${isToday?'오늘은':'선택한 카테고리는'} <b>${cat.icon} ${esc(cat.name)}</b> 차례입니다. ${esc(poolLabel)} 거래처 <b>${num(inCat.length)}곳</b> 중 <b>${num(list.length)}곳</b>을 골랐습니다.${seenCount>0?` 이미 추천한 곳 ${num(seenCount)}곳은 제외했습니다.`:''}${repeatNote?`<br>${esc(repeatNote)}`:''}
+      ${critHelp('선정 방식', `
       <dt>카테고리 순서</dt><dd>월~금 영업일마다 학교·교육 → 중앙부처·국회 → 서울시·구청 → 공기업·공공 → 안전·보건 → 복지·기업 순으로 순환합니다 (토·일은 월요일 차례). 위 칩을 누르면 다른 카테고리도 볼 수 있습니다.</dd>
       <dt>점수</dt><dd>규모(판매건수·누적금액 백분위) ${CFG.volW}% + 회복 가능성 ${100-CFG.volW}%, 이탈의심 ×1.2, 연락 좋은 시기 ×1.15, 방학 학교 ×0.85</dd>
-      <dt>회복 구간</dt><dd>거래처마다 평소 주문 주기(주문일 간격의 중앙값)가 다르므로, 마지막 주문 후 경과일을 그 거래처 자신의 주기로 나눠 판정합니다. <b>골든타임</b>=주기의 1.5~6배(가장 높은 점수), <b>늦은 편</b>=6~12배(점수 점차 하락), <b>장기 이탈</b>=12배 초과(낮은 점수), <b>주기 막 지남</b>=1.5배 미만, <b>단기 거래</b>=첫~마지막 거래가 120일 이내인데 60일 넘게 조용한 곳(행사성 의심, 낮은 점수). 학교·교육청은 학기 단위 주문이 많아 기준을 1.5배 넓게 봅니다. 오래 끊겼다는 이유만으로 위로 올라오지 않습니다.</dd>
-      <dt>매번 바뀌는 방법</dt><dd>그 카테고리 차례가 오면 점수가 높은 순서로 ${CFG.perDay}곳을 보여주고, 한 번 나온 곳은 기록해서 다음 차례엔 빠집니다. 그래서 다음엔 후순위 거래처가 나옵니다. 그 카테고리를 한 바퀴 다 돌면 가장 오래전에 나왔던 곳부터 다시 시작합니다. 같은 날엔 어느 기기에서 봐도 같은 목록입니다.</dd>
+      <dt>회복 구간</dt><dd>거래처마다 평소 주문 주기(주문일 간격의 중앙값)가 다르므로, 마지막 주문 후 경과일을 그 거래처 자신의 주기로 나눠 판정합니다. <b>골든타임</b>=주기의 1.5~6배(가장 높은 점수), <b>늦은 편</b>=6~12배(점수 점차 하락), <b>장기 이탈</b>=12배 초과(낮은 점수), <b>주기 막 지남</b>=1.5배 미만, <b>단기 거래</b>=첫~마지막 거래가 120일 이내인데 60일 넘게 조용한 곳(행사성 의심, 낮은 점수). 학교·교육청은 학기 단위 주문이 많아 기준을 1.5배 넓게 봅니다.</dd>
+      <dt>매번 바뀌는 방법</dt><dd>그 카테고리 차례가 오면 점수가 높은 순서로 ${CFG.perDay}곳을 보여주고, 한 번 나온 곳은 기록해서 다음 차례엔 빠집니다. 한 바퀴 다 돌면 가장 오래전에 나왔던 곳부터 다시 시작합니다. 같은 날엔 어느 기기에서 봐도 같은 목록입니다.</dd>
       <dt>쉬는 규칙</dt><dd>연락 결과를 남기면 결과에 따라 제외됩니다 — 부재중 3일, 주문 약속 7일, 통화 연결 14일, 거절 60일. (그 외 연락한 곳은 ${CFG.cooldown}일) 정해둔 다음 연락일이 오면 맨 위에 '약속한 날'로 올라옵니다.</dd>
-      <dt>🔁 재구매 예상 / ➕ 추가구매 추천</dt><dd>골라진 곳에 한해서만 팁으로 표시합니다</dd>
     `)}
-    </p>
-    <div style="margin:10px 0 6px"><span class="count-tag" id="ctcount">${num(list.length)}곳</span></div>
-    ${list.length ? `<div class="tbl-wrap"><table>
-      <thead><tr><th class="num">#</th><th>거래처 · 연락 결과 기록</th><th>상태</th><th class="num">판매건수</th><th class="num">누적매출</th><th class="num">최근판매</th></tr></thead>
-      <tbody>${list.map((c,ri)=>`<tr class="click" data-id="${c.customer_id}">
-        <td class="num">${ri+1}</td>
-        <td>
-          <div><b>${esc(c.name)}</b> <span class="small muted">${esc(c.ctype||'')}</span> <span class="pill ${c._why==='판매건수'?'s-info':'s-warn'}">${c._why}</span> <span class="pill ${REC[c._rec.band].cls}">${REC[c._rec.band].label}</span>${c._due?' <span class="pill s-bad">약속한 날</span>':''}${c._timing&&!c._onVacation?' <span class="pill s-good">지금 좋음</span>':''}</div>
-          <div class="small muted" style="margin-top:4px;line-height:1.6">${tipLines(c).map(t=>'· '+esc(t)).join('<br>')}</div>
-          <div style="margin-top:6px;display:flex;gap:6px;align-items:flex-start"><span class="small">📞</span><div>${contactInline(c.customer_id)}</div></div>
-          ${outBtns(c)}
-        </td>
-        <td>${statusPill(c.status)}</td>
-        <td class="num">${num(c.order_count)}회</td>
-        <td class="num">${won(c.total_amount)}</td>
-        <td class="num">${daysAgoStr(c.days_since_last_order)}</td>
-      </tr>`).join('')}</tbody>
-    </table></div>` : `<p class="small muted">이 카테고리는 지금 연락할 곳이 없습니다 — 모두 연락해서 쉬는 중이거나 대상이 없습니다. 다른 카테고리를 눌러 보십시오.</p>`}
-  </div>`;
+      </p>
+    </details>`;
 
   body.querySelectorAll('#catChips .chip').forEach(b=> b.onclick = ()=>{ coreCatKey = b.dataset.cat; renderCoreTargets(); });
   const vw = document.getElementById('cfg-volW');
@@ -6552,21 +6577,22 @@ async function renderCoreTargets(){
   };
   const rs = document.getElementById('cfg-reset');
   if(rs) rs.onclick = ()=>{ try{ localStorage.removeItem('coreCfg_v1'); }catch(e){} renderCoreTargets(); };
-  const tbl = body.querySelector('table');
-  if(tbl) tbl.onclick = async (e)=>{
+  const clist = document.getElementById('ctList');
+  if(clist) clist.onclick = async (e)=>{
     const ob = e.target.closest('.outbtn');
     if(ob){
       e.stopPropagation();
       const o = OUTCOMES.find(x=>x.k===ob.dataset.o); const cid = Number(ob.dataset.cid);
-      const row = ob.closest('tr'); row.querySelectorAll('.outbtn').forEach(b=>b.disabled=true);
+      const cardEl = ob.closest('.ct-card'); cardEl.querySelectorAll('.outbtn').forEach(b=>b.disabled=true);
       const {error} = await sb.from('activities').insert({customer_id: cid, kind:'call', note: `[${OUTCOME_LABEL[o.k]}]`, outcome: o.k, next_contact_date: addDaysYmd(o.next)});
-      if(error){ row.querySelectorAll('.outbtn').forEach(b=>b.disabled=false); toast('저장 실패: '+error.message); return; }
+      if(error){ cardEl.querySelectorAll('.outbtn').forEach(b=>b.disabled=false); toast('저장 실패: '+error.message); return; }
       toast(`${OUTCOME_LABEL[o.k]} 기록 완료 — ${o.next}일 뒤 다시 올라옵니다`);
-      row.classList.add('done-row');
-      setTimeout(()=>{ row.remove(); const left = tbl.querySelectorAll('tbody tr').length; const ct=document.getElementById('ctcount'); if(ct) ct.textContent = left+'곳'; tbl.querySelectorAll('tbody tr').forEach((r,i)=>{ r.children[0].textContent=i+1; }); }, 350);
+      cardEl.classList.add('done-row');
+      setTimeout(()=>{ cardEl.remove(); const left = clist.querySelectorAll('.ct-card').length; const ct=document.getElementById('ctcount'); if(ct) ct.textContent = left; clist.querySelectorAll('.ct-card .ct-no').forEach((r,i)=>{ r.textContent=i+1; }); }, 350);
       return;
     }
-    const tr = e.target.closest('tr[data-id]'); if(tr) openDrawer(Number(tr.dataset.id));
+    if(e.target.closest('a,button,summary,details,input')) return;
+    const cd = e.target.closest('.ct-card[data-id]'); if(cd) openDrawer(Number(cd.dataset.id));
   };
   document.getElementById('ctcopy').onclick = ()=>{
     const rows = [['순서','카테고리','거래처','기관유형','상태','두드러진이유','판매건수','누적매출','최근판매','담당자/연락처','팁']].concat(
