@@ -227,16 +227,17 @@ tr.click:hover td{background:var(--accent-soft)}
 .ps-years button small{font-size:10.5px;opacity:.7;margin-left:2px}
 .ps-pick select{width:100%;max-width:420px}
 .ps-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:baseline}
-.ps-rank{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.ps-rank{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
 .ps-row{display:grid;grid-template-columns:26px minmax(0,1fr) auto 84px;gap:4px 12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);cursor:pointer}
 .ps-row:first-child{border-top:0}
 .ps-row:hover,.ps-row:focus-visible{background:var(--surface-2);outline:0}
-.ps-no{font-size:12px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.ps-no{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--ink-2);background:var(--surface-2);font-variant-numeric:tabular-nums}
+.ps-row:nth-child(1) .ps-no{color:#fff;background:linear-gradient(135deg,#fbbf24,#f59e0b)}.ps-row:nth-child(2) .ps-no{color:#fff;background:linear-gradient(135deg,#a5b4c8,#7b8aa3)}.ps-row:nth-child(3) .ps-no{color:#fff;background:linear-gradient(135deg,#e0a06a,#c07a45)}
 .ps-t{display:flex;align-items:flex-start;gap:8px}
 .ps-t .ps-dot{margin:5px 0 0;flex:none}
 .ps-nm{min-width:0;font-weight:600;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
-.ps-bar{display:block;height:6px;border-radius:4px;background:var(--surface-2);margin-top:6px;overflow:hidden}
-.ps-bar i{display:block;height:100%;border-radius:4px}
+.ps-bar{display:block;height:8px;border-radius:5px;background:var(--surface-2);margin-top:6px;overflow:hidden}
+.ps-bar i{display:block;height:100%;border-radius:5px;box-shadow:0 3px 8px -3px currentColor}
 .ps-amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;white-space:nowrap}
 .ps-amt small,.ps-g small{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:1px}
 .ps-g{text-align:right;font-size:13px;white-space:nowrap}
@@ -1713,6 +1714,99 @@ header.top::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
 .asof-stale{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:rgba(255,196,0,.22);color:#ffd45e;font-weight:700;font-size:11.5px}
 .oh-s .asof-stale,.org-hero .asof-stale{background:rgba(255,196,0,.22);color:#ffd45e}
 @media (max-width:720px){.asof-pill{display:none}}
+
+/* ===== v4.03 대시보드 스킨 — 밝고 또렷한 카드 · 그라데이션 숫자 · 둥근 차트 ===== */
+#view-summary h2::before{display:none}
+#view-summary .panel{border-radius:22px;padding:24px 26px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(20,28,60,.04),0 14px 34px -20px rgba(20,28,60,.22)}
+#view-summary .panel-h{margin-bottom:16px}
+#view-summary .panel-h h2{font-size:18px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:8px}
+#view-summary .period-tag{border-radius:999px;font-weight:700}
+/* 상단 히어로: 밝은 카드 + 그라데이션 큰 숫자 */
+#view-summary .exec-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;padding:28px 32px;border-radius:24px;color:var(--ink);background:radial-gradient(520px 260px at 100% 0,color-mix(in srgb,#7c3aed 9%,transparent),transparent 70%),radial-gradient(420px 220px at 0 100%,color-mix(in srgb,#2563eb 8%,transparent),transparent 70%),var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(20,28,60,.04),0 18px 40px -22px rgba(60,50,160,.35)}
+#view-summary .exec-hero::before,#view-summary .exec-hero::after{display:none}
+#view-summary .eh-k{color:var(--ink-2);opacity:1;font-size:14px}
+#view-summary .eh-asof{color:var(--muted);opacity:1}
+#view-summary .eh-v{background:linear-gradient(100deg,#4f46e5 0%,#9333ea 55%,#db2777 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-size:clamp(34px,5.4vw,54px);letter-spacing:-.045em}
+#view-summary .eh-sub{color:var(--ink-2);opacity:1}
+#view-summary .eh-d{background:var(--surface-2)}
+#view-summary .eh-d.up{color:var(--good);background:var(--good-soft)}
+#view-summary .eh-d.down{color:var(--bad);background:var(--bad-soft)}
+#view-summary .eh-bar{height:12px;background:var(--surface-2);box-shadow:inset 0 1px 2px rgba(20,28,60,.08)}
+#view-summary .eh-bar b{background:linear-gradient(90deg,#38bdf8,#6366f1 55%,#d946ef);box-shadow:0 4px 12px -3px rgba(99,102,241,.6)}
+#view-summary .eh-pl{color:var(--ink-2);opacity:1}
+/* 히어로 오른쪽: 올해 vs 작년 월별 미니 막대 */
+.eh-spark{align-self:center;min-width:0}
+.es-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin-bottom:10px}
+.es-h b{font-weight:800;color:var(--ink)}
+.es-h span{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.es-h i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.es-h i.a{background:linear-gradient(180deg,#818cf8,#7c3aed)}.es-h i.b{background:color-mix(in srgb,var(--muted) 35%,var(--surface));margin-left:6px}
+.es-bars{display:flex;gap:7px;height:150px;align-items:flex-end;padding-bottom:20px}
+.es-c{flex:1;min-width:0;height:100%;position:relative;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.es-c span{display:block;width:44%;max-width:16px;border-radius:5px 5px 2px 2px;min-height:2px}
+.es-c .p{background:color-mix(in srgb,var(--muted) 30%,var(--surface))}
+.es-c .c{background:linear-gradient(180deg,#a5b4fc,#6366f1 55%,#7c3aed)}
+.es-c.now .c{background:repeating-linear-gradient(45deg,#818cf8 0 3px,#c7d2fe 3px 6px)}
+.es-c.fut .c{display:none}
+.es-c em{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-style:normal;font-size:10.5px;color:var(--muted)}
+.es-c.now em{color:var(--ink);font-weight:800}
+/* KPI 카드: 둥근 흰 카드 + 색마다 다른 그라데이션 숫자 */
+#view-summary .eh-tiles,#view-summary .eh-tiles2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px;align-content:normal}
+#view-summary .eh-t{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px 16px;color:var(--ink);box-shadow:0 1px 2px rgba(20,28,60,.04),0 12px 28px -20px rgba(20,28,60,.25);--g1:#4f6ef7;--g2:#8b5cf6;position:relative;overflow:hidden}
+#view-summary .eh-t::after{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--g1) 16%,transparent),transparent 70%);pointer-events:none}
+#view-summary .eh-tiles .eh-t:nth-child(4n+2),#view-summary .eh-tiles2 .eh-t:nth-child(4n+2){--g1:#ec4899;--g2:#db2777}
+#view-summary .eh-tiles .eh-t:nth-child(4n+3),#view-summary .eh-tiles2 .eh-t:nth-child(4n+3){--g1:#f97316;--g2:#ef4444}
+#view-summary .eh-tiles .eh-t:nth-child(4n+4),#view-summary .eh-tiles2 .eh-t:nth-child(4n+4){--g1:#06b6d4;--g2:#10b981}
+#view-summary .eh-t .k{font-size:12.5px;font-weight:700;color:var(--muted);opacity:1}
+#view-summary .eh-t .v,#view-summary .eh-t .v.warn{font-size:34px;font-weight:800;letter-spacing:-.04em;margin-top:6px;line-height:1.1;background:linear-gradient(100deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;white-space:nowrap}
+#view-summary .eh-t .v small{font-size:14px;font-weight:700;margin-left:3px;-webkit-text-fill-color:var(--muted);color:var(--muted);opacity:1}
+#view-summary .eh-t .s{color:var(--muted);opacity:1;font-size:12px;margin-top:5px}
+#view-summary .eh-t .s .up{color:var(--good);font-weight:700}#view-summary .eh-t .s .down{color:var(--bad);font-weight:700}
+#view-summary .eh-t.click:hover{background:var(--surface);transform:translateY(-3px);box-shadow:0 18px 34px -18px rgba(20,28,60,.35)}
+#view-summary .exec-row{margin-top:14px}
+#view-summary .em-list li{border-radius:14px;border:1px solid var(--line);border-left-width:1px}
+#view-summary .em-list li.up{background:color-mix(in srgb,var(--good-soft) 55%,var(--surface))}
+/* 일반 KPI(월 요약·당월·영업활동)도 숫자 그라데이션 */
+#view-summary .kpi{border-radius:18px;--g1:#4f6ef7;--g2:#8b5cf6}
+#view-summary .kpis .kpi:nth-child(5n+2){--g1:#ec4899;--g2:#db2777}
+#view-summary .kpis .kpi:nth-child(5n+3){--g1:#f97316;--g2:#ef4444}
+#view-summary .kpis .kpi:nth-child(5n+4){--g1:#06b6d4;--g2:#10b981}
+#view-summary .kpis .kpi:nth-child(5n+5){--g1:#a855f7;--g2:#6366f1}
+#view-summary .kpi .v{font-weight:800;background:linear-gradient(100deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;width:fit-content}
+#view-summary .kpi .v[style*="color"]{background:none;-webkit-text-fill-color:currentColor}
+/* 월별 패널: 왼쪽 연도 순위 + 오른쪽 월별 차트 */
+.mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.mg-l .yt{margin:0;padding:12px 14px;border-radius:18px}
+.mg-l .yt-h .muted{display:none}
+.mg-l .yt-row{grid-template-columns:auto minmax(0,1fr) auto;gap:5px 10px;padding:9px 10px}
+.mg-l .yt-bar{grid-column:1/-1;order:5;height:9px}
+.mg-l .yt-v{grid-column:2;text-align:right}
+.mg-l .yt-g{grid-column:3;min-width:62px}
+.mg-r{min-width:0}
+.mg-r .mchart{margin-top:6px}
+.mg-r .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.mg-r .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mg-r .kpi .v{font-size:22px}
+.mleg .pl{display:inline-block;width:20px;height:0;border-top:2.5px dotted var(--ink);opacity:.75;vertical-align:middle;margin-right:6px}
+@media(max-width:980px){.mgrid{grid-template-columns:1fr;gap:16px}.mg-l .yt-h .muted{display:inline}}
+/* 거래처 상태 분포 */
+.stbar{display:flex;gap:3px;height:14px;border-radius:999px;overflow:hidden;margin:4px 0 14px}
+.stbar i{display:block;height:100%;background:var(--sc,var(--idle));min-width:4px;border-radius:3px}
+.stcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px}
+.stc{font:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:12px 14px 11px;display:grid;gap:3px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.stc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sc,var(--idle))}
+.stc:hover{transform:translateY(-2px);box-shadow:0 12px 24px -16px rgba(20,28,60,.35)}
+.stc-v{font-size:28px;font-weight:800;letter-spacing:-.035em;color:var(--sc,var(--ink));line-height:1.1}
+.stc-v small{font-size:13px;font-weight:700;color:var(--muted);margin-left:2px}
+.stc-p{font-size:11.5px;color:var(--muted)}
+[data-sc="활성"]{--sc:var(--good)}[data-sc="신규"]{--sc:var(--v-blue)}[data-sc="주의"]{--sc:var(--warn)}[data-sc="이탈의심"]{--sc:var(--bad)}[data-sc="휴면"]{--sc:var(--v-violet)}[data-sc="일회성"]{--sc:var(--idle)}[data-sc="통합집계"]{--sc:var(--v-teal)}
+@media(max-width:820px){
+  #view-summary .exec-hero{grid-template-columns:1fr;padding:22px 20px;gap:20px;border-radius:22px}
+  #view-summary .eh-tiles,#view-summary .eh-tiles2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #view-summary .eh-t{padding:14px 15px 13px;border-radius:18px}
+  #view-summary .eh-t .v,#view-summary .eh-t .v.warn{font-size:27px}
+  #view-summary .panel{padding:18px 16px;border-radius:20px}
+}
 </style>
 </head>
 <body>
@@ -1785,7 +1879,7 @@ header.top::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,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" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.02</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.03</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
@@ -2889,10 +2983,12 @@ function drawMonthChart(host, rows, all){
   const done = rows.filter(r=>r.month!==nowKey);
   const base = done.length ? done : rows;
   const avg = base.reduce((s,r)=>s+(Number(r.amount)||0),0)/base.length;
-  const maxV = Math.max(...vals, 1);
+  const prior = n<=24 ? rows.map(r=>{ const pr = byM.get(monthShift(r.month,-12)); return pr ? (Number(pr.amount)||0) : null; }) : null;
+  const hasPrior = !!(prior && prior.filter(v=>v!=null).length>=2);
+  const maxV = Math.max(...vals, ...(hasPrior?prior.filter(v=>v!=null):[]), 1);
   const step = niceStep(maxV*1.1, 4), top = Math.ceil(maxV*1.1/step)*step;
   const y = v => mg.t + ih - (v/top)*ih;
-  const band = iw/n, bw = Math.max(3, Math.min(42, band*0.62));
+  const band = iw/n, bw = Math.max(4, Math.min(44, band*0.58));
   const multiYear = new Set(rows.map(r=>r.month.slice(0,4))).size>1;
   const lblEvery = Math.max(1, Math.ceil(40/band));
   const maxI = vals.indexOf(Math.max(...vals));
@@ -2914,7 +3010,7 @@ function drawMonthChart(host, rows, all){
     const v = vals[i], x = mg.l + band*i + (band-bw)/2, h = Math.max(2, (v/top)*ih), partial = r.month===nowKey;
     const fill = partial ? 'url(#mch)' : (n>1 && i===maxI ? 'url(#mcg-best)' : (n>1 && v<avg ? 'url(#mcg-dn)' : (n>1 ? 'url(#mcg-up)' : 'url(#mcg)')));
     s += `<g class="mcol" data-i="${i}"><rect class="mhl" x="${mg.l+band*i}" y="${mg.t-12}" width="${band}" height="${ih+12}" rx="6"/>`;
-    s += `<rect x="${x}" y="${mg.t+ih-h}" width="${bw}" height="${h}" rx="${Math.min(6,bw/2)}" style="fill:${fill}${partial?';stroke:var(--chart-accent-ink)':''}" ${partial?'stroke-dasharray="4 3"':''}/>`;
+    s += `<rect x="${x}" y="${mg.t+ih-h}" width="${bw}" height="${h}" rx="${Math.min(9,bw/2)}" style="fill:${fill}${partial?';stroke:var(--chart-accent-ink)':''}" ${partial?'stroke-dasharray="4 3"':''}/>`;
     if(v && (band>=44 || i===maxI || i===n-1)){
       s += `<text x="${x+bw/2}" y="${y(v)-6}" text-anchor="middle" font-size="11.5" font-weight="${i===maxI?700:600}" style="fill:${i===maxI?'var(--ink)':'var(--ink-2)'}">${chartLbl(v)}</text>`;
     }
@@ -2924,8 +3020,14 @@ function drawMonthChart(host, rows, all){
     s += `<rect x="${mg.l+band*i}" y="${mg.t-12}" width="${band}" height="${ih+12+mg.b}" fill="transparent"/></g>`;
   });
   s += `<line x1="${mg.l}" x2="${W-mg.r}" y1="${y(avg)}" y2="${y(avg)}" stroke-dasharray="5 4" style="stroke:var(--ink-2)" opacity=".55"/>`;
+  if(hasPrior){
+    let d = '', pen = false; const pp = [];
+    prior.forEach((v,i)=>{ if(v==null){ pen=false; return; } const px = mg.l+band*i+band/2, py = y(v); pp.push([px,py]); d += (pen?'L':'M')+px.toFixed(1)+' '+py.toFixed(1)+' '; pen = true; });
+    s += `<path d="${d}" fill="none" stroke-width="2.2" stroke-dasharray="1 6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--ink)" opacity=".7" pointer-events="none"/>`;
+    pp.forEach(q=>{ s += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3" style="fill:var(--surface);stroke:var(--ink)" stroke-width="1.7" opacity=".8" pointer-events="none"/>`; });
+  }
   const hasPartial = rows.some(r=>r.month===nowKey);
-  const legend = `<div class="mleg"><span><i class="ln"></i>월평균 ${chartLbl(avg)}</span>${n>1?'<span><i class="dk c-best"></i>가장 많이 판 달</span><span><i class="dk c-up"></i>평균 이상</span><span><i class="dk c-dn"></i>평균 미만</span>':''}${hasPartial?'<span><i class="hz"></i>진행 중인 달</span>':''}</div>`;
+  const legend = `<div class="mleg"><span><i class="ln"></i>월평균 ${chartLbl(avg)}</span>${n>1?'<span><i class="dk c-best"></i>가장 많이 판 달</span><span><i class="dk c-up"></i>평균 이상</span><span><i class="dk c-dn"></i>평균 미만</span>':''}${hasPartial?'<span><i class="hz"></i>진행 중인 달</span>':''}${hasPrior?'<span><i class="pl"></i>전년 같은 달</span>':''}</div>`;
   host.classList.add('mchart');
   host.innerHTML = `${legend}<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="월별 판매금액 차트" style="display:block;overflow:visible">${s}</svg><div class="mtip" hidden></div>`;
   const tip = host.querySelector('.mtip');
@@ -3357,6 +3459,8 @@ function execBriefHtml(){
     proj!=null ? `· 작년 같은 기간 추세로 보면 연말 약 ${amtShort(proj)}원 전망 (추정)` : '',
     ...msgs.map(x=>'· '+x.text)].filter(Boolean).join('\n');
 
+  const spMax = Math.max(1, ...Array.from({length:12},(_,i)=>Math.max(mAmt(Y,i+1), mAmt(P,i+1))));
+  const sparkHtml = `<div class="eh-spark"><div class="es-h"><b>월별 매출 흐름</b><span><i class="a"></i>${Y}년 <i class="b"></i>${P}년</span></div><div class="es-bars">${Array.from({length:12},(_,i)=>{ const c = mAmt(Y,i+1), pv = mAmt(P,i+1); return `<div class="es-c${i+1===m?' now':''}${i+1>m?' fut':''}" title="${i+1}월 · ${Y}년 ${amtShort(c)}원 / ${P}년 ${amtShort(pv)}원"><span class="p" style="height:${(pv/spMax*100).toFixed(1)}%"></span><span class="c" style="height:${(c/spMax*100).toFixed(1)}%"></span><em>${i+1}</em></div>`; }).join('')}</div></div>`;
   const barW = progress!=null ? Math.min(100, progress*100) : 0;
   const projPos = (proj!=null && prevTotal>0) ? Math.min(100, proj/prevTotal*100/1.5) : null;
   return `<div class="exec">
@@ -3367,24 +3471,25 @@ function execBriefHtml(){
         <div class="eh-sub">${growth!=null?`<span class="eh-d ${growth>=0?'up':'down'}">${growth>=0?'▲':'▼'} ${Math.abs(Math.round(growth*1000)/10)}%</span> 작년 같은 기간(1~${m-1}월) ${amtShort(prevDone)}원 대비`:`작년 연 매출 ${amtShort(prevTotal)}원`}</div>
         ${progress!=null?`<div class="eh-prog"><div class="eh-bar"><b style="width:${barW.toFixed(1)}%"></b></div><div class="eh-pl"><span>작년 연 매출 ${amtShort(prevTotal)}원의 <b>${pct(progress)}%</b> 달성</span>${proj!=null?`<span>연말 전망 <b>${amtShort(proj)}원</b> <i>(작년 추세 기준 추정)</i></span>`:''}</div></div>`:''}
       </div>
-      <div class="eh-tiles">
-        <div class="eh-t"><div class="k">올해 구매 거래처</div><div class="v">${num(curSet.size)}<small>곳</small></div><div class="s">작년 전체 ${num(prevSet.size)}곳</div></div>
-        <div class="eh-t"><div class="k">올해 신규 거래처</div><div class="v">${num(newThisYear)}<small>곳</small></div><div class="s">첫 판매가 올해인 곳</div></div>
-        <div class="eh-t click" data-goto-core="1"><div class="k">구매 늦어진 곳</div><div class="v warn">${num(risk.length)}<small>곳</small></div><div class="s">이탈의심·주의 · 눌러서 보기 →</div></div>
-        <div class="eh-t"><div class="k">${m}월 매출 (진행 중)</div><div class="v">${amtShort(curMonthAmt)}<small>원</small></div><div class="s">${prevMonthAmt>0?`전월 전체 대비 ${pct(curMonthAmt/prevMonthAmt)}%`:'전월 데이터 없음'}</div></div>
+      ${sparkHtml}
+    </div>
+    <div class="eh-tiles">
+        <div class="eh-t"><div class="k">🏢 올해 구매 거래처</div><div class="v">${num(curSet.size)}<small>곳</small></div><div class="s">작년 전체 ${num(prevSet.size)}곳</div></div>
+        <div class="eh-t"><div class="k">🌱 올해 신규 거래처</div><div class="v">${num(newThisYear)}<small>곳</small></div><div class="s">첫 판매가 올해인 곳</div></div>
+        <div class="eh-t click" data-goto-core="1"><div class="k">⏰ 구매 늦어진 곳</div><div class="v warn">${num(risk.length)}<small>곳</small></div><div class="s">이탈의심·주의 · 눌러서 보기 →</div></div>
+        <div class="eh-t"><div class="k">📅 ${m}월 매출 (진행 중)</div><div class="v">${amtShort(curMonthAmt)}<small>원</small></div><div class="s">${prevMonthAmt>0?`전월 전체 대비 ${pct(curMonthAmt/prevMonthAmt)}%`:'전월 데이터 없음'}</div></div>
       </div>
       <div class="eh-tiles2">
-        <div class="eh-t"><div class="k">${Y}년 판매건수</div><div class="v">${num(ordAll)}<small>건</small></div><div class="s">${dG(ordG,'작년 같은 기간 대비')}</div></div>
-        <div class="eh-t"><div class="k">건당 평균 금액</div><div class="v">${amtShort(avgOrd)}<small>원</small></div><div class="s">${dG(avgOrdG,'작년 같은 기간 대비')}</div></div>
-        <div class="eh-t"><div class="k">월평균 매출</div><div class="v">${amtShort(monAvg)}<small>원</small></div><div class="s">${dG(monAvgG,`1~${Math.max(m-1,1)}월 기준 작년 대비`)}</div></div>
-        <div class="eh-t"><div class="k">거래처당 평균 매출</div><div class="v">${amtShort(curSet.size?curTotal/curSet.size:0)}<small>원</small></div><div class="s">구매 거래처 ${num(curSet.size)}곳 기준</div></div>
+        <div class="eh-t"><div class="k">🧾 ${Y}년 판매건수</div><div class="v">${num(ordAll)}<small>건</small></div><div class="s">${dG(ordG,'작년 같은 기간 대비')}</div></div>
+        <div class="eh-t"><div class="k">💳 건당 평균 금액</div><div class="v">${amtShort(avgOrd)}<small>원</small></div><div class="s">${dG(avgOrdG,'작년 같은 기간 대비')}</div></div>
+        <div class="eh-t"><div class="k">📊 월평균 매출</div><div class="v">${amtShort(monAvg)}<small>원</small></div><div class="s">${dG(monAvgG,`1~${Math.max(m-1,1)}월 기준 작년 대비`)}</div></div>
+        <div class="eh-t"><div class="k">👥 거래처당 평균 매출</div><div class="v">${amtShort(curSet.size?curTotal/curSet.size:0)}<small>원</small></div><div class="s">구매 거래처 ${num(curSet.size)}곳 기준</div></div>
       </div>
-    </div>
     <div class="exec-row">
-      <div class="panel exec-msgs"><div class="panel-h"><h2>핵심 요약</h2><button class="btn small" id="execCopy" title="카톡·메일에 붙여넣기 좋게 복사합니다">📋 요약 복사</button></div>
+      <div class="panel exec-msgs"><div class="panel-h"><h2>📌 핵심 요약</h2><button class="btn small" id="execCopy" title="카톡·메일에 붙여넣기 좋게 복사합니다">📋 요약 복사</button></div>
         ${msgs.length?`<ul class="em-list">${msgs.map(x=>`<li class="${x.k}"><span class="em-i">${x.icon}</span><span>${x.html}</span></li>`).join('')}</ul>`:'<p class="small muted">비교할 지난해 데이터가 아직 충분하지 않습니다.</p>'}
       </div>
-      <div class="panel exec-top"><div class="panel-h"><h2>${Y}년 TOP 5 거래처</h2><span class="note">올해 매출 기준</span></div>
+      <div class="panel exec-top"><div class="panel-h"><h2>🏆 ${Y}년 TOP 5 거래처</h2><span class="note">올해 매출 기준</span></div>
         ${top5.length?`<div class="et-list">${top5.map((r,i)=>`<div class="et click" data-goto-cust="${r.id}"><span class="rk r${i+1}">${i+1}</span><div class="et-b"><div class="et-n" title="${esc(r.n)}">${esc(r.n)}</div><div class="et-bar"><b style="width:${(r.v/top5[0].v*100).toFixed(1)}%"></b></div></div><div class="et-v">${amtShort(r.v)}<small>원${curTotal?` · ${pct(r.v/curTotal)}%`:''}</small></div></div>`).join('')}</div>`:'<p class="small muted">올해 판매 기록이 없습니다.</p>'}
       </div>
     </div>
@@ -3518,19 +3623,21 @@ async function renderSummaryView(){
   el.innerHTML = `
   ${execBriefHtml()}
   <div class="panel">
-    <div class="panel-h"><h2>월별 판매금액</h2><span class="period-tag">${chartRows.length}개월</span></div>
-    ${yearTotalsHtml(summaryRange)}
-    ${monthRangeChips(summaryMonths, summaryRange, 'summarySeg', true)}
+    <div class="panel-h"><h2>📊 월별 판매금액</h2><span class="period-tag">${chartRows.length}개월</span></div>
+    <div class="mgrid"><div class="mg-l">${yearTotalsHtml(summaryRange)}</div>
+    <div class="mg-r">${monthRangeChips(summaryMonths, summaryRange, 'summarySeg', true)}
     <div id="mchart"></div>
-    ${monthStatsHtml(chartRows, summaryMonths, true)}
+    ${monthStatsHtml(chartRows, summaryMonths, true)}</div></div>
     ${monthDetailHtml(chartRows, summaryMonths)}
   </div>
   <div class="status-row">
-  <div class="panel"><div class="panel-h"><h2>거래처 상태 분포</h2><span class="period-tag">기준일 ${todayStr()}</span></div>
-    <div class="chip-row">${Object.entries(byStatus).sort((a,b)=>{const ia=STATUS_ORDER.indexOf(a[0]),ib=STATUS_ORDER.indexOf(b[0]);return (ia<0?999:ia)-(ib<0?999:ib);}).map(([k,v])=>`<button class="chip" data-goto-st="${esc(k)}">${statusPill(k)} ${v}곳</button>`).join('')}</div>
+  <div class="panel"><div class="panel-h"><h2>🧭 거래처 상태 분포</h2><span class="period-tag">기준일 ${todayStr()}</span></div>
+    ${(()=>{ const ents = Object.entries(byStatus).sort((a,b)=>{const ia=STATUS_ORDER.indexOf(a[0]),ib=STATUS_ORDER.indexOf(b[0]);return (ia<0?999:ia)-(ib<0?999:ib);}); const tot = ents.reduce((t,e)=>t+e[1],0)||1;
+      return `<div class="stbar">${ents.map(([k,v])=>`<i data-sc="${esc(k)}" style="width:${(v/tot*100).toFixed(2)}%" title="${esc(k)} ${v}곳"></i>`).join('')}</div>
+      <div class="stcards">${ents.map(([k,v])=>`<button class="stc" data-sc="${esc(k)}" data-goto-st="${esc(k)}"><span class="stc-k">${statusPill(k)}</span><span class="stc-v">${v}<small>곳</small></span><span class="stc-p">전체의 ${(v/tot*100).toFixed(1)}%</span></button>`).join('')}</div>`; })()}
     ${statusHelpBlock()}
   </div>
-  <div class="panel"><div class="panel-h"><h2>당월 판매 현황</h2><span class="period-tag">${esc(nowYM)} · ${dayOfMonth}일째</span></div>
+  <div class="panel"><div class="panel-h"><h2>🛒 당월 판매 현황</h2><span class="period-tag">${esc(nowYM)} · ${dayOfMonth}일째</span></div>
     <div class="kpis">
       <div class="kpi"><div class="l">당월 판매금액</div><div class="v" title="${won(curMonthRow.amount)}">${amtShort(curMonthRow.amount)}원</div>${amtDelta?`<div class="s">전월 대비 ${amtDelta}</div>`:''}</div>
       <div class="kpi"><div class="l">당월 판매건수</div><div class="v">${num(curMonthRow.order_count)}건</div>${cntDelta?`<div class="s">전월 대비 ${cntDelta}</div>`:''}</div>
@@ -3538,7 +3645,7 @@ async function renderSummaryView(){
     ${Number(curMonthRow.amount)?'':'<p class="small muted" style="margin-top:10px">이번 달 판매 데이터가 아직 없습니다.</p>'}
   </div>
   </div>
-  <div class="panel"><div class="panel-h"><h2>이번달 주목할 만한 판매</h2><span class="period-tag">${esc(nowYM)} 기준</span></div>
+  <div class="panel"><div class="panel-h"><h2>✨ 이번달 주목할 만한 판매</h2><span class="period-tag">${esc(nowYM)} 기준</span></div>
     ${notableOrders.length ? `
     <div class="notable-list">
       ${notableOrders.map(o=>`<div class="order click" data-goto-cust="${o.customer_id}">
@@ -3547,7 +3654,7 @@ async function renderSummaryView(){
       </div>`).join('')}
     </div>` : `<p class="small muted">이번달은 특별히 두드러지는 구매가 없습니다. (평소보다 훨씬 크거나, 오래 뜸했다 돌아왔거나, 큰 금액으로 시작한 첫 거래를 자동으로 찾아 드립니다)</p>`}
   </div>
-  <div class="panel"><div class="panel-h"><h2>이번달 영업 활동</h2><span class="period-tag">${esc(nowYM)} · ${dayOfMonth}일째</span></div>
+  <div class="panel"><div class="panel-h"><h2>📞 이번달 영업 활동</h2><span class="period-tag">${esc(nowYM)} · ${dayOfMonth}일째</span></div>
     <div class="kpis">
       <div class="kpi click" data-act="new"><div class="l">신규 거래처</div><div class="v">${num(newCustomersThisMonth)}곳</div><div class="s">이번달 첫 판매 · 눌러서 보기</div></div>
       <div class="kpi click" data-act="call"><div class="l">전화</div><div class="v">${num(actKindCount.call)}건</div><div class="s">눌러서 보기</div></div>
@@ -3556,11 +3663,11 @@ async function renderSummaryView(){
     </div>
     <div id="actDetail">${actDefaultHtml}</div>
   </div>
-  <div class="panel"><div class="panel-h"><h2>핵심영업대상</h2><span class="note">예전엔 자주·많이 샀는데 지금은 끊긴 곳 · 눌러서 상세 보기</span></div>
+  <div class="panel"><div class="panel-h"><h2>🔥 핵심영업대상</h2><span class="note">예전엔 자주·많이 샀는데 지금은 끊긴 곳 · 눌러서 상세 보기</span></div>
     ${coreHtml}
     <p class="small muted" style="margin:10px 0 0;line-height:1.6">기준: 마지막 주문이 최근 1년 이내인 구매 늦어진 거래처 중 주문 5회 이상, 누적금액과 주문 횟수가 모두 큰 순서입니다. 더 많은 목록은 영업 → 🔥 영업대상에서 확인하실 수 있습니다.</p>
   </div>
-  <div class="panel"><div class="panel-h"><h2>${summaryGroupBy==='유형별' ? '유형별 매출 비중' : '거래처별 누적매출 상위'}</h2>
+  <div class="panel"><div class="panel-h"><h2>${summaryGroupBy==='유형별' ? '🍩 유형별 매출 비중' : '🏅 거래처별 누적매출 상위'}</h2>
     <div class="seg" id="summaryGroupSeg">
       <button data-g="유형별" aria-pressed="${summaryGroupBy==='유형별'}">유형별</button>
       <button data-g="거래처별" aria-pressed="${summaryGroupBy==='거래처별'}">거래처별</button>
@@ -3570,7 +3677,7 @@ async function renderSummaryView(){
       ? donutChart(Object.entries(byType).map(([n,v])=>({n,v})))
       : hbars(topCustomers)}
   </div>
-  <div class="panel"><div class="panel-h"><h2>주요 품목</h2><span class="note">${itemPeriod} 금액 상위 · 규격·표기만 다른 같은 품목은 한 줄로 합산</span></div>
+  <div class="panel"><div class="panel-h"><h2>📦 주요 품목</h2><span class="note">${itemPeriod} 금액 상위 · 규격·표기만 다른 같은 품목은 한 줄로 합산</span></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px">${itemChips}</div>
     ${stackbar(itemBarRows)}
     <div class="tbl-wrap" style="max-height:300px;overflow-y:auto;margin-top:14px"><table><thead><tr><th>품목</th><th class="num">${itemRange==='all'?'누적금액':'금액'}</th><th class="num">수량</th></tr></thead><tbody>
@@ -3662,10 +3769,10 @@ function psYoy(f, y){
   return (f.yr[y]||0)/p-1;
 }
 const psYoyHtml = g => g==null ? '<span class="muted">-</span>' : `<b style="color:${g>=0?'var(--good)':'var(--bad)'}">${g>=0?'▲':'▼'} ${Math.abs(Math.round(g*1000)/10)}%</b>`;
-const PS_TOP = 8;
+const PS_TOP = 10;
 function psSeries(){
   const top = PS.fac.slice(0, PS_TOP).map(f=>({key:f.key, name:f.name, color:f.color}));
-  top.push({key:'__etc', name:'기타 시설', color:'color-mix(in srgb,var(--muted) 38%,var(--surface))'});
+  top.push({key:'__etc', name:'기타 시설', color:'color-mix(in srgb,var(--muted) 20%,var(--surface))'});
   return top;
 }
 function psSegs(src, keyOf, topN){
@@ -3678,61 +3785,70 @@ function psSegs(src, keyOf, topN){
 function psLegend(series, extra){
   return `<div class="ps-leg">${series.map(s=>`<span class="li"><span class="sw" style="background:${s.color}"></span>${esc(s.name)}</span>`).join('')}${extra||''}</div>`;
 }
+function psRTop(x,y,w,h,r){ r = Math.max(0, Math.min(r, w/2, h)); return `M${x} ${y+h}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h}Z`; }
 function psChart(host, cols, series, o){
   o = o||{};
   const n = cols.length;
   if(!n || !cols.some(c=>c.total>0)){ host.innerHTML = '<p class="small muted" style="padding:18px 0">이 조건에서는 판매 기록이 없습니다.</p>'; return; }
-  const W = Math.max(300, host.clientWidth || 360), H = 276;
-  const mg = {l:48, r:12, t:28, b:30};
+  const W = Math.max(300, host.clientWidth || 360), H = 300;
+  const mg = {l:46, r:10, t:o.badge?44:30, b:30};
   const iw = W-mg.l-mg.r, ih = H-mg.t-mg.b;
   const line = o.line || null;
   const maxV = Math.max(1, ...cols.map(c=>c.total), ...(line||[]).map(v=>v||0));
   const step = niceStep(maxV*1.1, 4), top = Math.ceil(maxV*1.1/step)*step;
   const y = v => mg.t + ih - (v/top)*ih;
-  const band = iw/n, bw = Math.max(5, Math.min(o.maxBw||58, band*0.62));
+  const band = iw/n, bw = Math.max(6, Math.min(o.maxBw||52, band*0.56));
   const maxI = cols.reduce((bi,c,i)=> c.total>cols[bi].total ? i : bi, 0);
   const lblEvery = Math.max(1, Math.ceil((o.lw||26)/band));
-  let s = '';
+  let s = '<defs>';
+  series.forEach((sr,i)=>{ s += `<linearGradient id="psg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,${sr.color} 72%,#fff)"/><stop offset="1" style="stop-color:${sr.color}"/></linearGradient>`; });
+  s += `<pattern id="psh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--surface)"/><rect width="2.4" height="6" style="fill:var(--muted);fill-opacity:.35"/></pattern></defs>`;
   const ticks = Math.round(top/step);
   for(let k=0;k<=ticks;k++){
     const v = step*k, yy = y(v);
-    s += `<line x1="${mg.l}" x2="${W-mg.r}" y1="${yy}" y2="${yy}" style="stroke:var(--line)" ${k?'stroke-dasharray="3 4"':''}/>`;
-    s += `<text x="${mg.l-8}" y="${yy+4}" text-anchor="end" font-size="11" style="fill:var(--muted)">${axisLbl(v)}</text>`;
+    s += `<line x1="${mg.l}" x2="${W-mg.r}" y1="${yy}" y2="${yy}" style="stroke:var(--line)" ${k?'stroke-dasharray="2 5"':''}/>`;
+    s += `<text x="${mg.l-9}" y="${yy+4}" text-anchor="end" font-size="11" style="fill:var(--muted)">${axisLbl(v)}</text>`;
   }
   cols.forEach((c,i)=>{
     const x = mg.l + band*i + (band-bw)/2;
-    s += `<g class="mcol" data-i="${i}"><rect class="mhl" x="${mg.l+band*i}" y="${mg.t-14}" width="${band}" height="${ih+14}" rx="6"/>`;
+    s += `<g class="mcol" data-i="${i}"><rect class="mhl" x="${mg.l+band*i+2}" y="${mg.t-16}" width="${band-4}" height="${ih+16}" rx="10"/>`;
     let acc = 0;
-    series.forEach(sr=>{
-      const v = c.segs[sr.key]||0; if(v<=0) return;
-      const y1 = y(acc+v), y0 = y(acc), h = Math.max(1, y0-y1);
-      s += `<rect x="${x}" y="${y1}" width="${bw}" height="${h}" rx="2" style="fill:${sr.color};stroke:var(--surface);stroke-width:1${c.partial?';fill-opacity:.62':''}"/>`;
-      acc += v;
+    const live = series.map((sr,k)=>({sr,k,v:c.segs[sr.key]||0})).filter(e=>e.v>0);
+    live.forEach((e,j)=>{
+      const y1 = y(acc+e.v), y0 = y(acc), h = Math.max(1.5, y0-y1), isTop = j===live.length-1;
+      const fill = e.sr.key==='__etc' ? e.sr.color : `url(#psg${e.k})`;
+      const st = `fill:${fill};stroke:var(--surface);stroke-width:1.6${c.partial?';fill-opacity:.7':''}`;
+      s += isTop ? `<path d="${psRTop(x,y1,bw,h,9)}" style="${st}"/>` : `<rect x="${x}" y="${y1}" width="${bw}" height="${h}" style="${st}"/>`;
+      acc += e.v;
     });
-    if(c.partial && c.total>0) s += `<rect x="${x-1}" y="${y(c.total)-1}" width="${bw+2}" height="${Math.max(2,(c.total/top)*ih)+1}" rx="3" fill="none" stroke-dasharray="4 3" style="stroke:var(--ink-2)" opacity=".7"/>`;
+    if(c.partial && c.total>0) s += `<path d="${psRTop(x-2,y(c.total)-2,bw+4,Math.max(3,(c.total/top)*ih)+2,11)}" fill="none" stroke-dasharray="4 3" style="stroke:var(--ink-2)" opacity=".55"/>`;
     if(c.total>0 && (band>=46 || i===maxI)){
-      s += `<text x="${x+bw/2}" y="${y(c.total)-6}" text-anchor="middle" font-size="11" font-weight="${i===maxI?700:600}" style="fill:${i===maxI?'var(--ink)':'var(--ink-2)'}">${chartLbl(c.total)}</text>`;
+      s += `<text x="${x+bw/2}" y="${y(c.total)-8}" text-anchor="middle" font-size="12" font-weight="800" style="fill:${i===maxI?'var(--ink)':'var(--ink-2)'}">${chartLbl(c.total)}</text>`;
+      if(o.badge && c.g!=null && band>=46) s += `<text x="${x+bw/2}" y="${y(c.total)-23}" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:${c.g>=0?'var(--good)':'var(--bad)'}">${c.g>=0?'▲':'▼'}${Math.abs(Math.round(c.g*100))}%</text>`;
     }
     if((n-1-i)%lblEvery===0){
-      s += `<text x="${mg.l+band*i+band/2}" y="${H-10}" text-anchor="middle" font-size="11" style="fill:var(--muted)">${esc(c.label)}${c.partial?'<tspan style="fill:var(--chart-accent-ink)" dx="2">*</tspan>':''}</text>`;
+      s += `<text x="${mg.l+band*i+band/2}" y="${H-10}" text-anchor="middle" font-size="11.5" font-weight="${i===maxI?700:500}" style="fill:${i===maxI?'var(--ink)':'var(--muted)'}">${esc(c.label)}${c.partial?'<tspan style="fill:var(--chart-accent-ink)" dx="2">*</tspan>':''}</text>`;
     }
-    s += `<rect x="${mg.l+band*i}" y="${mg.t-14}" width="${band}" height="${ih+14+mg.b}" fill="transparent"/></g>`;
+    s += `<rect x="${mg.l+band*i}" y="${mg.t-16}" width="${band}" height="${ih+16+mg.b}" fill="transparent"/></g>`;
   });
   if(line){
     const pts = line.map((v,i)=> v==null ? null : [mg.l+band*i+band/2, y(v)]);
     let d = '', pen = false;
     pts.forEach(p=>{ if(!p){ pen=false; return; } d += (pen?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)+' '; pen = true; });
-    if(d) s += `<path d="${d}" fill="none" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--ink)" opacity=".7" pointer-events="none"/>`;
-    pts.forEach(p=>{ if(p) s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.8" style="fill:var(--surface);stroke:var(--ink)" stroke-width="1.6" opacity=".8" pointer-events="none"/>`; });
+    if(d) s += `<path d="${d}" fill="none" stroke-width="2.2" stroke-dasharray="1 6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--ink)" opacity=".75" pointer-events="none"/>`;
+    pts.forEach(p=>{ if(p) s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2" style="fill:var(--surface);stroke:var(--ink)" stroke-width="1.8" opacity=".85" pointer-events="none"/>`; });
   }
   host.classList.add('mchart');
   host.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||'생산시설별 매출 차트')}" style="display:block;overflow:visible">${s}</svg><div class="mtip" hidden></div>`;
+  psBindTip(host, W, mg, band, o.tip);
+}
+function psBindTip(host, W, mg, band, tipFn){
   const tip = host.querySelector('.mtip'), svgEl = host.querySelector('svg');
   const hide = ()=>{ tip.hidden = true; host.querySelectorAll('.mcol.on').forEach(g=>g.classList.remove('on')); };
   const show = g => {
     const i = Number(g.dataset.i);
     host.querySelectorAll('.mcol.on').forEach(x=>x.classList.remove('on')); g.classList.add('on');
-    tip.innerHTML = o.tip(i); tip.hidden = false;
+    tip.innerHTML = tipFn(i); tip.hidden = false;
     const cx = mg.l + band*i + band/2, w = tip.offsetWidth;
     let left = cx > W/2 ? cx - band/2 - w - 6 : cx + band/2 + 6;
     left = Math.max(0, Math.min(W-w, left));
@@ -3745,10 +3861,47 @@ function psChart(host, cols, series, o){
   });
   if(!window.__psBound){
     window.__psBound = true;
-    document.addEventListener('pointerdown', e=>{ const h = document.getElementById('psChart'); if(h && !h.contains(e.target)){ const t = h.querySelector('.mtip'); if(t) t.hidden = true; h.querySelectorAll('.mcol.on').forEach(g=>g.classList.remove('on')); } });
+    document.addEventListener('pointerdown', e=>{ document.querySelectorAll('#psChart,#psLine').forEach(h=>{ if(!h.contains(e.target)){ const t = h.querySelector('.mtip'); if(t) t.hidden = true; h.querySelectorAll('.mcol.on').forEach(g=>g.classList.remove('on')); } }); });
     let rt = null;
     window.addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ const h = document.getElementById('psChart'); if(h && h.clientWidth && PS.redraw) PS.redraw(); }, 150); });
   }
+}
+// 상위 시설들의 연도별 매출 흐름 — 부드러운 곡선 + 점, 올해(진행 중)는 점선으로 이어서 보여줌
+function psSmooth(pts){
+  if(pts.length<2) return '';
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for(let i=0;i<pts.length-1;i++){
+    const p0 = pts[i-1]||pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2]||p2, t = 0.18;
+    d += `C${(p1[0]+(p2[0]-p0[0])*t).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])*t).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])*t).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])*t).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+function psLines(host, years, facs, nowY){
+  const n = years.length;
+  if(n<2 || !facs.length){ host.innerHTML = ''; return; }
+  const W = Math.max(300, host.clientWidth || 360), H = 260;
+  const mg = {l:46, r:14, t:18, b:30}, iw = W-mg.l-mg.r, ih = H-mg.t-mg.b;
+  const maxV = Math.max(1, ...facs.flatMap(f=>years.map(y=>f.yr[y]||0)));
+  const step = niceStep(maxV*1.1, 4), top = Math.ceil(maxV*1.1/step)*step;
+  const y = v => mg.t + ih - (v/top)*ih, band = iw/n, X = i => mg.l + band*i + band/2;
+  let s = '<defs>' + facs.map((f,k)=>`<linearGradient id="psl${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${f.color};stop-opacity:.20"/><stop offset="1" style="stop-color:${f.color};stop-opacity:0"/></linearGradient>`).join('') + '</defs>';
+  for(let k=0;k<=Math.round(top/step);k++){ const v = step*k, yy = y(v);
+    s += `<line x1="${mg.l}" x2="${W-mg.r}" y1="${yy}" y2="${yy}" style="stroke:var(--line)" ${k?'stroke-dasharray="2 5"':''}/><text x="${mg.l-9}" y="${yy+4}" text-anchor="end" font-size="11" style="fill:var(--muted)">${axisLbl(v)}</text>`; }
+  const lblEvery = Math.max(1, Math.ceil(44/band));
+  years.forEach((yr,i)=>{ if((n-1-i)%lblEvery===0) s += `<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">${yr}년${yr===nowY?'*':''}</text>`; });
+  // 위에서부터 겹치지 않게: 1위 시설 영역을 맨 뒤에 깔고 선은 나중에 그림
+  facs.forEach((f,k)=>{
+    const pts = years.map((yr,i)=>[X(i), y(f.yr[yr]||0)]);
+    const done = years[n-1]===nowY ? pts.slice(0,-1) : pts;
+    if(done.length>=2) s += `<path d="${psSmooth(done)}" fill="none" stroke-width="2.6" stroke-linecap="round" style="stroke:${f.color}" pointer-events="none"/>`;
+    if(done.length<pts.length && done.length>=1) s += `<path d="M${done[done.length-1][0].toFixed(1)} ${done[done.length-1][1].toFixed(1)}L${pts[n-1][0].toFixed(1)} ${pts[n-1][1].toFixed(1)}" fill="none" stroke-width="2.6" stroke-dasharray="1 6" stroke-linecap="round" style="stroke:${f.color}" pointer-events="none"/>`;
+    pts.forEach((p,i)=>{ const part = years[i]===nowY; s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" style="fill:${part?'var(--surface)':f.color};stroke:${f.color};stroke-width:2" stroke="${f.color}" pointer-events="none"/>`; });
+  });
+  years.forEach((yr,i)=>{ s += `<g class="mcol" data-i="${i}"><rect class="mhl" x="${mg.l+band*i+2}" y="${mg.t-8}" width="${band-4}" height="${ih+8}" rx="10"/><rect x="${mg.l+band*i}" y="${mg.t-8}" width="${band}" height="${ih+8+mg.b}" fill="transparent"/></g>`; });
+  host.classList.add('mchart');
+  host.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="상위 생산시설 연도별 매출 추이" style="display:block;overflow:visible">${s}</svg><div class="mtip" hidden></div>`;
+  psBindTip(host, W, mg, band, i=>{ const yr = years[i]; const rows = facs.map(f=>({f, v:f.yr[yr]||0})).sort((a,b)=>b.v-a.v);
+    return `<div class="t">${yr}년${yr===nowY?' <span class="muted" style="font-weight:500">· 진행중</span>':''}</div>`+rows.map(r=>`<div style="display:flex;gap:6px;align-items:center"><span style="width:9px;height:9px;border-radius:50%;background:${r.f.color};flex:none"></span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.f.name)}</span><b>${amtShort(r.v)}원</b></div>`).join(''); });
 }
 function psTipRows(segs, series, total){
   const rows = series.filter(sr=>(segs[sr.key]||0)>0).sort((a,b)=>(segs[b.key]||0)-(segs[a.key]||0)).slice(0,6);
@@ -3765,7 +3918,10 @@ function psYearHtml(){
   return `<div class="ps-sub"><b>연도별 총매출</b><span class="muted"> · 막대 하나가 한 해, 색은 생산시설 · 위에 올리거나 누르면 시설별 금액</span></div>
     ${psLegend(psSeries())}
     <div id="psChart"></div>
-    <div class="ps-sub" style="margin-top:18px"><b>${y}년 생산시설 순위</b><span class="muted"> · 합계 ${amtShort(tot)}원 · ${num(list.length)}곳${y===nowY?' · 진행 중인 해(전년 대비는 지난달까지끼리 비교)':''}</span></div>
+    <div class="ps-sub" style="margin-top:22px"><b>상위 생산시설 매출 추이</b><span class="muted"> · 매출 상위 6곳이 해마다 어떻게 변했는지 (점선은 진행 중인 해)</span></div>
+    ${psLegend(PS.fac.slice(0,6).map(f=>({name:f.name,color:f.color})))}
+    <div id="psLine"></div>
+    <div class="ps-sub" style="margin-top:22px"><b>${y}년 생산시설 순위</b><span class="muted"> · 합계 ${amtShort(tot)}원 · ${num(list.length)}곳${y===nowY?' · 진행 중인 해(전년 대비는 지난달까지끼리 비교)':''}</span></div>
     <div class="seg yrs ps-years" id="psYears">${yrChips}</div>
     <div class="ps-rank" style="margin-top:10px">
     ${shown.map((f,i)=>{ const v=f.yr[y]||0; return `<div class="ps-row" data-fk="${esc(f.key)}" role="button" tabindex="0"><span class="ps-no">${i+1}</span><span class="ps-nm"><span class="ps-t"><span class="ps-dot" style="background:${f.color}"></span><span>${esc(f.name)}</span></span><span class="ps-bar"><i style="width:${Math.max(2,v/max*100).toFixed(1)}%;background:${f.color}"></i></span></span><span class="ps-amt">${won(v)}<small>${tot?(v/tot*100).toFixed(1):0}% · ${amtShort(v)}원</small></span><span class="ps-g">${psYoyHtml(psYoy(f,y))}<small>전년 대비</small></span></div>`; }).join('')}
@@ -3816,9 +3972,9 @@ function psDraw(){
   const nowY = String(new Date().getFullYear()), nowKey = psMk(new Date().getFullYear(), new Date().getMonth()+1);
   if(PS.mode==='year'){
     const series = psSeries();
-    const cols = PS.years.map(y=>({label:y+'년', year:y, total:PS.all.yr[y]||0, segs:psSegs(PS.all, f=>f.yr[y], PS_TOP), partial:y===nowY}));
-    PS.redraw = ()=> psChart(ch, cols, series, {maxBw:64, lw:44, aria:'연도별 생산시설 매출 차트', tip:i=>{ const c = cols[i], g = psYoy(PS.all, c.year);
-      return `<div class="t">${c.year}년${c.partial?' <span class="muted" style="font-weight:500">· 진행중</span>':''}</div><div class="a">${won(c.total)}</div><div style="margin:4px 0 2px">전년 대비 ${psYoyHtml(g)}</div>${psTipRows(c.segs, series, c.total)}`; }});
+    const cols = PS.years.map(y=>({label:y+'년', year:y, total:PS.all.yr[y]||0, segs:psSegs(PS.all, f=>f.yr[y], PS_TOP), partial:y===nowY, g:psYoy(PS.all,y)}));
+    PS.redraw = ()=>{ const lh = document.getElementById('psLine'); if(lh) psLines(lh, PS.years, PS.fac.slice(0,6), nowY); psChart(ch, cols, series, {maxBw:64, lw:44, badge:true, aria:'연도별 생산시설 매출 차트', tip:i=>{ const c = cols[i], g = psYoy(PS.all, c.year);
+      return `<div class="t">${c.year}년${c.partial?' <span class="muted" style="font-weight:500">· 진행중</span>':''}</div><div class="a">${won(c.total)}</div><div style="margin:4px 0 2px">전년 대비 ${psYoyHtml(g)}</div>${psTipRows(c.segs, series, c.total)}`; }}); };
   } else {
     const f = PS.fk==='__all__' ? PS.all : (PS.fac.find(x=>x.key===PS.fk) || PS.all);
     const series = f===PS.all ? psSeries() : [{key:f.key, name:f.name, color:f.color}];
