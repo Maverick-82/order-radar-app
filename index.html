@@ -10270,21 +10270,29 @@ async function woSyncSold(silent){
           if(x.item_code){ const e=g.items.get(x.item_code)||{qty:0}; e.qty+=Number(x.quantity)||0; g.items.set(x.item_code,e); } });
         if(d.length<1000) break; }
     }
-    const used=new Set(); let done=0;
+    const used=new Set(); let done=0; const picked=new Map();
     pend.sort((a,b)=> a.doc_date<b.doc_date?-1:a.doc_date>b.doc_date?1:a.id-b.id);
     for(const o of pend){
       const m=sales.get(leg.get(o.customer_id)); if(!m) continue;
-      const ol=(lines.get(o.id)||[]).filter(l=>l.item_code); if(!ol.length) continue;
+      const ol=(lines.get(o.id)||[]).filter(l=>l.item_code);
       const oi=new Map(); ol.forEach(l=>{ oi.set(l.item_code,(oi.get(l.item_code)||0)+Number(l.qty||0)); });
       const cands=[...m.values()].filter(g=>g.date>=o.doc_date && !used.has(g.date+'|'+g.no)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.no-b.no);
-      const hit=cands.find(g=>{
+      const hit=ol.length ? cands.find(g=>{
         const allIn=[...oi.keys()].every(c=>g.items.has(c)); if(!allIn) return false;
         const qtyEq=[...oi.entries()].every(([c,q])=>Number(g.items.get(c).qty)===Number(q));
         const amtEq=Math.round(g.amt)===Math.round(Number(o.total));
-        return qtyEq || amtEq; });
-      if(!hit) continue;
-      used.add(hit.date+'|'+hit.no);
-      const u=await sb.from('wo_orders').update({status:'납품',delivered_at:hit.date+'T12:00:00+09:00',sold_date:hit.date,sold_no:hit.no,sold_at:new Date().toISOString(),sold_snapshot:{sale_date:hit.date,sale_no:hit.no,amount:Math.round(hit.amt),lines:hit.rows}}).eq('id',o.id).eq('status','주문');
+        return qtyEq || amtEq; }) : null;
+      if(hit){ used.add(hit.date+'|'+hit.no); picked.set(o.id,{hit,how:'품목·금액 일치'}); }
+    }
+    // 2차: 정확히 안 맞아도 같은 거래처의 판매가 주문일 이후에 있으면 그 판매로 잡아요 (판매 1건당 주문 1건)
+    for(const o of pend){
+      if(picked.has(o.id)) continue; const m=sales.get(leg.get(o.customer_id)); if(!m) continue;
+      const hit=[...m.values()].filter(g=>g.date>=o.doc_date && !used.has(g.date+'|'+g.no)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.no-b.no)[0];
+      if(hit){ used.add(hit.date+'|'+hit.no); picked.set(o.id,{hit,how:'같은 거래처 판매'}); }
+    }
+    for(const o of pend){
+      const pk=picked.get(o.id); if(!pk) continue; const hit=pk.hit;
+      const u=await sb.from('wo_orders').update({status:'납품',delivered_at:hit.date+'T12:00:00+09:00',sold_date:hit.date,sold_no:hit.no,sold_at:new Date().toISOString(),sold_snapshot:{match:pk.how,sale_date:hit.date,sale_no:hit.no,amount:Math.round(hit.amt),lines:hit.rows}}).eq('id',o.id).eq('status','주문');
       if(!u.error) done++;
     }
     if(done){ WO.orders=null; if(!silent) toast(`판매 업로드와 맞는 주문 ${done}건을 배송완료로 처리했어요`); }
@@ -10319,15 +10327,7 @@ async function wdLoad(){
   const ids=rows.map(o=>o.id), cnt=new Map();
   for(let i=0;i<ids.length;i+=150){ const r=await sb.from('wo_order_lines').select('order_id').in('order_id',ids.slice(i,i+150)); (r.data||[]).forEach(l=>cnt.set(l.order_id,(cnt.get(l.order_id)||0)+1)); }
   rows.forEach(o=>{ o.addr_use=wdAddr(o,cm.get(o.customer_id)); o.n=cnt.get(o.id)||0; if(o.geo_addr!==o.addr_use){ o.lat=null; o.lng=null; } });
-  // 같은 거래처의 판매가 주문일 이후에 이미 있으면(판매현황 있음) 지도에서 빼요
-  const lm=new Map(); for(let i=0;i<cids.length;i+=100){ const r=await sb.from('wo_customers').select('id,legacy_customer_id').in('id',cids.slice(i,i+100)); (r.data||[]).forEach(c=>{ if(c.legacy_customer_id) lm.set(c.id,c.legacy_customer_id); }); }
-  const lids=[...new Set([...lm.values()])], sales=new Map();
-  for(let i=0;i<lids.length;i+=100){ for(let from=0;from<20000;from+=1000){
-    const r=await sb.from('sale_line').select('customer_id,sale_date,sale_no,amount').in('customer_id',lids.slice(i,i+100)).gte('sale_date',WD_FROM).order('sale_date').order('sale_no').range(from,from+999);
-    const d=r.data||[]; d.forEach(x=>{ if(!sales.has(x.customer_id)) sales.set(x.customer_id,new Map()); const m=sales.get(x.customer_id), k=x.sale_date+'|'+x.sale_no; if(!m.has(k)) m.set(k,{date:x.sale_date,no:x.sale_no,amt:0}); m.get(k).amt+=Number(x.amount)||0; });
-    if(d.length<1000) break; } }
-  const keep=[]; WD.hasSale=[];
-  rows.forEach(o=>{ const m=sales.get(lm.get(o.customer_id)); const hit=m?[...m.values()].filter(g=>g.date>=o.doc_date).sort((a,b)=>a.date<b.date?-1:1):[]; if(hit.length){ o.sale=hit[0]; o.saleN=hit.length; WD.hasSale.push(o); } else keep.push(o); });
+  const keep=rows; WD.hasSale=[];
   WD.rows=keep;
   const d=await sb.from('wo_orders').select('id,doc_no,customer_name,total,sold_date,sold_no,sold_at').not('sold_date','is',null).order('sold_at',{ascending:false}).limit(15);
   WD.done=d.data||[];
