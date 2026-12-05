@@ -2188,6 +2188,13 @@ textarea.wo-in{resize:vertical;min-height:58px;line-height:1.5}
 select.wo-in.need{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 6%,var(--surface))}
 .wo-dqrow{padding:8px 12px;margin-top:6px;border-radius:10px;background:var(--bad-soft,color-mix(in srgb,var(--bad) 8%,transparent));font-weight:700;font-size:14px;line-height:1.5}
 
+/* v4.22 주문 배송지도 */
+.dlv-no.late{background:#e5484d}
+.dlv-pin.late{background:#e5484d}
+.dlv-pin.late.on{background:#b4232a}
+.dlv-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.dlv-act .btn{min-height:34px;padding:4px 10px;font-size:13px}
+
 </style>
 </head>
 <body>
@@ -2260,7 +2267,7 @@ select.wo-in.need{border-color:var(--bad);background:color-mix(in srgb,var(--bad
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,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" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.21</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.22</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
@@ -2282,11 +2289,11 @@ select.wo-in.need{border-color:var(--bad);background:color-mix(in srgb,var(--bad
   <nav class="tabs" id="tabs" aria-label="주 메뉴">
     <button data-tab="summary" aria-selected="true"><span class="ti">📊</span><span class="tl">Dashboard</span></button>
     <button data-tab="cityhall" aria-selected="false"><span class="ti">🏛️</span><span class="tl">시청</span></button>
-    <button data-tab="delivery" aria-selected="false"><span class="ti">🚚</span><span class="tl">배송</span></button>
     <button data-tab="sales" aria-selected="false"><span class="ti">💼</span><span class="tl">영업</span></button>
     <button data-tab="report" aria-selected="false"><span class="ti">📑</span><span class="tl">리포트</span></button>
     <button data-tab="dailyreport" aria-selected="false"><span class="ti">📝</span><span class="tl">업무보고</span></button>
     <button data-tab="order" aria-selected="false"><span class="ti">🧾</span><span class="tl">주문</span></button>
+    <button data-tab="delivery" aria-selected="false"><span class="ti">🚚</span><span class="tl">배송</span></button>
   </nav>
 </header>
 
@@ -3241,6 +3248,7 @@ async function upRunSales(){
   const lrows = all.map(l=>({sale_date:l.date,sale_no:l.no,line_no:l.line,customer_id:cid.get(l.ccode),item_code:l.icode,quantity:l.qty,amount:l.amt,project:l.project,ship_note:l.ship}));
   let done = 0;
   for(const part of upChunk(lrows,1000)){ await upCall('판매 입력',()=>sb.from('sale_line').insert(part)); done += part.length; upLog(`판매 입력 ${upFmt(done)} / ${upFmt(lrows.length)}`); }
+  try{ if(typeof woSyncSold==='function') await woSyncSold(true); }catch(e){}
   return newNames.length;
 }
 
@@ -5316,7 +5324,7 @@ async function pfOpenView(o){
 // ================= 배송 (배송지도 + 거래명세서) =================
 // 거래명세서에서 고른 건을 "배송 확정"하면 내 배송지도(카카오맵)에 번호 핀으로 표시됨. 내 확정 기록은 나만 봄(DB 권한으로 막아둠).
 // 교통상황은 카카오맵 교통 레이어. 실시간 스트림이 아니라 '새로고침' 누를 때 + 화면을 보고 있는 동안 3분마다 새로 불러옴.
-let dlvSub = 'stmt'; // 'map'(배송지도) / 'stmt'(거래명세서) / 'music'(음악·라디오)
+let dlvSub = 'wmap'; // 'map'(배송지도) / 'stmt'(거래명세서) / 'music'(음악·라디오)
 const DLV = {wxOpen:null, wx:null, wxAt:0, wxBusy:false, date:null, plans:[], key:undefined, kakaoErr:'', map:null, pins:new Map(), trafficOn:true, lastTs:null, timer:null, sel:null, geoRun:0};
 const dlvToday = ()=> localYmd(new Date());
 const dlvHM = d=> String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
@@ -5481,19 +5489,22 @@ function dlvDrawWeather(){
   };
   const nowEl = box.querySelector('.wx-h.now'); // 현재 시각은 맨 앞이라 따로 스크롤 안 함
 }
-function dlvStop(){ if(DLV.timer){ clearInterval(DLV.timer); DLV.timer = null; } DLV.map = null; DLV.pins = new Map(); DLV.geoRun++; }
+function dlvStop(){ if(DLV.timer){ clearInterval(DLV.timer); DLV.timer = null; } DLV.map = null; DLV.pins = new Map(); DLV.geoRun++; try{ WD.geoRun++; WD.map = null; WD.pins = new Map(); }catch(e){} }
 function renderDeliveryView(){
   const el = document.getElementById('view-delivery'); if(!el) return;
   el.innerHTML = `<div class="subnav"><div class="seg" id="dlvSeg">
       <button data-d="stmt" aria-pressed="${dlvSub==='stmt'}">🧾 거래명세서</button>
-      <button data-d="map" aria-pressed="${dlvSub==='map'}">🗺️ 배송지도</button>
+      <button data-d="wmap" aria-pressed="${dlvSub==='wmap'}">🗺️ 배송지도</button>
+      <button data-d="map" aria-pressed="${dlvSub==='map'}">✍️ 내 배송·사인</button>
       <button data-d="music" aria-pressed="${dlvSub==='music'}">🎵 음악·라디오</button></div></div>
+    <div id="dlvWoWrap" class="${dlvSub==='wmap'?'':'hide'}"></div>
     <div id="dlvMapWrap" class="${dlvSub==='map'?'':'hide'}"></div>
     <div id="dlvMusicWrap" class="${dlvSub==='music'?'':'hide'}"></div>`;
   el.querySelector('#dlvSeg').onclick = e=>{ const b = e.target.closest('button[data-d]'); if(!b) return; dlvSub = b.dataset.d; dlvStop(); renderDeliveryView(); };
   document.getElementById('view-stmt').classList.toggle('hide', dlvSub!=='stmt');
   if(dlvSub==='stmt'){ dlvStop(); renderStmtView(); return; }
   if(dlvSub==='music'){ dlvStop(); dlvRenderMusic(); return; }
+  if(dlvSub==='wmap'){ dlvStop(); wdInit(); return; }
   dlvStop(); dlvInitMap();
 }
 
@@ -9528,6 +9539,7 @@ async function woSave(opts){
     if(ed.ctypeDirty && c.ctype){ patch.ctype=c.ctype; ed.ctypeDirty=false; }
     if(Object.keys(patch).length){ sb.from('wo_customers').update(patch).eq('id',c.id).then(()=>{}); Object.assign(c,patch); } }
   const wasNew=!ed.id; ed.id=id; Object.assign(ed.o,row,{mall_order_no:row.mall_order_no||'',due_date:row.due_date||''}); ed.lines=lines.map(l=>Object.assign(woBlankLine(),l)); ed.dirty=false; WO.openId=id; WO.orders=null;
+  try{ if(typeof wdGeoAfterSave==='function') wdGeoAfterSave(row); }catch(e){}
   toast(wasNew?`저장했어요 · 일련번호 ${row.doc_no}`:'저장했어요'); if(!(opts&&opts.silent)) woRenderEdit(); return true;
 }
 async function woGo(to){
@@ -10220,6 +10232,181 @@ async function woRenderSettings(){
     const img=new Image(); const url=URL.createObjectURL(f); img.onload=async()=>{ const s=Math.min(1,260/Math.max(img.width,img.height)); const cv=document.createElement('canvas'); cv.width=Math.round(img.width*s); cv.height=Math.round(img.height*s); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(url);
       const data=cv.toDataURL('image/png'); const r=await sb.from('wo_company').update({stamp_data:data}).eq('id',1); if(r.error){ toast('저장 실패: '+woMsg(r.error)); return; } WO.company=null; toast('직인을 저장했어요'); woRenderSettings(); };
     img.onerror=()=>toast('이미지를 읽지 못했어요'); img.src=url; };
+}
+
+// ---------- 주문 배송지도 (주문 → 지도에 찍힘 → 판매 업로드 = 배송완료 → 지도에서 빠짐) ----------
+const WD = {map:null, pins:new Map(), sel:null, rows:[], done:[], f:'', q:'', trafficOn:false, geoRun:0};
+// 납품 주소: 주문의 주소 → 비고(배송지) 안의 주소 → 거래처 주소
+function wdAddr(o, cust){
+  if(o.addr && String(o.addr).trim()) return String(o.addr).trim();
+  const m = String(o.delivery_note||'').match(/^\d{5},([^,\n]*)/); if(m && m[1].trim()) return m[1].trim();
+  return (cust && cust.addr) ? String(cust.addr).trim() : '';
+}
+// 판매 업로드로 확인된 주문을 '배송완료(납품)'로 바꿔요. 업로드 직후와 지도를 열 때 실행돼요.
+async function woSyncSold(silent){
+  try{
+    const pq=await sb.from('wo_orders').select('id,doc_no,doc_date,customer_id,total').eq('status','주문').not('customer_id','is',null).limit(2000);
+    const pend=pq.data||[]; if(!pend.length) return {done:0};
+    const cids=[...new Set(pend.map(o=>o.customer_id))], leg=new Map();
+    for(let i=0;i<cids.length;i+=100){ const r=await sb.from('wo_customers').select('id,legacy_customer_id').in('id',cids.slice(i,i+100)); (r.data||[]).forEach(c=>{ if(c.legacy_customer_id) leg.set(c.id,c.legacy_customer_id); }); }
+    const lids=[...new Set([...leg.values()])]; if(!lids.length) return {done:0};
+    const oids=pend.map(o=>o.id), lines=new Map();
+    for(let i=0;i<oids.length;i+=100){ const r=await sb.from('wo_order_lines').select('order_id,item_code,qty,amount,name').in('order_id',oids.slice(i,i+100)); (r.data||[]).forEach(l=>{ if(!lines.has(l.order_id)) lines.set(l.order_id,[]); lines.get(l.order_id).push(l); }); }
+    const minD=pend.map(o=>o.doc_date).sort()[0];
+    const sales=new Map(); // legacy customer → Map(date|no → {date,no,items:Map,amt,rows})
+    for(let i=0;i<lids.length;i+=100){
+      for(let from=0; from<20000; from+=1000){
+        const r=await sb.from('sale_line').select('customer_id,sale_date,sale_no,line_no,item_code,quantity,amount').in('customer_id',lids.slice(i,i+100)).gte('sale_date',minD).order('sale_date').order('sale_no').order('line_no').range(from,from+999);
+        const d=r.data||[]; d.forEach(x=>{ if(!sales.has(x.customer_id)) sales.set(x.customer_id,new Map()); const m=sales.get(x.customer_id), k=x.sale_date+'|'+x.sale_no; if(!m.has(k)) m.set(k,{date:x.sale_date,no:x.sale_no,items:new Map(),amt:0,rows:[]}); const g=m.get(k); g.amt+=Number(x.amount)||0; g.rows.push({item_code:x.item_code,qty:Number(x.quantity)||0,amount:Number(x.amount)||0});
+          if(x.item_code){ const e=g.items.get(x.item_code)||{qty:0}; e.qty+=Number(x.quantity)||0; g.items.set(x.item_code,e); } });
+        if(d.length<1000) break; }
+    }
+    const used=new Set(); let done=0;
+    pend.sort((a,b)=> a.doc_date<b.doc_date?-1:a.doc_date>b.doc_date?1:a.id-b.id);
+    for(const o of pend){
+      const m=sales.get(leg.get(o.customer_id)); if(!m) continue;
+      const ol=(lines.get(o.id)||[]).filter(l=>l.item_code); if(!ol.length) continue;
+      const oi=new Map(); ol.forEach(l=>{ oi.set(l.item_code,(oi.get(l.item_code)||0)+Number(l.qty||0)); });
+      const cands=[...m.values()].filter(g=>g.date>=o.doc_date && !used.has(g.date+'|'+g.no)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.no-b.no);
+      const hit=cands.find(g=>{
+        const allIn=[...oi.keys()].every(c=>g.items.has(c)); if(!allIn) return false;
+        const qtyEq=[...oi.entries()].every(([c,q])=>Number(g.items.get(c).qty)===Number(q));
+        const amtEq=Math.round(g.amt)===Math.round(Number(o.total));
+        return qtyEq || amtEq; });
+      if(!hit) continue;
+      used.add(hit.date+'|'+hit.no);
+      const u=await sb.from('wo_orders').update({status:'납품',delivered_at:hit.date+'T12:00:00+09:00',sold_date:hit.date,sold_no:hit.no,sold_at:new Date().toISOString(),sold_snapshot:{sale_date:hit.date,sale_no:hit.no,amount:Math.round(hit.amt),lines:hit.rows}}).eq('id',o.id).eq('status','주문');
+      if(!u.error) done++;
+    }
+    if(done){ WO.orders=null; if(!silent) toast(`판매 업로드와 맞는 주문 ${done}건을 배송완료로 처리했어요`); }
+    return {done};
+  }catch(e){ return {done:0,err:e}; }
+}
+// 주문 주소 → 좌표 (카카오). 결과는 주문과 geo_cache에 저장
+async function wdGeo(o){
+  if(!o.addr_use) return false;
+  const c=await sb.from('geo_cache').select('lat,lng').eq('address',o.addr_use).maybeSingle();
+  let r=c.data&&c.data.lat!=null?{lat:c.data.lat,lng:c.data.lng}:null;
+  if(!r){ r=await dlvFind({address:o.addr_use,customer_name:o.customer_name}); if(r) sb.from('geo_cache').upsert({address:o.addr_use,lat:r.lat,lng:r.lng,updated_at:new Date().toISOString()},{onConflict:'address'}).then(()=>{}); }
+  if(!r) return false;
+  o.lat=r.lat; o.lng=r.lng; o.geo_addr=o.addr_use;
+  sb.from('wo_orders').update({lat:r.lat,lng:r.lng,geo_addr:o.addr_use}).eq('id',o.id).then(()=>{});
+  return true;
+}
+// 주문을 저장하면 백그라운드로 좌표를 미리 찍어 둬요 (지도 키가 있을 때만)
+async function wdGeoAfterSave(row){
+  try{
+    if(!row || !row.id || row.status!=='주문') return;
+    const addr=wdAddr(row,null); if(!addr || (row.geo_addr===addr && row.lat!=null)) return;
+    const key=await dlvLoadKey(); if(!key) return; await dlvLoadKakao(key);
+    await wdGeo({id:row.id,addr_use:addr,customer_name:row.customer_name});
+  }catch(e){}
+}
+async function wdLoad(){
+  const q=await sb.from('wo_orders').select('id,doc_no,doc_date,customer_id,customer_name,dept,contact,contact_tel,addr,delivery_note,special_note,due_date,due_period,total,status,lat,lng,geo_addr,channel').eq('status','주문').order('due_date',{ascending:true,nullsFirst:false}).order('doc_date',{ascending:true}).order('id',{ascending:true}).limit(1500);
+  if(q.error) throw q.error;
+  const rows=q.data||[]; const cids=[...new Set(rows.map(o=>o.customer_id).filter(Boolean))], cm=new Map();
+  for(let i=0;i<cids.length;i+=100){ const r=await sb.from('wo_customers').select('id,addr').in('id',cids.slice(i,i+100)); (r.data||[]).forEach(c=>cm.set(c.id,c)); }
+  const ids=rows.map(o=>o.id), cnt=new Map();
+  for(let i=0;i<ids.length;i+=150){ const r=await sb.from('wo_order_lines').select('order_id').in('order_id',ids.slice(i,i+150)); (r.data||[]).forEach(l=>cnt.set(l.order_id,(cnt.get(l.order_id)||0)+1)); }
+  rows.forEach(o=>{ o.addr_use=wdAddr(o,cm.get(o.customer_id)); o.n=cnt.get(o.id)||0; if(o.geo_addr!==o.addr_use){ o.lat=null; o.lng=null; } });
+  WD.rows=rows;
+  const d=await sb.from('wo_orders').select('id,doc_no,customer_name,total,sold_date,sold_no,sold_at').not('sold_date','is',null).order('sold_at',{ascending:false}).limit(15);
+  WD.done=d.data||[];
+}
+const wdLate = o=>{ const t=woToday(); return o.due_date ? o.due_date<t : (Math.floor((Date.now()-new Date(o.doc_date+'T00:00:00').getTime())/864e5)>=7); };
+function wdFiltered(){
+  const t=woToday(), q=woNorm(WD.q);
+  return WD.rows.filter(o=>{
+    if(WD.f==='today' && !(o.due_date && o.due_date<=t)) return false;
+    if(WD.f==='late' && !wdLate(o)) return false;
+    if(WD.f==='nopos' && o.lat!=null) return false;
+    if(q && !woNorm([o.doc_no,o.customer_name,o.dept,o.addr_use,o.contact].join(' ')).includes(q)) return false;
+    return true; });
+}
+async function wdInit(){
+  const wrap=document.getElementById('dlvWoWrap'); if(!wrap) return;
+  wrap.innerHTML=`<div class="panel dlv-bar"><div class="dlv-ctl">
+      <button class="btn" id="wd-traffic" type="button" aria-pressed="${WD.trafficOn}">🚦 교통 ${WD.trafficOn?'켜짐':'꺼짐'}</button>
+      <button class="btn primary" id="wd-refresh" type="button">🔄 새로고침</button></div>
+      <div class="dlv-meta"><span class="small muted" id="wd-ts">판매 업로드 내용과 맞춰 보는 중…</span></div></div>
+    <div id="wd-head"></div>
+    <div class="dlv-grid"><div class="dlv-mapbox"><div id="wd-map" style="width:100%;height:100%"></div><div id="dlv-mapmsg" class="dlv-mapmsg">불러오는 중…</div></div><div id="wd-list" class="dlv-list"></div></div>
+    <div id="wd-done"></div>`;
+  const q=s=>wrap.querySelector(s);
+  q('#wd-traffic').onclick=()=>{ WD.trafficOn=!WD.trafficOn; wdTraffic(); const b=q('#wd-traffic'); b.setAttribute('aria-pressed',String(WD.trafficOn)); b.textContent='🚦 교통 '+(WD.trafficOn?'켜짐':'꺼짐'); };
+  q('#wd-refresh').onclick=()=>wdInit();
+  let sync; try{ sync=await woSyncSold(true); }catch(e){ sync={done:0}; }
+  try{ await wdLoad(); }catch(e){ q('#dlv-mapmsg').innerHTML=`<span class="err">불러오기 실패: ${esc(woMsg(e))}</span>`; return; }
+  if(!wrap.isConnected) return;
+  q('#wd-ts').textContent = sync&&sync.done ? `판매 업로드와 맞는 주문 ${sync.done}건을 배송완료로 처리했어요` : '판매 업로드 내용과 맞춰 봤어요 (새로 처리된 주문 없음)';
+  wdDrawHead(); wdDrawList(); wdDrawDone();
+  let key=null; try{ key=await dlvLoadKey(); }catch(e){}
+  if(!key){ q('#dlv-mapmsg').innerHTML='<div><b>지도 키가 아직 등록되지 않았어요</b><div class="small muted" style="margin-top:6px">배송 → 내 배송·사인 탭의 안내대로 카카오 지도 키를 등록하면 지도에 찍혀요. 목록은 지금도 볼 수 있어요.</div></div>'; return; }
+  try{ await dlvLoadKakao(key); }catch(e){ q('#dlv-mapmsg').innerHTML=`<div class="err">${esc(e.message||'지도를 불러오지 못했습니다')}</div>`; return; }
+  if(!wrap.isConnected) return;
+  q('#dlv-mapmsg').style.display='none';
+  WD.map=new kakao.maps.Map(q('#wd-map'),{center:new kakao.maps.LatLng(37.5665,126.9780),level:8});
+  try{ WD.map.addControl(new kakao.maps.ZoomControl(),kakao.maps.ControlPosition.RIGHT); }catch(e){}
+  wdTraffic(); wdDrawPins(true); wdGeoMissing();
+}
+function wdTraffic(){ if(!WD.map) return; const T=kakao.maps.MapTypeId.TRAFFIC; try{ WD.map.removeOverlayMapTypeId(T); }catch(e){} if(WD.trafficOn){ try{ WD.map.addOverlayMapTypeId(T); }catch(e){} } }
+function wdDrawHead(){
+  const h=document.getElementById('wd-head'); if(!h) return; const R=WD.rows, t=woToday();
+  const sum=R.reduce((s,o)=>s+(Number(o.total)||0),0), due=R.filter(o=>o.due_date&&o.due_date<=t).length, late=R.filter(wdLate).length, nopos=R.filter(o=>o.lat==null).length;
+  const chip=(k,l)=>`<button class="chip" type="button" data-wf="${k}" aria-pressed="${WD.f===k}">${l}</button>`;
+  h.innerHTML=`<div class="panel" style="margin:10px 0"><div class="dlv-head" style="display:flex;gap:14px;flex-wrap:wrap;align-items:baseline"><b>배송 대기 ${num(R.length)}곳</b><span class="muted">${won(sum)}</span><span class="small muted">주문이 들어오면 여기 찍히고, 판매 업로드로 확인되면 빠져요</span></div>
+    <div class="wo-row" style="margin-top:10px;gap:6px 8px;display:flex;flex-wrap:wrap;align-items:center">${chip('','전체')}${chip('today','납품지정일 도래 '+due)}${chip('late','지연 '+late)}${chip('nopos','위치 못 찾음 '+nopos)}<input class="pf-in" id="wd-q" placeholder="거래처 · 주소 · 주문번호 검색" value="${esc(WD.q)}" style="max-width:280px"></div></div>`;
+  h.onclick=e=>{ const b=e.target.closest('[data-wf]'); if(!b) return; WD.f=(WD.f===b.dataset.wf)?'':b.dataset.wf; wdDrawHead(); wdDrawList(); wdDrawPins(false); };
+  const qi=h.querySelector('#wd-q'); let tm; qi.oninput=()=>{ WD.q=qi.value; clearTimeout(tm); tm=setTimeout(()=>{ wdDrawList(); wdDrawPins(false); },200); };
+}
+function wdDrawList(){
+  const box=document.getElementById('wd-list'); if(!box) return; const P=wdFiltered();
+  if(!P.length){ box.innerHTML=`<div class="panel dlv-empty"><b>${WD.rows.length?'조건에 맞는 배송지가 없어요':'배송 대기 중인 주문이 없어요'}</b><p class="small muted" style="margin:6px 0 0">주문 탭에서 주문을 저장하면 여기에 나타나요.</p></div>`; return; }
+  box.innerHTML=P.slice(0,200).map((o,i)=>{ const miss=!o.addr_use, late=wdLate(o);
+    return `<div class="dlv-item${WD.sel===o.id?' on':''}" data-id="${o.id}"><div class="dlv-no${late?' late':''}">${i+1}</div><div class="dlv-bd">
+      <div class="dlv-nm">${esc(o.customer_name)}${o.dept?` <span class="muted">· ${esc(o.dept)}</span>`:''}</div>
+      <div class="dlv-ad small ${miss?'err':'muted'}">${o.addr_use?esc(o.addr_use):'주소가 없어요 — 주문에서 주소를 입력해 주세요'}${(o.addr_use&&o.lat==null)?` <span class="muted">(${WD.map?'위치 찾는 중…':'지도 키 등록 후 표시'})</span>`:''}</div>
+      <div class="small muted">${esc(o.doc_no)} · 주문 ${esc((o.doc_date||'').slice(5))} · 품목 ${num(o.n)} · ${won(o.total)}${o.due_date?` · <b style="color:${late?'var(--bad)':'inherit'}">납품지정 ${esc(o.due_date.slice(5))}</b>`:(o.due_period?' · 기한 '+esc(o.due_period):'')}</div>
+      ${o.special_note?`<div class="small" style="margin-top:3px">📝 ${esc(o.special_note)}</div>`:''}
+      <div class="dlv-act"><button class="btn dlv-fo" type="button" data-fo="${o.id}">📍 지도</button><button class="btn" type="button" data-open="${o.id}">📋 주문 열기</button><button class="btn" type="button" data-ok="${o.id}">✅ 배송완료</button></div></div></div>`; }).join('')
+    + (P.length>200?`<div class="small muted" style="padding:8px">앞 200곳만 보여요 (전체 ${P.length}곳)</div>`:'');
+  box.onclick=async e=>{
+    const fo=e.target.closest('[data-fo]'); if(fo){ return wdFocus(Number(fo.dataset.fo)); }
+    const op=e.target.closest('[data-open]'); if(op){ return wdOpenOrder(Number(op.dataset.open)); }
+    const ok=e.target.closest('[data-ok]'); if(ok){ const o=WD.rows.find(x=>x.id===Number(ok.dataset.ok)); if(!o||!confirm(`"${o.customer_name}" (${o.doc_no}) 배송을 완료 처리할까요?\n판매 업로드를 기다리지 않고 지금 배송완료(납품)로 바꿔요.`)) return;
+      const u=await sb.from('wo_orders').update({status:'납품',delivered_at:new Date().toISOString()}).eq('id',o.id).eq('status','주문'); if(u.error){ toast('처리 실패: '+woMsg(u.error)); return; }
+      WD.rows=WD.rows.filter(x=>x.id!==o.id); WO.orders=null; toast('배송완료로 처리했어요'); wdDrawHead(); wdDrawList(); wdDrawPins(false); return; }
+    const it=e.target.closest('.dlv-item'); if(it && !e.target.closest('button')) wdFocus(Number(it.dataset.id)); };
+}
+function wdDrawDone(){
+  const b=document.getElementById('wd-done'); if(!b) return; const D=WD.done;
+  b.innerHTML = D.length ? `<div class="panel" style="margin-top:12px"><div class="dlv-head"><b>최근 판매완료 ${D.length}건</b> <span class="small muted">판매 업로드로 배송완료가 확인된 주문 · 판매 내용은 주문에 따로 보관돼요</span></div>
+    <div class="wo-tbl" style="margin-top:8px">${D.map(d=>`<div class="wo-tr" style="grid-template-columns:104px 1fr 110px 120px;font-size:13.5px"><span>${esc(d.doc_no)}</span><b>${esc(d.customer_name)}</b><span class="muted">판매 ${esc((d.sold_date||'').slice(5))}-${esc(d.sold_no)}</span><span class="r">${won(d.total)}</span></div>`).join('')}</div></div>` : '';
+}
+async function wdOpenOrder(id){
+  const btn=document.querySelector('nav.tabs button[data-tab="order"]'); if(btn) btn.click();
+  setTimeout(()=>{ try{ WO.sub='orders'; woOpen(id); }catch(e){} },120);
+}
+function wdDrawPins(fit){
+  if(!WD.map) return; WD.pins.forEach(o=>o.ov.setMap(null)); WD.pins=new Map();
+  const bounds=new kakao.maps.LatLngBounds(); let n=0,last=null;
+  wdFiltered().forEach((o,i)=>{ if(o.lat==null) return;
+    const pos=new kakao.maps.LatLng(o.lat,o.lng); const el=document.createElement('div'); el.className='dlv-pin'+(WD.sel===o.id?' on':'')+(wdLate(o)?' late':''); el.textContent=String(i+1); el.title=o.customer_name;
+    el.addEventListener('click',()=>{ WD.sel=o.id; wdHi(); const it=document.querySelector('#wd-list .dlv-item[data-id="'+o.id+'"]'); if(it) it.scrollIntoView({block:'nearest',behavior:'smooth'}); });
+    const ov=new kakao.maps.CustomOverlay({position:pos,content:el,xAnchor:.5,yAnchor:.5,zIndex:3}); ov.setMap(WD.map); WD.pins.set(o.id,{ov,el,pos}); bounds.extend(pos); n++; last=pos; });
+  if(fit&&n){ if(n===1){ WD.map.setCenter(last); WD.map.setLevel(4); } else { try{ WD.map.setBounds(bounds,60,40,60,40); }catch(e){} } }
+}
+function wdHi(){ WD.pins.forEach((o,id)=>o.el.classList.toggle('on',id===WD.sel)); document.querySelectorAll('#wd-list .dlv-item').forEach(it=>it.classList.toggle('on',Number(it.dataset.id)===WD.sel)); }
+function wdFocus(id){ const o=WD.pins.get(id); WD.sel=id; wdHi(); if(!o||!WD.map){ toast('이 주문은 아직 위치를 못 찾았어요'); return; } WD.map.setCenter(o.pos); WD.map.setLevel(4); const bx=document.querySelector('#dlvWoWrap .dlv-mapbox'); if(bx) bx.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+async function wdGeoMissing(){
+  const run=++WD.geoRun; const todo=WD.rows.filter(o=>o.addr_use && o.lat==null && !o._fail);
+  for(const o of todo){
+    if(run!==WD.geoRun || !WD.map) return;
+    const ok=await wdGeo(o); if(run!==WD.geoRun) return; if(!ok) o._fail=true;
+    wdDrawPins(false); wdDrawList(); wdDrawHead();
+    await new Promise(r=>setTimeout(r,120));
+  }
 }
 
 </script>
