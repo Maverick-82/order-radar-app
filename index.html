@@ -1419,6 +1419,7 @@ nav.tabs button[data-tab="delivery"]{--t:var(--v-orange)}
 nav.tabs button[data-tab="sales"]{--t:var(--v-blue)}
 nav.tabs button[data-tab="report"]{--t:var(--v-purple)}
 nav.tabs button[data-tab="dailyreport"]{--t:var(--v-teal)}
+nav.tabs button[data-tab="order"]{--t:var(--v-indigo)}
 nav.tabs button[data-tab] .ti{filter:saturate(1.15)}
 nav.tabs button[data-tab]:not([aria-selected="true"]){color:color-mix(in srgb,var(--t) 62%,var(--ink-2))}
 nav.tabs button[data-tab]:not([aria-selected="true"]):hover{background:color-mix(in srgb,var(--t) 12%,var(--surface));color:var(--t)}
@@ -1882,6 +1883,183 @@ header.top::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
 .ct-more{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--surface-2)}
 .ct-more>summary{cursor:pointer;font-weight:700;font-size:14.5px}
 @media(max-width:700px){.ct-stats b{font-size:15.5px}.ct-head{grid-template-columns:1fr;padding:18px}.ct-big{justify-content:flex-start}.ct-big b{font-size:44px}.ct-list{grid-template-columns:1fr}.ct-meta .btn{margin-left:0}}
+/* ===== v4.06 주문(시험) 시스템 — wo- 접두사 ===== */
+#view-order{--wo-r:14px}
+.wo-banner{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);color:var(--warn-ink,var(--warn));border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:14px;padding:11px 15px;font-size:13.5px;font-weight:600;line-height:1.55;margin-bottom:14px}
+.wo-nav{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.wo-nav .seg button{font-size:14px;padding:8px 14px;font-weight:700}
+.wo-h1{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0}
+.wo-sub{color:var(--muted);font-size:13.5px;font-weight:600;margin-top:2px}
+.wo-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--wo-r);padding:18px 20px;box-shadow:var(--card-shadow);margin-bottom:14px;min-width:0}
+.wo-card>h2,.wo-card .wo-ch{font-size:16px;font-weight:800;margin:0 0 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;justify-content:space-between}
+.wo-card>h2{justify-content:flex-start;align-items:center}
+.wo-card>h2 small{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--muted)}
+.wo-card .wo-ch small{font-size:12.5px;font-weight:600;color:var(--muted)}
+.wo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wo-sp{flex:1}
+.wo-btn{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:12px;padding:9px 15px;cursor:pointer;transition:background-color .12s,transform .12s}
+.wo-btn:hover{background:var(--surface-2)}
+.wo-btn:active{transform:translateY(1px)}
+.wo-btn.p{background:linear-gradient(135deg,var(--accent),var(--accent-ink));color:#fff;border-color:transparent;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 38%,transparent)}
+.wo-btn.p:hover{filter:brightness(1.07)}
+.wo-btn.g{background:var(--good);color:#fff;border-color:transparent}
+.wo-btn.big{font-size:16px;padding:13px 22px;border-radius:14px}
+.wo-btn.sm{font-size:12.5px;padding:5px 10px;border-radius:9px}
+.wo-btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line-2))}
+.wo-btn[disabled]{opacity:.5;cursor:default}
+.wo-in{width:100%;font:inherit;font-size:14.5px;padding:9px 11px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);box-sizing:border-box;min-width:0}
+.wo-in:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);border-color:var(--accent)}
+.wo-in[disabled],.wo-in[readonly]{background:var(--surface-2);color:var(--ink-2)}
+textarea.wo-in{resize:vertical;min-height:58px;line-height:1.5}
+.wo-lb{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 0 4px}
+.wo-g{display:grid;gap:12px 14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.wo-g .w2{grid-column:span 2}.wo-g .wf{grid-column:1/-1}
+@media (max-width:600px){.wo-g .w2{grid-column:1/-1}}
+/* 단계 카드 */
+.wo-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.wo-stage{text-align:left;font:inherit;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 16px;cursor:pointer;box-shadow:var(--card-shadow);position:relative;overflow:hidden}
+.wo-stage::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--sc,var(--accent))}
+.wo-stage b{display:block;font-size:30px;font-weight:800;line-height:1.1;color:var(--ink)}
+.wo-stage span{font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.wo-stage small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.wo-stage[aria-pressed="true"]{outline:2px solid var(--sc,var(--accent));background:color-mix(in srgb,var(--sc,var(--accent)) 7%,var(--surface))}
+[data-st="견적"]{--sc:var(--idle)}[data-st="주문"]{--sc:var(--accent)}[data-st="납품"]{--sc:var(--cat-orange)}[data-st="청구"]{--sc:var(--cat-violet)}[data-st="입금완료"]{--sc:var(--good)}[data-st="취소"]{--sc:var(--bad)}[data-st="미수"]{--sc:var(--bad)}
+.wo-st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--sc,var(--ink-2));background:color-mix(in srgb,var(--sc,var(--idle)) 13%,transparent);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.wo-st.pay{--sc:var(--bad)}.wo-st.pay.part{--sc:var(--cat-orange)}.wo-st.pay.done{--sc:var(--good)}
+/* 목록 */
+.wo-list{display:grid;gap:8px}
+.wo-item{display:grid;grid-template-columns:128px minmax(0,1fr) 130px 150px;gap:6px 14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;box-shadow:var(--card-shadow)}
+.wo-item:hover{border-color:var(--accent);box-shadow:var(--card-shadow-hover)}
+.wo-item .no{font-size:14px;font-weight:800;color:var(--ink)}
+.wo-item .dt{font-size:12.5px;color:var(--muted);font-weight:600}
+.wo-item .nm{font-size:15.5px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+.wo-item .nm small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.wo-item .am{text-align:right;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.wo-item .am small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.wo-item .st{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+@media (max-width:760px){.wo-item{grid-template-columns:minmax(0,1fr) auto}.wo-item .no{grid-column:1}.wo-item .am{grid-column:2;grid-row:1}.wo-item .nm{grid-column:1/-1}.wo-item .st{grid-column:1/-1;flex-direction:row;justify-content:flex-start;flex-wrap:wrap}}
+.wo-ch-pill{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+/* 진행 단계 표시 */
+.wo-steps{display:flex;gap:0;margin:2px 0 16px;overflow-x:auto}
+.wo-steps .s{flex:1;min-width:84px;text-align:center;position:relative;padding-top:30px;font-size:13px;font-weight:700;color:var(--muted)}
+.wo-steps .s::before{content:"";position:absolute;left:50%;top:0;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--surface-2);border:2px solid var(--line-2);box-sizing:border-box}
+.wo-steps .s::after{content:"";position:absolute;left:calc(-50% + 11px);right:calc(50% + 11px);top:10px;height:2px;background:var(--line-2)}
+.wo-steps .s:first-child::after{display:none}
+.wo-steps .s.on{color:var(--ink)}
+.wo-steps .s.on::before{background:var(--sc,var(--accent));border-color:var(--sc,var(--accent))}
+.wo-steps .s.on::after{background:var(--sc,var(--accent))}
+.wo-steps .s.cur{color:var(--sc,var(--accent));font-size:14px}
+.wo-steps .s.cur::before{box-shadow:0 0 0 5px color-mix(in srgb,var(--sc,var(--accent)) 22%,transparent)}
+/* 주문 상세 */
+.wo-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.wo-top .t{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.wo-total{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:flex-end;align-items:baseline;margin-top:12px;padding-top:12px;border-top:2px solid var(--line)}
+.wo-total .big{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.wo-total .k{font-size:13px;color:var(--muted);font-weight:700}
+.wo-lock{background:var(--idle-soft);border:1px solid var(--line-2);border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600;margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* 품목 입력 줄 */
+.wo-lines{display:grid;gap:6px}
+.wo-lh,.wo-ln{display:grid;grid-template-columns:34px minmax(220px,1fr) 118px 70px 84px 110px 120px 34px;gap:6px;align-items:center}
+.wo-lh{font-size:12px;font-weight:800;color:var(--muted);padding:0 2px}
+.wo-ln{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:6px 6px}
+.wo-ln .i{text-align:center;font-weight:800;color:var(--muted);font-size:13px}
+.wo-ln .wo-in{padding:7px 9px;font-size:14px}
+.wo-ln .amt{text-align:right;font-weight:800;font-size:14.5px;font-variant-numeric:tabular-nums;padding-right:6px}
+.wo-ln input.r{text-align:right}
+.wo-ln .rm{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;line-height:1;border-radius:8px;height:30px}
+.wo-ln .rm:hover{background:var(--bad-soft);color:var(--bad)}
+.wo-ln .nmbox{position:relative;min-width:0}
+.wo-ln .sub{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;padding-left:3px}
+@media (max-width:860px){
+  .wo-lh{display:none}
+  .wo-ln{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .wo-ln .i{display:none}.wo-ln .nmbox{grid-column:1/-1}.wo-ln .mk{grid-column:1/3}.wo-ln .rm{grid-column:3;justify-self:end}
+  .wo-ln .amt{grid-column:1/-1;text-align:right}
+}
+/* 자동완성 드롭다운 */
+.wo-dd{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;box-shadow:var(--shadow);margin-top:4px;max-height:320px;overflow:auto;min-width:260px}
+.wo-dd button{display:block;width:100%;text-align:left;font:inherit;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 12px;cursor:pointer}
+.wo-dd button:last-child{border-bottom:0}
+.wo-dd button:hover,.wo-dd button.act{background:var(--accent-soft)}
+.wo-dd b{font-size:14px;font-weight:800;display:block;overflow-wrap:anywhere}
+.wo-dd span{font-size:12px;color:var(--muted);font-weight:600}
+.wo-dd .none{padding:12px;color:var(--muted);font-size:13px;font-weight:600}
+.wo-dd .add{color:var(--accent-ink);font-weight:800}
+.wo-code{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px}
+.wo-code.tmp{color:var(--warn-ink,var(--warn));background:var(--warn-soft);border-color:transparent}
+/* 도움말/표 */
+.wo-hint{font-size:13px;color:var(--ink-2);line-height:1.65;font-weight:500}
+.wo-hint b{color:var(--ink)}
+.wo-tbl{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.wo-tr{display:grid;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.wo-tr:last-child{border-bottom:0}
+.wo-tr.hd{background:var(--surface-2);font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.wo-tr .r{text-align:right;font-variant-numeric:tabular-nums}
+.wo-tr b{font-weight:800}
+.wo-tr:not(.hd):hover{background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.wo-tr.hl{background:var(--good-soft)}
+.wo-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.wo-kv>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--card-shadow)}
+.wo-kv .k{font-size:12.5px;font-weight:700;color:var(--muted)}
+.wo-kv .v{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.wo-kv .v.bad{color:var(--bad)}.wo-kv .v.good{color:var(--good)}
+.wo-drop{border:2px dashed var(--line-2);border-radius:14px;padding:18px;text-align:center;color:var(--ink-2);font-weight:700;font-size:14px;cursor:pointer;background:var(--surface-2)}
+.wo-drop:hover{border-color:var(--accent);color:var(--accent-ink)}
+.wo-chips{display:flex;flex-wrap:wrap;gap:6px}
+.wo-chips .chip{font-size:13px;font-weight:700}
+.wo-chips .chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent)}
+.wo-more{border:1px solid var(--line);border-radius:12px;padding:0;margin-top:10px;background:var(--surface)}
+.wo-more>summary{cursor:pointer;font-weight:800;font-size:14px;padding:11px 14px;list-style:none;color:var(--ink-2)}
+.wo-more>summary::-webkit-details-marker{display:none}
+.wo-more>summary::before{content:"▸ ";color:var(--muted)}
+.wo-more[open]>summary::before{content:"▾ "}
+.wo-more>div{padding:4px 14px 14px}
+/* 모달 */
+.wo-modal{position:fixed;inset:0;background:rgba(10,20,40,.5);z-index:300;display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow:auto}
+.wo-modal>div{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);width:min(760px,100%);padding:22px;border:1px solid var(--line)}
+.wo-modal h3{margin:0 0 12px;font-size:19px;font-weight:800}
+/* 문서 미리보기 */
+.wo-prev{position:fixed;inset:0;z-index:310;background:rgba(14,22,40,.72);display:flex;flex-direction:column}
+.wo-prev .bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.wo-prev .bar b{font-size:16px;font-weight:800}
+.wo-prev .body{flex:1;overflow:auto;padding:18px 10px 40px}
+.wo-prev .stm{display:grid;gap:16px;justify-content:center}
+.wo-prev .stm-page,.wo-prev .wq-page{box-shadow:0 2px 16px rgba(0,0,0,.35);padding:8mm 9mm;width:210mm;height:297mm;background:#fff;box-sizing:border-box;border-radius:2px;overflow:hidden}
+@media (max-width:900px){.wo-prev .stm-page,.wo-prev .wq-page{zoom:.62}}
+@media (max-width:480px){.wo-prev .stm-page,.wo-prev .wq-page{zoom:.46}}
+/* 종이 양식 (견적서·주문서) */
+.stm .wq-page{width:190.5mm;height:281mm;display:flex;flex-direction:column;gap:2mm;background:#fff}
+.stm .wq-title{text-align:center;font-size:21pt;font-weight:700;letter-spacing:.55em;padding:2mm 0 3mm;text-decoration:underline;text-underline-offset:5px}
+.stm .wq-top{display:flex;gap:2mm;align-items:stretch}
+.stm .wq-l{width:44%;display:flex;flex-direction:column;gap:2mm}
+.stm .wq-meta th{width:23mm;font-size:8.6pt}
+.stm .wq-meta td{height:6.2mm;font-size:9pt}
+.stm .wq-memo{border:1px solid #000;padding:2mm 2.5mm;font-size:8.4pt;line-height:1.5;flex:1;white-space:pre-wrap}
+.stm .wq-sup{width:56%}
+.stm .wq-sup .nm{font-size:13.5pt;font-weight:700;text-align:center;height:11mm}
+.stm .wq-sup th{width:23mm}
+.stm .wq-sup td{height:6mm;font-size:8.8pt}
+.stm .wq-sup td.sg{position:relative}
+.stm .wq-sup td.sg img,.stm .stm-stamp{position:absolute;right:2mm;top:50%;width:13mm;height:13mm;margin-top:-6.5mm;object-fit:contain;mix-blend-mode:multiply}
+.stm .wq-it th{padding:1.4mm;font-size:9pt}
+.stm .wq-it td{height:6.1mm;font-size:8.8pt;padding:.2mm 1.4mm}
+.stm .wq-it td.c{text-align:center}.stm .wq-it td.r{text-align:right}.stm .wq-it td.l{text-align:left}
+.stm .wq-pay{border:1px solid #000;padding:2.5mm 3mm;font-size:8.8pt;line-height:1.55;margin-top:auto}
+.stm .wq-pay .h{font-weight:700;font-size:9.4pt}
+.stm .wq-pay .red{color:#d00;font-weight:700;font-size:10pt}
+.stm .wq-pay .acc{white-space:pre-wrap;margin:1.5mm 0 3mm}
+.stm .wq-foot{text-align:center;font-weight:700;font-size:9.6pt;padding-top:1mm}
+.stm .wq-tot th{width:14mm;background:#ececec !important;font-size:9.4pt}
+.stm .wq-tot td{height:7mm;font-size:9.6pt}
+.stm .wq-tot td.r{text-align:right;padding-right:2mm}
+.stm .wq-inf th{width:25mm;background:#ececec !important;font-size:8.8pt;font-weight:400}
+.stm .wq-inf td{height:8mm;font-size:9pt;padding:0 2mm}
+.stm .wq-inf td.tall{height:19mm;vertical-align:top;white-space:pre-wrap;padding-top:1mm}
+@media print{
+  #stmtPrintRoot .stm .wq-page{page-break-after:always;break-after:page;box-shadow:none}
+  #stmtPrintRoot .stm .wq-page:last-child{page-break-after:auto;break-after:auto}
+}
+
 </style>
 </head>
 <body>
@@ -1954,7 +2132,7 @@ header.top::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIkAAABACAYAAAAuw1S1AAAOZklEQVR4nO2ce5zU1XXAv+f+Zl+z7EMIMLvgg4AKiAhBMSgamsbWFyjiLsguIDQ11tpqm6YmUePqp0Y00cakNZKHymN5jAREC5IoaLVoY2M0NiiKBiywsyAuj33P43fyx+zsznt22Vl3Q3/fz2f/mHvPPffM73fmPs65d8HBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHB4eRB+tuAjLykLvYdHItlnwUyHLAIqR+MDzHvsWDoRyDaL7Y9dXA0LntZXOmvqC57qMe6Vu4/D7EejivdQHXZYydsX5Zw9bcBKVm+fwguq5I6319gpAiN8mcjgAIhqK3/BOq2kOPaSOWwpv4y92TG9LcBCagKK+vm4LJWoMxBpSi9PENRWUQguJwVvi99Rlb+v2JgOckyzWF1/XcQ+RuUvB61VSnBcDcr6m5CdeBPo39CDBwnqVFDoe87KJf0So+RSlbX39wLO1x4Dw2iRgfOs+lnBs6aZHT9IpBpWdGlzGFV/QdUe7Z1S35F3flYcjUwAa0vxQ+M8QWp9e3G1m0MaX6eK89s75ENW3bn0VA0HbEvBCkDLOAgar/Oh+XbqZFgT79WJzXqYnT9dOB8BA+qRRgJoboPo7/BdeQ/qZzgP2H9cQyMYbm2/vNgP45K9n69qo3k5d9I5eBjKWW8+wbjd90BTEmvi08gtJQFI38XU55qd2PMVmz728DnkuoTDmCF7mfeyA86y7q7u1lZdwlGbkEZmsbiT7HlERZ6fp32e3WTATKk6o1ZdRAAkSLaWytS1i/fPwS/9QMyOQiAMBQxD7Km7vyMssqpqP0AqRwkLDOCkPV9avedmVFfNKvqlyByTwYHARiC0ftZVX91j/SnoP+dxOsbimp2ppl4RK6kRhOn1Bo1uKwakPLk7TRJ3EVc2NzJk3tK0/fJuG4tuhU3uO5Kal8yVtddCzo/iZ520IOgidOX2Lexon5Ct/Snof+dJGBfBNJH054UM6ru3ITizx+cgTIuoVz1OWyZT1X5Zdjy16BvxNZLETn5Vd3vngaQ1aD/DuxI7I8RjKn7ckY9K+qHYctNcY2PoXovH3lmUl1eRW7DLODxGAdXEcS+HXq32+t/J1FJfFnZxCXjE8ose26iHdSyoPxRFnoOAbDQs4cPy+4i/uUKf8kyzcnYr/IeOdYSqj1PUF2+keqyexC9L3GUMtdk1GW0AsjtskGVkP0tFpS/So3YAFRO8FNdth7lF7H2yhnUHjgvYx/puu9N46wgMqJP9at4Yj7/bN9gVEbHynCAPM+KhLY1YiP+H4AGomTdFB1K79hCOwHuS4gAV5W/kvAS4WxW1Bdm+BIXx36U37IoatEbTa7E6wdMr4KM/b8FtjW3z2YbACE2Yuu2xmPHyRh9kUoJJW1fdfoRan2/RpneWRbSM4B3UvZp8xJLyj5JWtcW8pJvzYmdYu3TUupa+UkZBIfFlKnmsLpuTlL5oIJIS3jNE5FPMrX2gP53kr4nbrQ0p4TzPtFF+lFaDbbuRqTLSYymX5gaeTtl3VdPbaDWV4fSNYLmmGKCdltSeQ0NSQhUiEzEZmJaG2J0yKndlk3CZ+okzZsot4QJIgxVoRBg2vbynbuO8153ddhA+6ApBXhmDsMzdwyu0oKeWWHnJoaHJEPgSQIxH23S9xmyj6bXp59C1DQb0HyE5E5iQiW9XhVID1MccfS5k+gLlLS3cSNCBcqZ0PE77vgxv/5nJ6L1TeBNbK0J/fIQb8z+4PK3mPiz6WB1Y97S4wlOEpBhyWU7MOqJ2yBYaeVdpji9CVISq5+W+MGtE9s6homrFA4AH6ftI4v0mZOoIoHNLGxv406gJOVD6AVGsK4YzrS24VunvXNs5K6phx57l2Gz0weo/KYu4VtbejGwJXkDFdR3YUyRZBhJ1J4AbE9a520oIdB2WozTqX0cyE8qnx84gj/OYNHfMb/8kbQ2ZJE+2d3oS+S3b+antvIQUJKxQRaYWMLYpjG3zOK1qVvTCu71vB8OQEWhTOUp3zlJ5VcdvKrjsFMXkmkLLF9hWUPy7x1ovwaNWrSKKiWyL6WqylMPAIdjykIkbutjbN4/kpX7z+v8W+M7I7296cm6k+gycvxNrESZmW3dmXAJrrYr9n2DbWXPphQKJ9ZeiS0UwaX3sbpubEzxat+XwL41QYdK+jlecVPYdgfe3+fGlC8/MBnVG+Kk/5dZ5S1p9SFxsRo5gzUHLkoquqyhBLW+h1gPd/6FyJxOSEPWp5v2EXwX5dJs6+0JrdfxrYK3H61l1G2TkgoYXQv8eWy+SEqw9UfU+t7GVh9GxmBzVvIcqKY/CBXWN5XAkMdZWfcsKkcQnYThqoQclc3GjKps1mH0apCutZBt7mSV70kCbS+yeNRRtuzO43DhBVhtN6MSndtphtxfZbY3NVkdSVo3cynKwmzqPBEEzB/GLr2M4PHkO4aq8o9REoNniKBMRuRKlLPSdOBJWReNchoit2K4G5GZCQ6ifMCCsv/KqGeh5xASZ284P3QzOfnrWeXbQsOgzRipSQgeok9RPeR4t+xNQdacRBURm3uypa+3lOfjGfPm2a+mFKgqq8VW7wmqPx3voUHJq+LyPSnRY+QF7+/2Ie75ZatBNqWozU1R/jxVZc90z57UZM1JAs9xIdDrjGM2eeFS5hPyJ38JIsrC8p8gegfwbkolwlGU12LKVAztwelJ5Q1vovaDQHNqnfp7rJy/61iUdg8RpdrzI2z5LkLyaG6Xgccw8ijVZQ8jvb9JkLU1iRqu7ottbm8oy8fDuw/UpRWqKg8HXbyHPARDZ6N2KSGrANFGhD3s9uziC758juvkuJaHMVoPduzoKbl7WDC0jmV1O3DLVETOBT0FxYVQj2W/zg0j3kqwI8+9F39rrC7bSrR9oWc7L+kr7PNNwpiJYA8HCkH82FqP0Z00l7/B1+ICgL0ga0mTtud4EUhMy/czS/6Hpavv41/7244/ZbK3uxHGDLSRBOAyD6NW97cRKWhaz0QJ8VUAUV52z2NDb3W2ehllK48AqOGNQRU80Fud2XMSzRCF7CeG5pM+RN6PiDICYS6ACseh904StCk0hosAxKZXu5oIJ30W2G0REx3VZeQ0lXA2gMnhU/d11LeuZ5oq4wQa2mD74EqOATR7mYJynhHaNMSr7huIiYxqDaZpPDOM8kWEPBX2Bv08U1rFkYhM4waG4WcYwKBWPuRj/E3jmSHC6dgcTjbhqxerye5K7wfz2H/KbI4e2UhpboAbUCYDecBuS1mTP4+PIvaqTVdAUBjcsoaLgjk0FF/PrhN9hllzEoFDCukTZf1AgcROgq3FeIxhG4CEWN76NCMUvgLhnGO+crRxLdeKcDMwDwlnnrGwm73cVVjJzwGavHha4AkDUyIvWhRycrir+Wn+sbCCTQASZJEY/gmgzU2FPZ47DUxCQeCWZDN0s/J9Y4icZ91RGqCqZT0XEuAphcFRjnV5SPhay1puc89jA8pPxDAyStVUtdhohdgKLDrRZ5i9YJqk2Ub2IyV5qVdKCvMjDtJZJpRahmdFmBcnboB7m7x4dAt5BtYQOWmvqNA5tA9Cebx5LRck6a8GmJTO3qan+WeRTgd5yw1VLRal2KxUGAwEgC0Im4BWIFcNP2xcyziB94GuszFKoyg7gf9L12cmshdMg5ezpSubeNI4CZAD1LihXJTr6Bg0FIpRnnfnMyoU5BwgclQwR5QvNjdRqXQm2fZaysXuSs5EWUz4JRo1fCO+MxXOEWUXwr0qfFOFmG1q0zoWifL1jo9vt/mplEpaJcTfa0eiVGFxYSWLCyu4SUKdzpRjhNvcc5lv20QfmN7hnsuXC+dydw8eWQJZc5JgiA1A1vbm2aLQSuMkyu7CSn4slYTcc9lB9BkN5Ycyi5bi+RwWovIrwjDoSl5KiH+IrAkK57IFwtORwCXqTVjM7y0o4IrCCh4bVMGTRDmJKJeIsDRiV8jF/CHV4dFJlSs6xA6qja9xLRMa1zIhFF7sHuyoixkRs0nWnGTQNRxEeDpb+j4LRBIO7nTe9gvZXUO0QsyBZoHImZXWgvf575g6JZJMM62h2AtaonhlFkkzviqMJfI+hMKiYPg4g3rJRSjrEBtuDNui/4DhHW2KGjf0zZowq7sbv839uYYrUUqzqbevUCX2QpPSElkUBl1pR0ULQCAgNXHHqqNGh1AOxWLH1HX3NFl5C3wTuItmDJGz9Eq7wIepGkkw4QxbVsiqkxTP4nDbZm4FVqAD4LpG31EHDFcoblzPOUXXszOqrus2YhCJfgoqafI5is8YbreVVYTXSkua1uOV63mnxUtDx66m0V1J2stcjWvTXC89QbL+IvOv4gVRbkcSLi6cNEQv0o3Ng7opfG2jcS0TgM5DSpbVg0Ce8B8FFbwM/DjSXGy+pzUYVSL/HeFzrV4679Col4JmL1tbvOxuXsf6BJW9PAAdoU9+7XkzWadKNXQFlU4m1MUT0rV+uaC1jd80e3neCL9UuhxDyXixOwE3PAqdWd5JLeNZHLL4Nzo2BTasal7HT1vWsbQFXgMmd/S5CiDH1XU0U+HS5nUsb/GSeLquB/TZlFAwk23+8IWmVQzAXU9vKLqOQyL8FR0LWhVKgS8gsdO3KKOTNE+LVNIkwr9EFX3b+DmC8LeAH8hFmKXCYiB84V35eeFcngHIs/kDEDmCYCFcrpoYs+kJfRqWL57FYeDrTZt4yGWYLTADYbwqwzM27iNCebSbQPh8iJq4ULWwM7JhPqU9alGr+KDzTIkPoKCCVxs3MM0KUAVMsYVcI+xX5WW0YzsqhIxQp3a4rRgaYroTGiJ1CHsi5QU78baMYwYdOxcxXFtYwbKWNfzWtqgycK5CvsBelA0d2/ewmkpCrb9gtga5BeF0VfJESTya4ODg4ODg4ODg4ODg4ODg4ODg4ODg4OAwEPkjAM/rqjCoYzwAAAAASUVORK5CYII=" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.05</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.06</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
@@ -1980,6 +2158,7 @@ header.top::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
     <button data-tab="sales" aria-selected="false"><span class="ti">💼</span><span class="tl">영업</span></button>
     <button data-tab="report" aria-selected="false"><span class="ti">📑</span><span class="tl">리포트</span></button>
     <button data-tab="dailyreport" aria-selected="false"><span class="ti">📝</span><span class="tl">업무보고</span></button>
+    <button data-tab="order" aria-selected="false"><span class="ti">🧾</span><span class="tl">주문</span></button>
   </nav>
 </header>
 
@@ -1990,6 +2169,7 @@ header.top::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
 <section class="view hide" id="view-products"></section>
 <section class="view hide" id="view-report"></section>
 <section class="view hide" id="view-dailyreport"></section>
+<section class="view hide" id="view-order"></section>
 <section class="view hide" id="view-delivery"></section>
 <section class="view hide" id="view-stmt"></section>
 <section class="view hide" id="view-recon"></section>
@@ -2172,17 +2352,17 @@ let CUSTS = []; // customer_stats rows, loaded once per session
 let custById = new Map();
 let currentTab = 'summary';
 let currentSalesSub = 'coretarget';
-const VIEW_IDS = ['summary','customers','delivery','sales','products','cityhall','report','dailyreport','stmt','recon','admin'];
+const VIEW_IDS = ['summary','customers','delivery','sales','products','cityhall','report','dailyreport','order','stmt','recon','admin'];
 // Supabase는 한 번에 1000줄까지만 주므로, 판매 줄이 많은 거래처는 나눠서 끝까지 가져옴
 async function sbAll(build){
   const all=[]; for(let from=0;;from+=1000){ const {data,error}=await build().range(from,from+999); if(error) return {data:all,error}; all.push(...(data||[])); if(!data||data.length<1000) break; }
   return {data:all};
 }
-const ALL_TABS = [['summary','Dashboard'],['cityhall','시청'],['delivery','배송 (배송지도·거래명세서)'],['sales','영업'],['report','경영 리포트'],['dailyreport','업무보고'],['customers','거래처'],['products','생산품']];
+const ALL_TABS = [['summary','Dashboard'],['cityhall','시청'],['delivery','배송 (배송지도·거래명세서)'],['sales','영업'],['report','경영 리포트'],['dailyreport','업무보고'],['order','주문 (시험)'],['customers','거래처'],['products','생산품']];
 const ID_DOMAIN = 'example.com'; // 아이디(able1 등)로 가입·로그인할 때 내부적으로 붙이는 주소 (실제 메일은 안 감)
 function loginEmail(v){ v = String(v||'').trim(); return v.includes('@') ? v : v.toLowerCase()+'@'+ID_DOMAIN; }
 function loginIdOnly(v){ v = String(v||'').trim(); return v.includes('@') ? v : v.toLowerCase(); }
-function canTab(t){ if(!ME) return false; if(t==='stmt') return canTab('delivery'); /* 거래명세서는 배송 화면 안에 있음 */ if(t==='admin') return ME.role==='admin'; if(ME.role==='admin') return true; if(t==='dailyreport' && ME.team) return true; /* 소속 팀이 지정된 사람은 업무보고 화면은 항상 볼 수 있음 */ return !Array.isArray(ME.tabs) || ME.tabs.includes(t); }
+function canTab(t){ if(!ME) return false; if(t==='stmt') return canTab('delivery'); /* 거래명세서는 배송 화면 안에 있음 */ if(t==='admin') return ME.role==='admin'; if(t==='order') return ME.role==='admin' || (Array.isArray(ME.tabs) && ME.tabs.includes('order')); if(ME.role==='admin') return true; if(t==='dailyreport' && ME.team) return true; /* 소속 팀이 지정된 사람은 업무보고 화면은 항상 볼 수 있음 */ return !Array.isArray(ME.tabs) || ME.tabs.includes(t); }
 
 // ---------------- Auth ----------------
 const authBoxes = ['loginBox','signupBox','forgotBox','resetBox','pendingBox'];
@@ -2399,7 +2579,7 @@ async function boot(uid){
 // 거래처·생산품 화면은 상단 탭이 아니라 '영업' 탭 안의 하위 메뉴로 들어 있음 (영업 탭이 켜진 상태로 표시)
 function navTabOf(t){ return (t==='customers' || t==='products') ? 'sales' : t; }
 function tabBtnVisible(t){ return t==='sales' ? (canTab('sales') || canTab('customers') || canTab('products')) : canTab(t); }
-const TAB_TH = {summary:'indigo',cityhall:'pink',delivery:'orange',report:'purple',dailyreport:'teal',stmt:'blue',recon:'cyan',admin:'indigo',customers:'blue',products:'pink'};
+const TAB_TH = {summary:'indigo',cityhall:'pink',delivery:'orange',report:'purple',dailyreport:'teal',order:'blue',stmt:'blue',recon:'cyan',admin:'indigo',customers:'blue',products:'pink'};
 const SUB_TH = {churn:'rose',coretarget:'orange',schools:'emerald',dong:'teal',assembly:'indigo',mofa:'cyan',contact:'violet'};
 function applyTheme(){ try{ const th = currentTab==='sales' ? (SUB_TH[currentSalesSub]||'orange') : (TAB_TH[currentTab]||'indigo'); document.body.dataset.th = th; }catch(e){} }
 function setNavSelected(){ const n = navTabOf(currentTab); document.querySelectorAll('#tabs button[data-tab]').forEach(x=> x.setAttribute('aria-selected', String(x.dataset.tab===n))); applyTheme(); }
@@ -2531,6 +2711,7 @@ function renderTab(){
   else if(currentTab==='cityhall') renderCityHallView();
   else if(currentTab==='report') renderReportView();
   else if(currentTab==='dailyreport') renderDailyReportView();
+  else if(currentTab==='order') renderOrderView();
   else if(currentTab==='stmt') renderStmtView();
   else if(currentTab==='admin') renderAdminView();
 }
@@ -2563,7 +2744,7 @@ async function renderAdminUsers(){
     <div class="adm-note">가입한(또는 관리자가 만든) 계정은 <b>승인</b>해야 데이터를 볼 수 있습니다. 승인한 뒤 아래 체크로 볼 수 있는 화면을 정합니다. 체크를 바꾸면 바로 저장됩니다. (화면 단위 제한이고, 승인을 취소하면 모든 데이터가 차단됩니다)</div>
     <div class="adm-list">${rows.map(r=>{
       const me = r.id===ME.id;
-      const tabsOn = Array.isArray(r.tabs) ? r.tabs : ALL_TABS.map(t=>t[0]);
+      const tabsOn = Array.isArray(r.tabs) ? r.tabs : ALL_TABS.map(t=>t[0]).filter(k=>k!=='order');
       return `<div class="adm-row ${r.approved?'':'pending'}" data-id="${esc(r.id)}">
         <div class="adm-head"><input class="adm-nameinp" data-act="name" value="${esc(r.name||'')}" placeholder="이름" aria-label="이름" maxlength="30"><span class="adm-id">${esc(r.login_id||'')}</span><span class="adm-id">${esc(fmtD(r.created_at))} 가입</span>
           <span class="adm-badge ${r.approved?'ok':'wait'}">${r.approved?'승인됨':'승인 대기'}</span>${me?'<span class="adm-badge">나</span>':''}</div>
@@ -4152,14 +4333,14 @@ function stmBlock(o, part, parts, used){
   const rows = o.chunkItems.map(it=>`<tr><td class="c">${esc(o.md)}</td><td class="l">${esc(it.item_name)}</td><td class="c sm">${esc(it.supplier_name)}</td><td class="r">${num(it.quantity)}</td><td class="c sm">${esc(it.unit||'')}</td><td class="r">${num(it.unit_price)}</td><td class="r">${num(it.supply_amount)}</td></tr>`).join('')
     + Array.from({length:Math.max(0,STM_ROWS-used)}).map(()=>'<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>').join('');
   const qty = o.items.reduce((s,i)=>s+(Number(i.quantity)||0),0), amt = o.items.reduce((s,i)=>s+(Number(i.supply_amount)||0),0);
-  const dept = String(o.customer).trim().split(/\s+/).pop();
-  const S = STM_SUPPLIER;
+  const dept = (o.dept!=null) ? o.dept : String(o.customer).trim().split(/\s+/).pop();
+  const S = o.sup || STM_SUPPLIER;
   return `<div class="stm-blk">
  <div class="stm-top">
   <div class="stm-lhs"><div class="stm-ttl">거래명세서${parts>1?` (${part}/${parts})`:''}</div><div class="stm-to">${esc(o.customer)} <span class="stm-gj">귀중</span></div></div>
   <table class="stm-sup">
    <tr><td rowspan="4" class="vh">공<br>급<br>자</td><th>전표번호</th><td>${esc(o.serial)}</td><th class="tf">TEL<br>FAX</th><td class="tfv">${S.tel}<br>${S.fax}</td></tr>
-   <tr><th>사업자번호</th><td>${S.biz}</td><th>성 명</th><td>${S.rep} (인)</td></tr>
+   <tr><th>사업자번호</th><td>${S.biz}</td><th>성 명</th><td style="position:relative">${S.rep} (인)${S.stamp?`<img class="stm-stamp" src="${S.stamp}" alt="">`:''}</td></tr>
    <tr><th>상 호</th><td colspan="3" class="b">${S.name}</td></tr>
    <tr><th>주 소</th><td colspan="3">${S.addr}</td></tr>
   </table>
@@ -8305,6 +8486,1249 @@ function drRenderForm(el, team){
   const d = el.querySelector('#dr-draft'); if(d) d.onclick = ()=> save('draft');
   el.querySelector('#dr-submit').onclick = ()=> save('submitted');
 }
+
+// ================= 주문 (시험 시스템) =================
+// 기존 판매·주문 데이터와 완전히 분리된 wo_ 테이블만 읽고 씁니다. (거래처·품목은 기존 것을 한 번 복사해 온 것)
+// 흐름: 견적 → 주문 → 납품 → 청구(계산서) → 입금완료.  문서(견적서·주문서·거래명세서)는 주문 하나에서 세트로 나옴.
+const WO_STAGES = ['견적','주문','납품','청구','입금완료'];
+const WO_CHANNELS = ['쇼핑몰주문','전화주문','수의계약','수의계약(연간단가)','S2B'];
+const WO = {sub:'orders', stage:'', q:'', orders:null, err:'', loading:false, openId:undefined, ed:null, company:null,
+  custQ:'', custF:'', itemQ:'', pay:null, inv:null, integ:null, cache:{prices:new Map(), depts:new Map()}};
+const woToday = ()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const woIsAdmin = ()=> !!(ME && ME.role==='admin');
+const woBal = o => Math.max(0, (Number(o.total)||0) - (Number(o.paid_total)||0));
+const woMsg = e => { const m = (e && e.message) ? e.message : String(e||''); if(/relation .*wo_.* does not exist|schema cache/i.test(m)) return '주문 시스템 DB가 아직 준비되지 않았습니다'; if(/wo_orders_mall_uq|duplicate key.*mall/i.test(m)) return '이미 입력된 쇼핑몰 주문번호입니다'; if(/duplicate key.*code/i.test(m)) return '이미 사용 중인 코드입니다'; if(/row-level security/i.test(m)) return '이 작업을 할 권한이 없습니다'; return m; };
+const woNorm = s => String(s==null?'':s).toLowerCase().replace(/\(주\)|㈜|주식회사|\(재\)|\(사\)|\(유\)|\(복\)/g,'').replace(/[\s\-_.,()\[\]{}\/\\·ㆍ'"]/g,'');
+const woNum = v => { if(v==null) return 0; if(typeof v==='number') return Number.isFinite(v)?v:0; let s=String(v).trim(); if(!s||s==='-') return 0; let neg=false; if(/^\(.*\)$/.test(s)){ neg=true; s=s.slice(1,-1); } s=s.replace(/[,원\s₩]/g,''); const n=Number(s); return Number.isFinite(n)?(neg?-n:n):0; };
+const woWon = n => (Math.round(Number(n)||0)).toLocaleString('ko-KR');
+const woMd = d => d ? String(d).slice(5,7)+'/'+String(d).slice(8,10) : '';
+const woAfter = (st, a) => WO_STAGES.indexOf(st) >= WO_STAGES.indexOf(a);
+
+// ---------- 날짜 해석 (엑셀 일련번호·문자열 모두) ----------
+function woParseDate(v){
+  if(v==null||v==='') return null;
+  const s = String(v).trim();
+  if(/^\d+(\.\d+)?$/.test(s) && !/^\d{8}$/.test(s)){
+    const n = Number(s); if(n>20000 && n<80000){
+      const ms = Math.round((n-Math.floor(n))*86400);
+      const d = new Date(Date.UTC(1899,11,30) + Math.floor(n)*864e5);
+      const hh=String(Math.floor(ms/3600)).padStart(2,'0'), mm=String(Math.floor(ms%3600/60)).padStart(2,'0'), ss=String(ms%60).padStart(2,'0');
+      return {date:d.toISOString().slice(0,10), time: ms? `${hh}:${mm}:${ss}`:''};
+    }
+  }
+  let m = /(\d{4})[.\-\/년\s]*(\d{1,2})[.\-\/월\s]*(\d{1,2})/.exec(s);
+  if(!m){ const m8 = /^(\d{4})(\d{2})(\d{2})/.exec(s); if(m8) m = m8; }
+  if(!m) return null;
+  const date = `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+  const t = /(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(s.slice(m.index+m[0].length));
+  return {date, time: t ? `${String(t[1]).padStart(2,'0')}:${t[2]}:${t[3]||'00'}` : ''};
+}
+
+// ---------- 파일 읽기 (xlsx / csv) ----------
+function woParseCsv(text){
+  const rows=[]; let row=[], cur='', q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){ cur+='"'; i++; } else q=false; } else cur+=c; }
+    else if(c==='"') q=true;
+    else if(c===','||c==='\t'){ row.push(cur); cur=''; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(cur); cur=''; rows.push(row); row=[]; }
+    else cur+=c;
+  }
+  if(cur!==''||row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(r=>r.some(x=>String(x).trim()!==''));
+}
+async function woReadTable(file){
+  const name = (file.name||'').toLowerCase();
+  if(/\.xlsx$/.test(name)) return await upReadXlsx(file);
+  if(/\.csv$|\.txt$|\.tsv$/.test(name)){
+    const buf = await file.arrayBuffer();
+    let txt = new TextDecoder('utf-8').decode(buf);
+    if(txt.includes(' ')){ try{ txt = new TextDecoder('euc-kr').decode(buf); }catch(e){} }
+    return woParseCsv(txt.replace(/^﻿/,''));
+  }
+  if(/\.xls$/.test(name)) throw new Error('.xls 파일은 읽을 수 없습니다. 엑셀에서 열어 "다른 이름으로 저장 → Excel 통합 문서(.xlsx)"로 저장한 뒤 올려 주세요');
+  throw new Error('엑셀(.xlsx) 또는 CSV 파일을 올려 주세요');
+}
+
+// ---------- 열 자동 찾기 ----------
+const WO_COLS = {
+  bank:{
+    date:{re:/거래일|일자|일시/, label:'거래일'}, time:{re:/^(거래)?(시간|시각)$/, label:'거래시간'},
+    in:{re:/^(입금|맡기신|수입)(액|금액|금)?(\(원\))?$|입금액|입금금액|맡기신금액/, ex:/자|인|처|계좌|은행/, label:'입금액'},
+    out:{re:/^(출금|지급|찾으신)(액|금액|금)?(\(원\))?$|출금액|출금금액|지급금액|찾으신금액/, ex:/자|인|처|계좌|은행/, label:'출금액'},
+    amount:{re:/^거래금액$|^금액$/, label:'거래금액(한 칸)'}, type:{re:/^(구분|입출금구분|입출구분|거래구분)$/, label:'입출 구분'},
+    balance:{re:/잔액/, label:'잔액'},
+    who:{re:/입금자|보낸|의뢰인|송금인|거래내용|내용|기재|상대|거래기록|적요/, label:'입금자/내용'},
+    memo:{re:/메모|비고|거래기록|적요|기재|내용/, label:'추가 메모'}},
+  card:{
+    date:{re:/승인일|매출일|거래일|일자|일시/, label:'승인일'}, time:{re:/승인시간|시간/, label:'승인시간'},
+    no:{re:/승인번호/, label:'승인번호'}, co:{re:/카드사|카드종류|매입사|발급사|카드명/, label:'카드사'}, cardno:{re:/카드번호/, label:'카드번호(끝4자리만 저장)'},
+    amount:{re:/승인금액|매출금액|결제금액|거래금액|^금액$/, label:'승인금액'}, type:{re:/취소|구분|상태/, label:'취소 구분'},
+    buyer:{re:/구매자|회원|고객|카드주|소지자|이름|성명|주문자/, label:'구매자'}, settle:{re:/입금예정|지급예정|정산/, label:'입금예정일'}, fee:{re:/수수료/, label:'수수료'}}
+};
+function woDetect(rows, kind){
+  const spec = WO_COLS[kind]; let hi=-1, best=0;
+  for(let i=0;i<Math.min(rows.length,40);i++){
+    const r=rows[i]||[]; let hit=0; const cells=r.map(c=>String(c==null?'':c).replace(/\s+/g,''));
+    for(const key of Object.keys(spec)) if(cells.some(c=>c && spec[key].re.test(c) && !(spec[key].ex && spec[key].ex.test(c)))) hit++;
+    if(hit>best){ best=hit; hi=i; }
+  }
+  if(hi<0 || best<2) return null;
+  const H=(rows[hi]||[]).map(c=>String(c==null?'':c).replace(/\s+/g,''));
+  const map={}, used=new Set();
+  const pick=(key,skipUsed)=>{ const sp=spec[key]; for(let c=0;c<H.length;c++){ if(!H[c]) continue; if(skipUsed&&used.has(c)) continue; if(sp.re.test(H[c]) && !(sp.ex&&sp.ex.test(H[c]))) return c; } return -1; };
+  ['date','time','in','out','amount','type','balance','no','co','cardno','settle','fee'].forEach(k=>{ if(spec[k]){ const c=pick(k,false); if(c>=0){ map[k]=c; used.add(c); } } });
+  if(kind==='bank'){
+    // 날짜 열과 시간 열이 같은 칸이면 시간 열 없음
+    if(map.time===map.date) delete map.time;
+    const WHO=['입금자','보낸','의뢰인','송금인','기재내용','거래내용','내용','거래기록','적요','메모','비고']; const ws=[];
+    WHO.forEach(k=>{ H.forEach((h,i)=>{ if(h && h.includes(k) && !ws.includes(i) && !used.has(i) && !/금액|잔액|일시|일자|시간/.test(h)) ws.push(i); }); });
+    if(ws.length){ map.who=ws[0]; used.add(ws[0]); } if(ws.length>1) map.memo=ws[1];
+  } else {
+    const a=pick('buyer',true); if(a>=0){ map.buyer=a; used.add(a); }
+  }
+  return {headerIdx:hi, headers:(rows[hi]||[]).map(c=>String(c==null?'':c).trim()), map};
+}
+
+// ---------- 행 → 거래 ----------
+function woBuildBank(rows, det, map, meta){
+  const out=[], seen={}; const g=(r,k)=> (map[k]==null||map[k]<0) ? null : r[map[k]];
+  for(let i=det.headerIdx+1;i<rows.length;i++){
+    const r=rows[i]||[]; const dt=woParseDate(g(r,'date')); if(!dt) continue;
+    let tIn=0,tOut=0;
+    if(map.in>=0||map.out>=0){ tIn=woNum(g(r,'in')); tOut=woNum(g(r,'out')); }
+    else if(map.amount>=0){ const a=woNum(g(r,'amount')); const ty=String(g(r,'type')||''); if(/출금|지급|출/.test(ty)||a<0) tOut=Math.abs(a); else tIn=Math.abs(a); }
+    if(!tIn&&!tOut) continue;
+    const kind = tIn>0 ? 'in':'out', amount = tIn>0?tIn:tOut;
+    const time = dt.time || (map.time>=0 ? String(g(r,'time')||'').trim() : '');
+    const bal = map.balance>=0 ? woNum(g(r,'balance')) : null;
+    const who = String(g(r,'who')==null?'':g(r,'who')).trim(); const memo = map.memo>=0 && map.memo!==map.who ? String(g(r,'memo')==null?'':g(r,'memo')).trim() : '';
+    const base = [dt.date,time,kind,amount,bal==null?'':bal,woNorm(who+memo)].join('|');
+    seen[base]=(seen[base]||0)+1;
+    out.push({bank:meta.bank||null, acct_alias:meta.acct||null, tx_date:dt.date, tx_time:time||null, kind, amount, balance:bal, depositor:who||null, memo:memo||null,
+      raw:Object.fromEntries(det.headers.map((h,ci)=>[h||('열'+(ci+1)), r[ci]==null?null:String(r[ci])]).filter(([k,v])=>v!=null)), batch:meta.batch, dedupe_key:base+'#'+seen[base]});
+  }
+  return out;
+}
+function woBuildCard(rows, det, map, meta){
+  const out=[], seen={}; const g=(r,k)=> (map[k]==null||map[k]<0) ? null : r[map[k]];
+  for(let i=det.headerIdx+1;i<rows.length;i++){
+    const r=rows[i]||[]; const dt=woParseDate(g(r,'date')); if(!dt) continue;
+    let amt=woNum(g(r,'amount')); if(!amt) continue;
+    const ty=String(g(r,'type')||''); const cancel = /취소/.test(ty) || amt<0;
+    const amount = cancel ? -Math.abs(amt) : Math.abs(amt);
+    const digits = String(g(r,'cardno')||'').replace(/\D/g,''); const last4 = digits.length>=4 ? digits.slice(-4) : null;
+    const no = String(g(r,'no')==null?'':g(r,'no')).trim()||null;
+    const st = map.settle>=0 ? woParseDate(g(r,'settle')) : null;
+    const base=[dt.date,no||'',cancel?'cancel':'approve',amount,last4||''].join('|'); seen[base]=(seen[base]||0)+1;
+    out.push({card_co:String(g(r,'co')||'').trim()||meta.co||null, card_last4:last4, approved_date:dt.date, approved_time:dt.time||null, approval_no:no, kind:cancel?'cancel':'approve', amount,
+      buyer:String(g(r,'buyer')||'').trim()||null, settle_date:st?st.date:null, fee:map.fee>=0?woNum(g(r,'fee')):null,
+      raw:Object.fromEntries(det.headers.map((h,ci)=>[h||('열'+(ci+1)), (/카드번호/.test(h)?null:(r[ci]==null?null:String(r[ci])))]).filter(([k,v])=>v!=null)), batch:meta.batch, dedupe_key:base+'#'+seen[base]});
+  }
+  return out;
+}
+
+// ---------- 입금 ↔ 주문 자동 맞추기 ----------
+// 점수: 금액이 남은 대금과 같으면 60, 입금자명에 기관명(또는 별칭)이 들어 있으면 30, 부서명도 들어 있으면 +10.
+// 90점 이상이 하나뿐이고 2등과 30점 이상 차이나면 '자동 확정', 그 밖엔 '추천'으로만 보여주고 사람이 누름.
+function woSubsets(orders, target, maxN){
+  const arr = orders.filter(o=>woBal(o)>0 && woBal(o)<target).sort((a,b)=>woBal(b)-woBal(a)).slice(0,24); const res=[];
+  (function dfs(i,sum,pick){
+    if(res.length>=3) return;
+    if(sum===target && pick.length>=2){ res.push(pick.slice()); return; }
+    if(i>=arr.length||pick.length>=maxN||sum>=target) return;
+    for(let j=i;j<arr.length;j++){ const b=woBal(arr[j]); if(sum+b>target) continue; pick.push(arr[j]); dfs(j+1,sum+b,pick); pick.pop(); if(res.length>=3) return; }
+  })(0,0,[]);
+  return res;
+}
+function woMatchTx(tx, orders, aliasMap){
+  const D = woNorm((tx.depositor||'')+(tx.buyer||'')+(tx.memo||'')); const A = Math.round(Number(tx.amount)||0);
+  const cands=[]; const byCust=new Map();
+  const nameHit = (o)=>{
+    const ns=[woNorm(o.customer_name)].concat((aliasMap&&aliasMap.get(o.customer_id))||[]).filter(n=>n&&n.length>=2);
+    return D.length>=2 && ns.some(n=> D.includes(n) || (D.length>=3 && n.includes(D)));
+  };
+  for(const o of orders){
+    const bal=woBal(o); if(bal<=0) continue;
+    const nm=nameHit(o); const dp = woNorm(o.dept); const dh = nm && dp.length>=2 && D.includes(dp);
+    const amt = A===bal;
+    const score=(amt?60:0)+(nm?30:0)+(dh?10:0);
+    if(nm) { if(!byCust.has(o.customer_id)) byCust.set(o.customer_id,[]); byCust.get(o.customer_id).push(o); }
+    if(score>=60 || (nm && A>0 && A<bal)) cands.push({type:'one', orders:[o], score: amt?score:Math.min(score,40), partial:!amt, nameHit:nm, deptHit:dh, amtHit:amt});
+  }
+  if(!cands.some(c=>c.amtHit&&c.nameHit)){
+    for(const list of byCust.values()){ if(list.length<2) continue;
+      woSubsets(list,A,10).forEach(sub=> cands.push({type:'combo', orders:sub, score:85, partial:false, nameHit:true, deptHit:false, amtHit:true}));
+    }
+  }
+  cands.sort((a,b)=>b.score-a.score || (a.orders[0].doc_date<b.orders[0].doc_date?-1:1));
+  const top=cands[0], second=cands[1];
+  const auto = !!top && top.type==='one' && top.score>=90 && (!second || second.score <= top.score-30);
+  return {tx, cands:cands.slice(0,5), auto};
+}
+
+// ---------- 엑셀 내려받기 ----------
+function woDownload(blob, filename){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },4000);
+}
+
+// ---------- 문서 세트: 견적서 · 주문서 · 거래명세서 ----------
+const WO_Q_ROWS = 20, WO_O_ROWS = 15;
+function woSupplier(){
+  const c = WO.company || {};
+  const S = STM_SUPPLIER;
+  return {tel:c.tel||S.tel, fax:c.fax||S.fax, biz:c.biz_no||S.biz, rep:c.rep||S.rep, name:c.name||S.name, addr:c.addr||S.addr,
+    type:c.biz_type||'', item:c.biz_item||'', stamp:c.stamp_data||'', accounts:c.bank_accounts||'', notice:c.pay_notice||'', qdays:c.quote_days||30, qnote:c.quote_note||''};
+}
+const woChunk = (a,n)=>{ const o=[]; for(let i=0;i<a.length;i+=n) o.push(a.slice(i,i+n)); return o.length?o:[[]]; };
+const woEmptyRows = (n, cols)=> Array.from({length:Math.max(0,n)}).map(()=>'<tr>'+Array.from({length:cols}).map((_,i)=>i===0?'<td>&nbsp;</td>':'<td></td>').join('')+'</tr>').join('');
+function woTo(o){ return esc(o.customer_name)+(o.dept?' '+esc(o.dept):''); }
+function woLines(lines){ return (lines||[]).filter(l=>String(l.name||'').trim()); }
+function woStampImg(S){ return S.stamp ? `<img src="${S.stamp}" alt="">` : ''; }
+
+function woQuotePages(o, lines, cust, by){
+  const S=woSupplier(), L=woLines(lines), pages=woChunk(L,WO_Q_ROWS), tot=Number(o.total)||0;
+  return pages.map((chunk,pi)=>`<div class="wq-page">
+ <div class="wq-title">견 적 서</div>
+ <div class="wq-top">
+  <div class="wq-l">
+   <table class="wq-meta gr">
+    <tr><th>일련번호</th><td>${esc(o.doc_no||'(저장 후 부여)')}${pages.length>1?` (${pi+1}/${pages.length})`:''}</td></tr>
+    <tr><th>수&nbsp;&nbsp;&nbsp;&nbsp;신</th><td style="font-weight:700">${woTo(o)} 귀중</td></tr>
+    <tr><th>T&nbsp;E&nbsp;L</th><td>${esc(o.contact_tel||(cust&&cust.tel)||'')}</td></tr>
+    <tr><th>F&nbsp;A&nbsp;X</th><td>${esc((cust&&cust.fax)||'')}</td></tr>
+    <tr><th>유효기간</th><td>견적일로 부터 ${S.qdays}일</td></tr>
+    <tr><th>작&nbsp;성&nbsp;자</th><td>${esc(by||o.created_by_name||'')}</td></tr>
+   </table>
+   <div class="wq-memo">${esc(S.qnote)}</div>
+  </div>
+  <table class="wq-sup gr">
+   <tr><td colspan="4" class="nm">${esc(S.name)}</td></tr>
+   <tr><th>사업자번호</th><td>${esc(S.biz)}</td><th style="width:16mm">대 표 자</th><td class="sg">${esc(S.rep)} (인)${woStampImg(S)}</td></tr>
+   <tr><th>주&nbsp;&nbsp;&nbsp;&nbsp;소</th><td colspan="3">${esc(S.addr)}</td></tr>
+   <tr><th>업&nbsp;&nbsp;&nbsp;&nbsp;태</th><td colspan="3">${esc(S.type)}</td></tr>
+   <tr><th>종&nbsp;&nbsp;&nbsp;&nbsp;목</th><td colspan="3">${esc(S.item)}</td></tr>
+   <tr><th>TEL/FAX</th><td colspan="3">${esc(S.tel)} / ${esc(S.fax)}</td></tr>
+  </table>
+ </div>
+ <div class="stm-sum"><span>합계금액 :&nbsp; 일금&nbsp; ${stmKorNum(tot)}&nbsp; 원정</span><span>(₩ ${num(tot)}) / ${o.tax_type==='과세'?'부가세 포함':'면세'}</span></div>
+ <table class="stm-it wq-it gr"><thead><tr><th>품명[규격]</th><th style="width:11%">수량</th><th style="width:8%">단위</th><th style="width:13%">단가</th><th style="width:15%">금액</th><th style="width:14%">적요</th></tr></thead>
+  <tbody>${chunk.map(l=>`<tr><td class="l">${esc(l.name)}</td><td class="r">${num(l.qty)}</td><td class="c">${esc(l.unit||'')}</td><td class="r">${num(l.price)}</td><td class="r">${num(l.amount!=null?l.amount:(l.qty*l.price))}</td><td class="l">${esc(l.note||'')}</td></tr>`).join('')}${woEmptyRows(WO_Q_ROWS-chunk.length,6)}</tbody></table>
+ <div class="wq-pay">
+  ${S.accounts?`<div class="h">*결제계좌</div><div class="acc">${esc(S.accounts)}</div>`:''}
+  ${S.notice?`<div class="h">*대금 입금시 유의사항</div><div class="red">${esc(S.notice).replace(/\n/g,'<br>')}</div>`:''}
+ </div>
+ <div class="wq-foot">검색창에 '에이블마켓' 또는 '장애인생산품'을 입력하세요.</div>
+</div>`).join('');
+}
+
+function woOrderPages(o, lines, cust, by){
+  const S=woSupplier(), L=woLines(lines), pages=woChunk(L,WO_O_ROWS), tot=Number(o.total)||0;
+  const qty=L.reduce((s,l)=>s+(Number(l.qty)||0),0);
+  return pages.map((chunk,pi)=>`<div class="wq-page">
+ <div class="wq-title">주 문 서</div>
+ <div class="wq-top">
+  <table class="wq-meta gr" style="width:47%">
+   <tr><th>일련번호</th><td>${esc(o.doc_no||'(저장 후 부여)')}${pages.length>1?` (${pi+1}/${pages.length})`:''}</td></tr>
+   <tr><th>작 성 자</th><td>${esc(by||o.created_by_name||'')} / [120 [2]물류창고]</td></tr>
+   <tr><th>주문방법</th><td>${esc(o.channel||'')}</td></tr>
+   <tr><th>결제조건</th><td>${esc(o.pay_terms||'')}</td></tr>
+   <tr><th>납기일자</th><td>${esc(o.due_date? o.due_date.replace(/-/g,'. '):'년 월 일')}</td></tr>
+  </table>
+  <table class="wq-meta gr" style="width:53%">
+   <tr><th>거래처명</th><td style="font-weight:700">${esc(o.customer_name)}</td></tr>
+   <tr><th>거래처코드</th><td>${esc((cust&&cust.code)||'')}</td></tr>
+   <tr><th>T E L</th><td>${esc(o.contact_tel||(cust&&cust.tel)||'')}</td></tr>
+   <tr><th>F A X</th><td>${esc((cust&&cust.fax)||'')}</td></tr>
+   <tr><th>주 소</th><td>${esc(o.addr||(cust&&cust.addr)||'')}</td></tr>
+  </table>
+ </div>
+ <div class="stm-sum"><span>합계금액 :&nbsp; 일금&nbsp; ${stmKorNum(tot)}&nbsp; 원정</span><span>${num(tot)} / ${o.tax_type==='과세'?'부가세 포함':'면세'}</span></div>
+ <table class="stm-it wq-it gr"><thead><tr><th style="width:10%">품목코드</th><th>품목명[규격]</th><th style="width:12%">생산시설</th><th style="width:7%">수량</th><th style="width:6%">단위</th><th style="width:10%">단가</th><th style="width:12%">공급가액</th><th style="width:9%">적요</th></tr></thead>
+  <tbody>${chunk.map(l=>`<tr><td class="c">${esc(l.item_code||'')}</td><td class="l">${esc(l.name)}</td><td class="c">${esc(l.maker||'')}</td><td class="r">${num(l.qty)}</td><td class="c">${esc(l.unit||'')}</td><td class="r">${num(l.price)}</td><td class="r">${num(l.amount!=null?l.amount:(l.qty*l.price))}</td><td class="l">${esc(l.note||'')}</td></tr>`).join('')}${woEmptyRows(WO_O_ROWS-chunk.length,8)}</tbody></table>
+ <table class="wq-tot gr"><tr><th>수량</th><td class="r">${num(qty)}</td><th>금액</th><td class="r">${num(o.supply_total)}</td><th>VAT</th><td class="r">${o.tax_type==='과세'?num(o.vat_total):'면세'}</td><th>합계</th><td class="r">${num(tot)}</td></tr></table>
+ <table class="wq-inf gr">
+  <tr><th>부 서 명</th><td>${esc(o.dept||'')}</td><th style="width:25mm">참조/특이사항</th><td>${esc(o.special_note||'')}</td></tr>
+  <tr><th>납품기한</th><td>${esc(o.due_period||'')}</td><th>납품지정일</th><td>${esc(o.due_date||'')}</td></tr>
+  <tr><th>담당자/연락처</th><td colspan="3">${esc([o.contact,o.contact_tel].filter(Boolean).join(' '))}</td></tr>
+  <tr><th>비고(배송지)</th><td colspan="3" class="tall">${esc(o.delivery_note||'')}</td></tr>
+ </table>
+</div>`).join('');
+}
+
+function woStmtPages(o, lines, cust){
+  const S=woSupplier(), L=woLines(lines);
+  const ob = {customer:o.customer_name, dept:o.dept||'', serial:o.doc_no||'', md:woMd(o.delivered_at? String(o.delivered_at).slice(0,10) : o.doc_date),
+    items:L.map(l=>({item_name:l.name, supplier_name:l.maker||'', quantity:l.qty, unit:l.unit||'', unit_price:l.price, supply_amount:l.amount!=null?l.amount:Math.round(l.qty*l.price), item_code:l.item_code})),
+    address:o.addr||(cust&&cust.addr)||'', email:o.email||(cust&&cust.email)||'', contact:[o.contact,o.contact_tel].filter(Boolean).join(' / '),
+    note:o.delivery_note||'', reference:o.special_note||'', sup:S};
+  return stmPagesHtml([ob]);
+}
+
+function woDocsHtml(o, lines, cust, kinds, by){
+  const parts=[];
+  if(kinds.includes('quote')) parts.push(woQuotePages(o,lines,cust,by));
+  if(kinds.includes('order')) parts.push(woOrderPages(o,lines,cust,by));
+  if(kinds.includes('stmt')) parts.push(woStmtPages(o,lines,cust));
+  return `<div class="stm">${parts.join('')}</div>`;
+}
+const WO_DOC_LBL = {quote:'견적서', order:'주문서', stmt:'거래명세서'};
+
+// 미리보기 창: 종이 모양으로 보여주고, 거기서 인쇄/PDF 저장
+function woPreview(o, lines, cust, kinds){
+  kinds = kinds && kinds.length ? kinds : ['quote','order','stmt'];
+  let el = document.getElementById('woPrev'); if(el) el.remove();
+  el = document.createElement('div'); el.id='woPrev'; el.className='wo-prev';
+  const draw = ()=>{
+    const html = woDocsHtml(o,lines,cust,kinds, o.created_by_name||(ME&&ME.name)||'');
+    el.innerHTML = `<div class="bar"><b>📄 ${esc(o.customer_name)} ${o.doc_no?'· '+esc(o.doc_no):''}</b>
+      <span class="wo-chips">${Object.keys(WO_DOC_LBL).map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${kinds.includes(k)}">${WO_DOC_LBL[k]}</button>`).join('')}</span>
+      <span class="wo-sp"></span>
+      <button class="wo-btn p" type="button" id="woPrint">🖨️ 인쇄 / PDF 저장</button><button class="wo-btn" type="button" id="woPrevX">닫기</button></div>
+      <div class="body">${kinds.length?html:'<div class="spin">위에서 출력할 문서를 골라 주세요</div>'}</div>`;
+  };
+  draw(); document.body.appendChild(el);
+  el.addEventListener('click', e=>{
+    const c=e.target.closest('button[data-k]');
+    if(c){ const k=c.dataset.k; kinds = kinds.includes(k) ? kinds.filter(x=>x!==k) : kinds.concat(k); kinds = ['quote','order','stmt'].filter(x=>kinds.includes(x)); draw(); return; }
+    if(e.target.id==='woPrevX'){ el.remove(); return; }
+    if(e.target.id==='woPrint'){
+      if(!kinds.length){ toast('출력할 문서를 골라 주세요'); return; }
+      const root=document.getElementById('stmtPrintRoot'); root.innerHTML = woDocsHtml(o,lines,cust,kinds,o.created_by_name||(ME&&ME.name)||'');
+      const clear=()=>{ root.innerHTML=''; window.removeEventListener('afterprint',clear); }; window.addEventListener('afterprint',clear);
+      setTimeout(()=>window.print(),80);
+    }
+  });
+}
+
+// 이카운트 판매입력 엑셀 (기존 배송 탭과 같은 양식). 판매로 잡을 때 이 파일을 이카운트에 올리면 됨.
+function woEcExport(o, lines, cust){
+  const L=woLines(lines).filter(l=>l.qty>0);
+  if(!L.length){ toast('엑셀에 넣을 품목이 없습니다'); return false; }
+  const ord = {src:'order', customer:o.customer_name, date:o.doc_date, ddate:(o.delivered_at?String(o.delivered_at).slice(0,10):o.doc_date), delivery_note:o.delivery_note||'', reference:o.special_note||'', contact:[o.contact,o.contact_tel].filter(Boolean).join(' / '),
+    xl:{code:(cust&&cust.code&&!cust.code_temp)?cust.code:'', project:ecProjCode(o.channel)||'02', email:o.email||'', shop:o.mall_order_no||'', date:o.doc_date},
+    items:L.map(l=>({item_code:l.item_code||'', quantity:l.qty, unit_price:l.price, supply_amount:l.amount!=null?l.amount:Math.round(l.qty*l.price), supplier_name:l.maker||''}))};
+  return ecDownload([ord]);
+}
+
+// ---------- 화면 뼈대 ----------
+const WO_SUBS = [['orders','📋 주문'],['pay','💰 입금·미수금','admin'],['invoice','🧾 계산서','admin'],['customers','🏢 거래처'],['items','📦 품목'],['settings','⚙️ 설정·연동','admin']];
+async function renderOrderView(){
+  const el = document.getElementById('view-order'); if(!el) return;
+  if(!WO.sub || (!woIsAdmin() && ['pay','invoice','settings'].includes(WO.sub))) WO.sub='orders';
+  const subs = WO_SUBS.filter(s=>!s[2] || woIsAdmin());
+  el.innerHTML = `<div class="wo-banner"><span>🧪</span><span>시험 중인 주문 시스템이에요. 기존 판매·주문 데이터와 완전히 분리돼 있어서, 여기서 입력하거나 지워도 기존 화면의 숫자는 바뀌지 않아요.</span></div>
+    <div class="wo-nav"><div class="seg" id="woSeg">${subs.map(s=>`<button type="button" data-s="${s[0]}" aria-pressed="${WO.sub===s[0]}">${s[1]}</button>`).join('')}</div>
+      <button class="wo-btn p" type="button" id="woNew">➕ 새 주문</button></div>
+    <div id="woBody"></div>`;
+  el.querySelector('#woSeg').onclick = e=>{ const b=e.target.closest('button[data-s]'); if(!b) return; WO.sub=b.dataset.s; WO.openId=undefined; WO.ed=null; renderOrderView(); };
+  el.querySelector('#woNew').onclick = ()=>{ WO.sub='orders'; WO.ed=woNewEd(); WO.openId=null; renderOrderView(); };
+  woRoute();
+}
+async function woRoute(){
+  const body = document.getElementById('woBody'); if(!body) return;
+  if(!WO.company) woLoadCompany();
+  if(WO.sub==='orders') return WO.openId!==undefined ? woRenderEdit() : woRenderList();
+  if(WO.sub==='customers') return woRenderCustomers();
+  if(WO.sub==='items') return woRenderItems();
+  if(WO.sub==='pay') return woRenderPay();
+  if(WO.sub==='invoice') return woRenderInvoice();
+  if(WO.sub==='settings') return woRenderSettings();
+}
+async function woLoadCompany(force){
+  if(WO.company && !force) return WO.company;
+  const {data} = await sb.from('wo_company').select('*').eq('id',1).maybeSingle();
+  WO.company = data || {}; return WO.company;
+}
+async function woLoadOrders(){
+  const {data,error} = await sb.from('wo_orders').select('*').order('doc_date',{ascending:false}).order('id',{ascending:false}).limit(800);
+  if(error){ WO.err = woMsg(error); WO.orders=[]; return; }
+  WO.err=''; WO.orders = data||[];
+}
+
+// ---------- 주문 목록 ----------
+const woPayState = o => o.status==='입금완료' ? 'done' : ((Number(o.paid_total)||0)>0 ? 'part' : ((o.status==='납품'||o.status==='청구') ? 'none' : ''));
+function woOrderRow(o){
+  const ps = woPayState(o);
+  return `<div class="wo-item" data-id="${o.id}" data-st="${o.status}">
+    <div><div class="no">${esc(o.doc_no)}</div><div class="dt">${esc(o.doc_date||'')}</div></div>
+    <div class="nm">${esc(o.customer_name)}${o.dept?` <span class="muted" style="font-weight:700">· ${esc(o.dept)}</span>`:''}<small>${esc(o.channel)}${o.mall_order_no?' · 쇼핑몰 '+esc(o.mall_order_no):''}${o.contact?' · '+esc(o.contact):''}</small></div>
+    <div class="am">${woWon(o.total)}원${ps==='part'||ps==='none'?`<small>미수 ${woWon(woBal(o))}원</small>`:''}</div>
+    <div class="st"><span class="wo-st">${esc(o.status)}</span>${ps==='part'?'<span class="wo-st pay part">일부입금</span>':ps==='none'?'<span class="wo-st pay">입금 전</span>':''}</div></div>`;
+}
+async function woRenderList(){
+  const body = document.getElementById('woBody');
+  if(!WO.orders){ body.innerHTML='<div class="spin">주문을 불러오는 중…</div>'; await woLoadOrders(); if(WO.sub!=='orders'||WO.openId!==undefined) return; }
+  if(WO.err){ body.innerHTML=`<div class="wo-card"><span class="err">${esc(WO.err)}</span></div>`; return; }
+  const all = WO.orders;
+  const by = st => all.filter(o=>o.status===st);
+  const unpaid = all.filter(o=>(o.status==='납품'||o.status==='청구') && woBal(o)>0);
+  const sum = (a,f)=>a.reduce((s,o)=>s+(f?f(o):Number(o.total)||0),0);
+  const cards = WO_STAGES.map(st=>{ const a=by(st); return `<button class="wo-stage" type="button" data-st="${st}" data-f="${st}" aria-pressed="${WO.stage===st}"><span>${st}</span><b>${a.length}</b><small>${woWon(sum(a))}원</small></button>`; }).join('')
+    + `<button class="wo-stage" type="button" data-st="미수" data-f="unpaid" aria-pressed="${WO.stage==='unpaid'}"><span>받을 돈</span><b>${unpaid.length}</b><small>${woWon(sum(unpaid,woBal))}원</small></button>`;
+  body.innerHTML = `<div class="wo-stages">${cards}</div>
+    <div class="wo-row" style="margin-bottom:12px"><input class="wo-in" id="woQ" style="max-width:420px" placeholder="거래처 · 부서 · 일련번호 · 쇼핑몰 주문번호 검색" value="${esc(WO.q)}">
+      <button class="chip" type="button" id="woShowAll" aria-pressed="${WO.stage===''}">전체 보기</button>
+      <button class="chip" type="button" data-f="취소" aria-pressed="${WO.stage==='취소'}">취소 ${by('취소').length}건</button></div>
+    <div class="wo-list" id="woListBox"></div>`;
+  const draw = ()=>{
+    const q=woNorm(WO.q);
+    let rows = all.filter(o=>{
+      if(WO.stage==='unpaid') { if(!((o.status==='납품'||o.status==='청구') && woBal(o)>0)) return false; }
+      else if(WO.stage) { if(o.status!==WO.stage) return false; }
+      else if(o.status==='취소') return false;
+      if(q){ const hay=woNorm([o.doc_no,o.customer_name,o.dept,o.mall_order_no,o.contact].join(' ')); if(!hay.includes(q)) return false; }
+      return true; });
+    const box=document.getElementById('woListBox'); if(!box) return;
+    box.innerHTML = rows.length ? rows.slice(0,150).map(woOrderRow).join('') + (rows.length>150?`<div class="small muted" style="padding:8px">앞 150건만 보여요. 검색으로 좁혀 주세요 (전체 ${rows.length}건)</div>`:'')
+      : `<div class="wo-card" style="text-align:center;padding:34px 20px"><div style="font-size:34px">🧾</div><div style="font-weight:800;font-size:17px;margin:6px 0">${all.length?'조건에 맞는 주문이 없어요':'아직 주문이 없어요'}</div><div class="wo-hint">${all.length?'':'위의 <b>➕ 새 주문</b>을 눌러 첫 주문을 입력해 보세요.<br>입력하면 견적서·주문서·거래명세서가 세트로 나와요.'}</div></div>`;
+  };
+  draw();
+  body.onclick = e=>{
+    const st=e.target.closest('[data-f]'); if(st){ WO.stage = (WO.stage===st.dataset.f)?'':st.dataset.f; return woRenderList(); }
+    if(e.target.id==='woShowAll'){ WO.stage=''; WO.q=''; return woRenderList(); }
+    const it=e.target.closest('.wo-item[data-id]'); if(it) woOpen(Number(it.dataset.id));
+  };
+  const q=document.getElementById('woQ'); let t; q.oninput=()=>{ WO.q=q.value; clearTimeout(t); t=setTimeout(draw,120); };
+}
+
+// ---------- 주문 입력 / 상세 ----------
+let _woLineKey = 1;
+const woBlankLine = ()=>({_k:_woLineKey++, item_id:null, item_code:'', name:'', maker:'', unit:'개', qty:'', price:'', note:'', _src:''});
+function woNewEd(){
+  return {id:null, dirty:false, cust:null, lastOrder:null, log:null, pays:null,
+    o:{doc_no:'', doc_date:woToday(), channel:'전화주문', status:'주문', tax_type:'면세', pay_terms:'무통장', customer_id:null, customer_name:'', dept:'', contact:'', contact_tel:'', email:'', addr:'',
+      mall_order_no:'', due_period:'', due_date:'', delivery_note:'', special_note:'', supply_total:0, vat_total:0, total:0, paid_total:0},
+    lines:[woBlankLine()]};
+}
+const woLocked = ed => !!(ed.id && (woAfter(ed.o.status,'청구') || ed.o.status==='취소'));
+function woCalc(ed){
+  let s=0; ed.lines.forEach(l=>{ l.amount = Math.round((Number(l.qty)||0)*(Number(l.price)||0)); if(String(l.name||'').trim()) s+=l.amount; });
+  const v = ed.o.tax_type==='과세' ? Math.round(s*0.1) : 0; return {supply:s, vat:v, total:s+v};
+}
+async function woOpen(id){
+  WO.sub='orders'; const body=document.getElementById('woBody'); if(body) body.innerHTML='<div class="spin">불러오는 중…</div>';
+  const [{data:o,error},{data:ls}] = await Promise.all([ sb.from('wo_orders').select('*').eq('id',id).single(), sb.from('wo_order_lines').select('*').eq('order_id',id).order('line_no') ]);
+  if(error||!o){ toast('주문을 불러오지 못했습니다: '+woMsg(error)); WO.openId=undefined; return woRenderList(); }
+  let cust=null; if(o.customer_id){ const r=await sb.from('wo_customers').select('*').eq('id',o.customer_id).maybeSingle(); cust=r.data||null; }
+  const ed = woNewEd(); ed.id=o.id; ed.o=Object.assign({}, o, {mall_order_no:o.mall_order_no||'', due_date:o.due_date||'', dept:o.dept||'', contact:o.contact||'', contact_tel:o.contact_tel||'', email:o.email||'', addr:o.addr||'', due_period:o.due_period||'', delivery_note:o.delivery_note||'', special_note:o.special_note||''});
+  ed.lines = (ls||[]).map(l=>Object.assign(woBlankLine(), l)); if(!ed.lines.length) ed.lines=[woBlankLine()];
+  ed.cust=cust; WO.ed=ed; WO.openId=id; woRenderEdit();
+}
+function woBack(){ WO.openId=undefined; WO.ed=null; WO.orders=null; renderOrderView(); }
+
+function woLineHtml(l,i,lock){
+  return `<div class="wo-ln" data-i="${i}"><div class="i">${i+1}</div>
+    <div class="nmbox"><input class="wo-in" data-l="name" data-i="${i}" placeholder="품목명 · 코드 검색 (예: 복사용지)" value="${esc(l.name)}" autocomplete="off"${lock?' disabled':''}>
+      <div class="sub" id="woSub${i}">${woLineSub(l)}</div></div>
+    <input class="wo-in mk" data-l="maker" data-i="${i}" placeholder="생산시설" value="${esc(l.maker)}"${lock?' disabled':''}>
+    <input class="wo-in" data-l="unit" data-i="${i}" placeholder="단위" value="${esc(l.unit)}"${lock?' disabled':''}>
+    <input class="wo-in r" data-l="qty" data-i="${i}" inputmode="decimal" placeholder="수량" value="${esc(l.qty)}"${lock?' disabled':''}>
+    <input class="wo-in r" data-l="price" data-i="${i}" inputmode="numeric" placeholder="단가" value="${esc(l.price)}"${lock?' disabled':''}>
+    <div class="amt" id="woAmt${i}">${woWon((Number(l.qty)||0)*(Number(l.price)||0))}</div>
+    ${lock?'<span></span>':`<button class="rm" type="button" data-rm="${i}" title="이 줄 지우기">×</button>`}</div>`;
+}
+function woLineSub(l){
+  const bits=[]; if(l.item_code) bits.push('코드 '+esc(l.item_code)); if(l._src) bits.push(esc(l._src));
+  if(l.name && !l.item_id && !l.item_code) bits.push('<span style="color:var(--warn)">목록에 없는 품목 — 고르면 단가가 자동으로 들어와요</span>');
+  return bits.join(' · ');
+}
+function woDrawLines(){
+  const ed=WO.ed, lock=woLocked(ed); const box=document.getElementById('woLines'); if(!box) return;
+  box.innerHTML = `<div class="wo-lh"><span></span><span>품목명[규격]</span><span>생산시설</span><span>단위</span><span style="text-align:right">수량</span><span style="text-align:right">단가</span><span style="text-align:right;padding-right:6px">금액</span><span></span></div>`
+    + ed.lines.map((l,i)=>woLineHtml(l,i,lock)).join('');
+  woDrawTotals();
+}
+function woDrawTotals(){
+  const ed=WO.ed, c=woCalc(ed); const t=document.getElementById('woTot'); if(!t) return;
+  t.innerHTML = `<div><span class="k">공급가액</span> <b>${woWon(c.supply)}</b></div>${ed.o.tax_type==='과세'?`<div><span class="k">부가세</span> <b>${woWon(c.vat)}</b></div>`:'<div><span class="k">부가세</span> <b>면세</b></div>'}<div><span class="k">합계</span> <span class="big">${woWon(c.total)}원</span></div>`;
+  ed.lines.forEach((l,i)=>{ const a=document.getElementById('woAmt'+i); if(a) a.textContent=woWon(l.amount||0); });
+}
+function woStepsHtml(st){
+  if(st==='취소') return '<div class="wo-lock" style="background:var(--bad-soft);color:var(--bad)">🚫 취소된 주문이에요. 숫자에 잡히지 않아요.</div>';
+  const idx=WO_STAGES.indexOf(st);
+  return `<div class="wo-steps">${WO_STAGES.map((s,i)=>`<div class="s${i<=idx?' on':''}${i===idx?' cur':''}" data-st="${s}">${s}</div>`).join('')}</div>`;
+}
+function woNextBtns(ed){
+  if(!ed.id) return '';
+  const st=ed.o.status, adm=woIsAdmin(); const b=[];
+  if(st==='견적') b.push(`<button class="wo-btn p big" type="button" data-go="주문">📤 주문으로 확정</button>`);
+  if(st==='주문') b.push(`<button class="wo-btn p big" type="button" data-go="납품">🚚 납품 확정</button>`);
+  if(st==='납품') b.push(adm ? `<button class="wo-btn p big" type="button" data-act="toInvoice">🧾 계산서 발행 대기에 올리기</button>` : `<span class="wo-hint">계산서 발행은 관리자가 해요</span>`);
+  if(st==='청구') b.push(adm ? `<button class="wo-btn p big" type="button" data-act="addPay">💰 입금 직접 입력</button><span class="wo-hint">통장·카드 엑셀을 올리면 자동으로 맞춰져요 → 입금·미수금</span>` : `<span class="wo-hint">입금 확인은 관리자가 해요</span>`);
+  if(st==='입금완료') b.push(`<span class="wo-st" data-st="입금완료" style="font-size:15px;padding:7px 16px">✅ 입금까지 모두 끝났어요</span>`);
+  return b.join('');
+}
+function woRenderEdit(){
+  const body=document.getElementById('woBody'); if(!body||!WO.ed) return; const ed=WO.ed, o=ed.o, lock=woLocked(ed), adm=woIsAdmin(), saved=!!ed.id;
+  const dis = lock?' disabled':'';
+  const inp=(f,ph,ex='')=>`<input class="wo-in" data-o="${f}" value="${esc(o[f])}" placeholder="${ph||''}"${dis} ${ex}>`;
+  body.innerHTML = `
+  <div class="wo-top"><div><button class="wo-btn sm" type="button" id="woBack">← 주문 목록</button></div><div class="wo-sp"></div>
+    ${saved?`<span class="wo-st" data-st="${o.status}" style="font-size:14px;padding:5px 14px">${esc(o.status)}</span>`:''}</div>
+  <div class="wo-top"><div class="t">${saved?esc(o.doc_no):'새 주문 입력'}${saved&&o.channel?`<span class="wo-ch-pill">${esc(o.channel)}</span>`:''}</div></div>
+  ${saved?woStepsHtml(o.status):''}
+  ${lock&&o.status!=='취소'?`<div class="wo-lock">🔒 청구 이후에는 내용을 고칠 수 없어요. 고쳐야 하면 <button class="wo-btn sm" type="button" data-act="unlock">납품 단계로 되돌리기</button> <span class="muted">(기록이 남아요)</span></div>`:''}
+  ${saved?`<div class="wo-card"><div class="wo-row">${woNextBtns(ed)}<span class="wo-sp"></span>
+     <button class="wo-btn p" type="button" data-doc="quote,order,stmt">📄 문서 세트 (견적서+주문서+명세서)</button>
+     <button class="wo-btn" type="button" data-doc="quote">견적서</button><button class="wo-btn" type="button" data-doc="order">주문서</button><button class="wo-btn" type="button" data-doc="stmt">거래명세서</button></div></div>`:''}
+  <div class="wo-card"><h2>1. 누구에게 <small>거래처를 검색해서 고르세요</small></h2>
+    <div class="wo-g">
+      <div class="w2" style="position:relative"><label class="wo-lb">거래처</label><input class="wo-in" id="woCust" autocomplete="off" placeholder="거래처 이름이나 코드로 검색" value="${esc(o.customer_name)}"${dis}>
+        <div id="woCustInfo" class="small" style="margin-top:4px;font-weight:600">${woCustInfo(ed)}</div></div>
+      <div><label class="wo-lb">부서명</label><input class="wo-in" data-o="dept" list="woDeptList" value="${esc(o.dept)}" placeholder="예: 운영지원과"${dis}><datalist id="woDeptList"></datalist></div>
+      <div><label class="wo-lb">담당자</label>${inp('contact','')}</div>
+      <div><label class="wo-lb">연락처</label>${inp('contact_tel','')}</div>
+      <div><label class="wo-lb">이메일</label>${inp('email','')}</div>
+      <div class="w2"><label class="wo-lb">주소</label>${inp('addr','')}</div>
+    </div><div id="woLastBox" style="margin-top:10px"></div></div>
+  <div class="wo-card"><h2>2. 어떤 주문 <small>주문 경로와 조건</small></h2>
+    <div class="wo-g">
+      <div><label class="wo-lb">주문 경로</label><select class="wo-in" data-o="channel"${dis}>${WO_CHANNELS.map(c=>`<option${o.channel===c?' selected':''}>${c}</option>`).join('')}</select></div>
+      <div><label class="wo-lb">쇼핑몰 주문번호 <span class="muted">(쇼핑몰 주문일 때)</span></label>${inp('mall_order_no','예: 20261126-15351918')}</div>
+      <div><label class="wo-lb">주문 날짜</label><input class="wo-in" type="date" data-o="doc_date" value="${esc(o.doc_date)}"${dis}></div>
+      <div><label class="wo-lb">결제조건</label>${inp('pay_terms','')}</div>
+      <div><label class="wo-lb">납품기한</label>${inp('due_period','예: 12.01~12.18')}</div>
+      <div><label class="wo-lb">납품지정일</label><input class="wo-in" type="date" data-o="due_date" value="${esc(o.due_date)}"${dis}></div>
+      <div><label class="wo-lb">과세 구분</label><select class="wo-in" data-o="tax_type"${dis}><option${o.tax_type==='면세'?' selected':''}>면세</option><option${o.tax_type==='과세'?' selected':''}>과세</option></select></div>
+    </div></div>
+  <div class="wo-card"><h2>3. 무엇을 <small>품목을 검색해서 고르면 단가가 자동으로 들어와요</small></h2>
+    <div class="wo-lines" id="woLines"></div>
+    ${lock?'':'<div class="wo-row" style="margin-top:10px"><button class="wo-btn" type="button" id="woAddLine">＋ 품목 줄 추가</button></div>'}
+    <div class="wo-total" id="woTot"></div></div>
+  <div class="wo-card"><h2>4. 전달사항</h2><div class="wo-g">
+    <div class="w2"><label class="wo-lb">비고 (배송지)</label><textarea class="wo-in" data-o="delivery_note"${dis}>${esc(o.delivery_note)}</textarea></div>
+    <div class="w2"><label class="wo-lb">참조 / 특이사항</label><textarea class="wo-in" data-o="special_note"${dis}>${esc(o.special_note)}</textarea></div></div></div>
+  ${lock?'':`<div class="wo-card"><div class="wo-row">${saved
+      ? `<button class="wo-btn p big" type="button" id="woSave">💾 저장</button>`
+      : `<button class="wo-btn p big" type="button" id="woSave" data-as="주문">💾 주문으로 저장</button><button class="wo-btn big" type="button" id="woSaveQ" data-as="견적">견적서만 만들기 (견적 단계로 저장)</button>`}
+      <span class="wo-sp"></span>${saved?`<button class="wo-btn" type="button" data-act="copy">📑 복사해서 새 주문</button>`:''}
+      ${saved&&['견적','주문','납품'].includes(o.status)?`<button class="wo-btn danger" type="button" data-act="cancel">주문 취소</button>`:''}
+      ${saved&&['견적','주문','취소'].includes(o.status)?`<button class="wo-btn danger" type="button" data-act="del">삭제</button>`:''}</div></div>`}
+  ${lock&&saved?`<div class="wo-card"><div class="wo-row"><button class="wo-btn" type="button" data-act="copy">📑 복사해서 새 주문</button></div></div>`:''}
+  ${saved?`<details class="wo-more" id="woPayD"${adm?'':' hidden'}><summary>💰 입금 내역</summary><div id="woPays"><div class="spin">불러오는 중…</div></div></details>
+  <details class="wo-more" id="woLogD"><summary>🕘 변경 기록</summary><div id="woLog"><div class="spin">불러오는 중…</div></div></details>
+  <details class="wo-more"><summary>📤 이카운트 판매입력 엑셀 (판매로 잡을 때)</summary><div><div class="wo-hint" style="margin:6px 0 10px">기존 <b>배송 → 거래명세서</b>에서 받던 것과 같은 양식이에요. 이 파일을 이카운트 <b>웹자료올리기</b>에 올리면 판매로 잡혀요. (이 시스템의 숫자는 이카운트와 별개예요)</div>
+     <button class="wo-btn" type="button" data-act="ec">📥 판매입력 엑셀 받기</button> ${o.ecount_exported_at?`<span class="small muted">마지막으로 받은 때 ${esc(String(o.ecount_exported_at).slice(0,16).replace('T',' '))}</span>`:''}</div></details>`:''}`;
+  woDrawLines();
+  woBindEdit(body);
+  if(ed.cust) woLoadDepts(ed.cust.id);
+  if(saved) woLoadExtras();
+}
+function woCustInfo(ed){
+  const c=ed.cust; if(!c) return ed.o.customer_name ? '<span style="color:var(--warn)">목록에서 거래처를 골라 주세요 (없으면 새로 등록)</span>' : '<span class="muted">거래처를 고르면 부서·주소·담당자가 자동으로 채워져요</span>';
+  return `<span class="wo-code${c.code_temp?' tmp':''}">${c.code_temp?'임시코드 ':'코드 '}${esc(c.code)}</span>${c.biz_no?'<span class="muted">사업자 '+esc(c.biz_no)+'</span>':''}`;
+}
+async function woLoadDepts(cid){
+  let list = WO.cache.depts.get(cid);
+  if(!list){ const {data}=await sb.from('wo_customer_depts').select('*').eq('customer_id',cid).order('updated_at',{ascending:false}); list=data||[]; WO.cache.depts.set(cid,list); }
+  const dl=document.getElementById('woDeptList'); if(dl) dl.innerHTML = list.map(d=>`<option value="${esc(d.dept)}">`).join('');
+}
+async function woLoadExtras(){
+  const id=WO.ed&&WO.ed.id; if(!id) return;
+  const {data:lg}=await sb.from('wo_order_log').select('*').eq('order_id',id).order('at',{ascending:false}).limit(40);
+  const L=document.getElementById('woLog'); if(L && WO.ed && WO.ed.id===id){
+    const lbl={status:'단계',customer_name:'거래처',dept:'부서',total:'합계',channel:'경로',mall_order_no:'쇼핑몰번호',doc_date:'날짜',addr:'주소',delivery_note:'배송지',special_note:'특이사항',contact:'담당자',contact_tel:'연락처',email:'이메일',pay_terms:'결제조건',due_period:'납품기한',due_date:'납품지정일',tax_type:'과세구분',supply_total:'공급가액',vat_total:'부가세',customer_id:'거래처'};
+    L.innerHTML = (lg&&lg.length) ? `<div class="wo-tbl">${lg.map(r=>{
+      const d=r.detail||{}; const txt = r.action==='생성' ? '주문을 만들었어요' : Object.keys(d).filter(k=>!['delivered_at','billed_at','canceled_at','ecount_exported_at'].includes(k)).map(k=>`${lbl[k]||k}: ${esc(String((d[k]||[])[0]??'—')).slice(0,30)} → ${esc(String((d[k]||[])[1]??'—')).slice(0,30)}`).join(' · ');
+      return `<div class="wo-tr" style="grid-template-columns:130px 90px 1fr;font-size:13px"><span class="muted">${esc(String(r.at).slice(0,16).replace('T',' '))}</span><b>${esc(r.by_name||'')}</b><span>${esc(r.action)}${txt?' — '+txt:''}</span></div>`; }).join('')}</div>` : '<div class="small muted">기록이 없어요</div>';
+  }
+  if(woIsAdmin()){
+    const {data:py}=await sb.from('wo_payments').select('*').eq('order_id',id).order('paid_date');
+    const P=document.getElementById('woPays'); if(P && WO.ed && WO.ed.id===id){
+      P.innerHTML = (py&&py.length) ? `<div class="wo-tbl">${py.map(p=>`<div class="wo-tr" style="grid-template-columns:96px 80px 1fr auto auto;font-size:13.5px"><span>${esc(p.paid_date)}</span><b>${esc(p.method)}</b><span class="muted">${p.matched_by==='auto'?'자동 매칭':'직접 확인'}${p.note?' · '+esc(p.note):''}</span><b class="r">${woWon(p.amount)}원</b><button class="wo-btn sm danger" type="button" data-delpay="${p.id}">취소</button></div>`).join('')}</div><div class="small muted" style="margin-top:6px">받은 돈 ${woWon(WO.ed.o.paid_total)}원 / 합계 ${woWon(WO.ed.o.total)}원</div>` : '<div class="small muted">아직 입금 내역이 없어요</div>';
+    }
+  }
+}
+
+// ---------- 자동완성 ----------
+function woDdHide(){ const d=document.getElementById('woDd'); if(d) d.remove(); WO.dd=null; }
+function woDdShow(host, items, pick){
+  woDdHide();
+  const d=document.createElement('div'); d.className='wo-dd'; d.id='woDd';
+  d.innerHTML = items.length ? items.map((it,i)=>`<button type="button" data-i="${i}" class="${it.add?'add':''}">${it.html}</button>`).join('') : '<div class="none">검색 결과가 없어요</div>';
+  host.appendChild(d); WO.dd={items,pick,idx:-1};
+  d.onmousedown = e=>{ const b=e.target.closest('button[data-i]'); if(!b) return; e.preventDefault(); const it=items[Number(b.dataset.i)]; woDdHide(); pick(it); };
+}
+function woDdKey(e){
+  const dd=WO.dd; if(!dd) return false; const d=document.getElementById('woDd'); if(!d) return false; const bs=[...d.querySelectorAll('button')];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); dd.idx = (dd.idx + (e.key==='ArrowDown'?1:-1) + bs.length) % bs.length; bs.forEach((b,i)=>b.classList.toggle('act',i===dd.idx)); return true; }
+  if(e.key==='Enter' && dd.idx>=0){ e.preventDefault(); const it=dd.items[dd.idx]; woDdHide(); dd.pick(it); return true; }
+  if(e.key==='Escape'){ woDdHide(); return true; } return false;
+}
+const woSafeQ = q => String(q||'').replace(/[%,()*\\]/g,' ').trim();
+async function woSearchCust(q){
+  q=woSafeQ(q); if(!q) return [];
+  const like='%'+q+'%'; const cols='id,code,code_temp,name,addr,tel,fax,email,contact_name,contact_tel,legacy_customer_id,biz_no';
+  const [a,b]=await Promise.all([ sb.from('wo_customers').select(cols).eq('active',true).or(`name.ilike.${like},code.ilike.${like}`).limit(14), sb.from('wo_customer_alias').select('customer_id').ilike('alias',like).limit(8) ]);
+  let rows=a.data||[]; const ids=(b.data||[]).map(x=>x.customer_id).filter(id=>!rows.some(r=>r.id===id));
+  if(ids.length){ const r=await sb.from('wo_customers').select(cols).in('id',ids); rows=rows.concat(r.data||[]); }
+  const nq=woNorm(q); rows.sort((x,y)=> (woNorm(y.name).startsWith(nq)?1:0)-(woNorm(x.name).startsWith(nq)?1:0) || x.name.length-y.name.length);
+  return rows.slice(0,12);
+}
+async function woSearchItem(q){
+  q=woSafeQ(q); if(!q) return [];
+  const toks=q.split(/\s+/).filter(Boolean); const cols='id,code,code_temp,name,maker,unit,price,tax_type';
+  let qb=sb.from('wo_items').select(cols).eq('active',true);
+  if(toks.length>1) toks.forEach(t=>{ qb=qb.ilike('name','%'+t+'%'); }); else qb=qb.or(`name.ilike.%${q}%,code.ilike.${q}%`);
+  const {data}=await qb.order('name').limit(12); return data||[];
+}
+async function woPriceFor(ed, item){
+  const cid=ed.cust&&ed.cust.id;
+  if(cid){
+    let mp=WO.cache.prices.get(cid);
+    if(!mp){ const {data}=await sb.from('wo_item_prices').select('item_id,price').eq('customer_id',cid); mp=new Map((data||[]).map(r=>[r.item_id,Number(r.price)])); WO.cache.prices.set(cid,mp); }
+    if(mp.has(item.id)) return {price:mp.get(item.id), src:'이 거래처 지정 단가'};
+    const leg=ed.cust.legacy_customer_id;
+    if(leg && item.code && !item.code_temp){
+      try{ const {data}=await sb.from('sale_line').select('quantity,amount,sale_date').eq('customer_id',leg).eq('item_code',item.code).gt('quantity',0).order('sale_date',{ascending:false}).limit(1);
+        if(data&&data[0]&&Number(data[0].amount)>0) return {price:Math.round(Number(data[0].amount)/Number(data[0].quantity)), src:`이 거래처 지난 구매가 (${data[0].sale_date})`}; }catch(e){}
+    }
+  }
+  return {price:Number(item.price)||0, src: item.price?'기본 단가':''};
+}
+
+// ---------- 입력 이벤트 ----------
+function woBindEdit(body){
+  const ed=WO.ed; let tC, tI;
+  const setLineFromItem = async (i,it)=>{
+    const l=ed.lines[i]; if(!l) return; l.item_id=it.id; l.item_code=it.code; l.name=it.name; l.maker=it.maker||''; l.unit=it.unit||'개';
+    const r=await woPriceFor(ed,it); l.price=r.price||''; l._src=r.src; if(!l.qty) l.qty=1; ed.dirty=true;
+    if(i===ed.lines.length-1) ed.lines.push(woBlankLine());
+    woDrawLines();
+    const next=document.querySelector(`.wo-ln[data-i="${i}"] input[data-l="qty"]`); if(next){ next.focus(); next.select(); }
+  };
+  body.oninput = e=>{
+    const t=e.target;
+    if(t.id==='woCust'){
+      ed.o.customer_name=t.value; ed.o.customer_id=null; ed.cust=null; ed.dirty=true; const ci=document.getElementById('woCustInfo'); if(ci) ci.innerHTML=woCustInfo(ed);
+      clearTimeout(tC); const q=t.value; if(!q.trim()){ woDdHide(); return; }
+      tC=setTimeout(async()=>{
+        const rows=await woSearchCust(q); if(document.activeElement!==t) return;
+        const items=rows.map(c=>({c, html:`<b>${c.code_temp?'':''}<span class="wo-code${c.code_temp?' tmp':''}">${esc(c.code)}</span>${esc(c.name)}</b><span>${esc(c.addr||'')}</span>`}));
+        items.push({add:true, name:q.trim(), html:`<b>＋ "${esc(q.trim())}" 새 거래처로 등록</b><span>임시 코드가 자동으로 붙어요</span>`});
+        woDdShow(t.parentElement, items, async it=>{
+          if(it.add){ const r=await sb.from('wo_customers').insert({code:'',name:it.name,addr:ed.o.addr||null,tel:ed.o.contact_tel||null,email:ed.o.email||null}).select().single();
+            if(r.error){ toast('거래처 등록 실패: '+woMsg(r.error)); return; } toast('새 거래처로 등록했어요 · 임시코드 '+r.data.code); woPickCust(r.data); }
+          else woPickCust(it.c);
+        });
+      },180);
+      return;
+    }
+    if(t.dataset.o){ ed.o[t.dataset.o]=t.value; ed.dirty=true; if(t.dataset.o==='tax_type') woDrawTotals(); return; }
+    if(t.dataset.l){
+      const i=Number(t.dataset.i), f=t.dataset.l, l=ed.lines[i]; if(!l) return; l[f]=t.value; ed.dirty=true;
+      if(f==='name'){ l.item_id=null; l.item_code=''; l._src='';
+        const sub=document.getElementById('woSub'+i); if(sub) sub.innerHTML=woLineSub(l);
+        clearTimeout(tI); const q=t.value; if(!q.trim()){ woDdHide(); return; }
+        tI=setTimeout(async()=>{
+          const rows=await woSearchItem(q); if(document.activeElement!==t) return;
+          const items=rows.map(it=>({it, html:`<b>${esc(it.name)}</b><span><span class="wo-code${it.code_temp?' tmp':''}">${esc(it.code)}</span>${esc(it.maker||'')} · ${woWon(it.price)}원/${esc(it.unit||'')}</span>`}));
+          items.push({add:true, name:q.trim(), html:`<b>＋ "${esc(q.trim())}" 새 품목으로 등록</b><span>임시 코드(T-0001…)가 자동으로 붙어요 · 단가는 지금 입력한 값</span>`});
+          woDdShow(t.parentElement, items, async p=>{
+            if(p.add){ const l2=ed.lines[i]; const r=await sb.from('wo_items').insert({code:'',name:p.name,maker:l2.maker||null,unit:l2.unit||'개',price:Number(l2.price)||0,tax_type:ed.o.tax_type}).select().single();
+              if(r.error){ toast('품목 등록 실패: '+woMsg(r.error)); return; } toast('새 품목으로 등록했어요 · 임시코드 '+r.data.code); setLineFromItem(i,r.data); }
+            else setLineFromItem(i,p.it);
+          });
+        },180);
+      }
+      if(f==='qty'||f==='price'){ const a=Math.round((Number(l.qty)||0)*(Number(l.price)||0)); l.amount=a; woDrawTotals(); }
+    }
+  };
+  body.onchange = e=>{ const t=e.target; if(t.dataset.o){ ed.o[t.dataset.o]=t.value; ed.dirty=true; if(t.dataset.o==='tax_type'||t.dataset.o==='channel') woDrawTotals(); } };
+  body.onkeydown = e=>{ if(woDdKey(e)) return; };
+  body.onfocusout = e=>{ if(e.target.id==='woCust'||e.target.dataset.l==='name') setTimeout(woDdHide,160); };
+  body.onclick = e=>{
+    const t=e.target;
+    if(t.id==='woBack') return woBack();
+    if(t.id==='woAddLine'){ ed.lines.push(woBlankLine()); woDrawLines(); const last=document.querySelector('.wo-ln:last-child input[data-l="name"]'); if(last) last.focus(); return; }
+    const rm=t.closest('[data-rm]'); if(rm){ ed.lines.splice(Number(rm.dataset.rm),1); if(!ed.lines.length) ed.lines.push(woBlankLine()); ed.dirty=true; woDrawLines(); return; }
+    if(t.id==='woSave'||t.id==='woSaveQ'){ if(t.dataset.as) ed.o.status=t.dataset.as; return woSave(); }
+    const go=t.closest('[data-go]'); if(go) return woGo(go.dataset.go);
+    const dc=t.closest('[data-doc]'); if(dc) return woDoc(dc.dataset.doc.split(','));
+    const act=t.closest('[data-act]'); if(act) return woAct(act.dataset.act);
+    const dp=t.closest('[data-delpay]'); if(dp) return woDelPay(Number(dp.dataset.delpay));
+    const last=t.closest('[data-lastorder]'); if(last) return woLoadLast();
+  };
+}
+async function woPickCust(c){
+  const ed=WO.ed; ed.cust=c; ed.o.customer_id=c.id; ed.o.customer_name=c.name; ed.dirty=true;
+  const fill=(k,v)=>{ if(v && !String(ed.o[k]||'').trim()) ed.o[k]=v; };
+  fill('addr',c.addr); fill('contact_tel',c.contact_tel||c.tel); fill('email',c.email); fill('contact',c.contact_name);
+  const set=(sel,v)=>{ const x=document.querySelector(sel); if(x) x.value=v||''; };
+  set('#woCust',c.name); set('[data-o="addr"]',ed.o.addr); set('[data-o="contact_tel"]',ed.o.contact_tel); set('[data-o="email"]',ed.o.email); set('[data-o="contact"]',ed.o.contact);
+  const ci=document.getElementById('woCustInfo'); if(ci) ci.innerHTML=woCustInfo(ed);
+  woLoadDepts(c.id);
+  if(!ed.id){
+    const {data}=await sb.from('wo_orders').select('id,doc_no,doc_date,total,dept,contact,contact_tel,email,addr,delivery_note,channel').eq('customer_id',c.id).neq('status','취소').order('doc_date',{ascending:false}).order('id',{ascending:false}).limit(1);
+    ed.lastOrder=(data&&data[0])||null; const box=document.getElementById('woLastBox');
+    if(box) box.innerHTML = ed.lastOrder ? `<button class="wo-btn" type="button" data-lastorder="1">📑 이 거래처 지난 주문 불러오기 <span class="muted">(${esc(ed.lastOrder.doc_date)} · ${woWon(ed.lastOrder.total)}원)</span></button>` : '';
+  }
+}
+async function woLoadLast(){
+  const ed=WO.ed, lo=ed.lastOrder; if(!lo) return;
+  const {data}=await sb.from('wo_order_lines').select('*').eq('order_id',lo.id).order('line_no');
+  ed.lines=(data||[]).map(l=>Object.assign(woBlankLine(),{item_id:l.item_id,item_code:l.item_code,name:l.name,maker:l.maker,unit:l.unit,qty:l.qty,price:l.price,note:l.note,_src:'지난 주문 그대로'}));
+  if(!ed.lines.length) ed.lines=[woBlankLine()];
+  ['dept','contact','contact_tel','email','addr','delivery_note'].forEach(k=>{ if(lo[k] && !String(ed.o[k]||'').trim()) ed.o[k]=lo[k]; });
+  ed.dirty=true; woRenderEdit(); toast('지난 주문을 불러왔어요. 수량과 단가를 확인하세요');
+}
+
+// ---------- 저장 · 단계 · 문서 ----------
+async function woSave(opts){
+  const ed=WO.ed, o=ed.o;
+  if(woLocked(ed)){ toast('청구 이후에는 고칠 수 없습니다'); return false; }
+  if(!String(o.customer_name||'').trim()){ toast('거래처를 입력해 주세요'); return false; }
+  if(!o.customer_id){ toast('거래처를 검색 목록에서 골라 주세요 (없으면 "새 거래처로 등록")'); return false; }
+  const lines=ed.lines.filter(l=>String(l.name||'').trim() && Number(l.qty)>0);
+  if(!lines.length){ toast('품목과 수량을 한 줄 이상 입력해 주세요'); return false; }
+  if(lines.some(l=>!(Number(l.price)>=0) || l.price==='')){ toast('단가를 입력해 주세요 (0원이면 0 입력)'); return false; }
+  const hdr={customer_id:o.customer_id, customer_name:o.customer_name.trim(), dept:o.dept||null, contact:o.contact||null, contact_tel:o.contact_tel||null, email:o.email||null, addr:o.addr||null,
+    channel:o.channel, mall_order_no:(o.mall_order_no||'').trim()||null, doc_date:o.doc_date||woToday(), pay_terms:o.pay_terms||null, due_period:o.due_period||null, due_date:o.due_date||null,
+    delivery_note:o.delivery_note||null, special_note:o.special_note||null, tax_type:o.tax_type};
+  const btns=document.querySelectorAll('#woSave,#woSaveQ'); btns.forEach(b=>b.disabled=true);
+  let id=ed.id, row;
+  try{
+    if(!id){
+      const r=await sb.from('wo_orders').insert(Object.assign({status:o.status||'주문'},hdr)).select().single(); if(r.error) throw r.error; id=r.data.id; row=r.data;
+    } else {
+      const r=await sb.from('wo_orders').update(hdr).eq('id',id).select().single(); if(r.error) throw r.error; row=r.data;
+      const d=await sb.from('wo_order_lines').delete().eq('order_id',id); if(d.error) throw d.error;
+    }
+    const ins=await sb.from('wo_order_lines').insert(lines.map((l,i)=>({order_id:id,line_no:i+1,item_id:l.item_id||null,item_code:l.item_code||null,name:l.name.trim(),maker:l.maker||null,unit:l.unit||'개',qty:Number(l.qty),price:Number(l.price),note:l.note||null})));
+    if(ins.error){ if(!ed.id) await sb.from('wo_orders').delete().eq('id',id); throw ins.error; }
+    const fin=await sb.from('wo_orders').select('*').eq('id',id).single(); if(fin.data) row=fin.data;
+  }catch(err){ btns.forEach(b=>b.disabled=false); toast('저장 실패: '+woMsg(err)); return false; }
+  if(o.dept){ sb.from('wo_customer_depts').upsert({customer_id:o.customer_id,dept:o.dept,contact_name:o.contact||null,contact_tel:o.contact_tel||null,email:o.email||null,addr:o.addr||null,updated_at:new Date().toISOString()},{onConflict:'customer_id,dept'}).then(()=>WO.cache.depts.delete(o.customer_id)); }
+  const wasNew=!ed.id; ed.id=id; Object.assign(ed.o,row,{mall_order_no:row.mall_order_no||'',due_date:row.due_date||''}); ed.lines=lines.map(l=>Object.assign(woBlankLine(),l)); ed.dirty=false; WO.openId=id; WO.orders=null;
+  toast(wasNew?`저장했어요 · 일련번호 ${row.doc_no}`:'저장했어요'); if(!(opts&&opts.silent)) woRenderEdit(); return true;
+}
+async function woGo(to){
+  const ed=WO.ed; if(ed.dirty){ if(!await woSave({silent:true})) return; }
+  const patch={status:to}; if(to==='납품') patch.delivered_at=new Date().toISOString();
+  const r=await sb.from('wo_orders').update(patch).eq('id',ed.id).select().single();
+  if(r.error){ toast('단계를 바꾸지 못했습니다: '+woMsg(r.error)); return; }
+  Object.assign(ed.o,r.data); WO.orders=null; toast(`${to} 단계로 바뀌었어요`); woRenderEdit();
+}
+async function woDoc(kinds){
+  const ed=WO.ed; if(ed.dirty || !ed.id){ if(!await woSave({silent:true})) return; woRenderEdit(); }
+  if(!WO.company) await woLoadCompany();
+  woPreview(ed.o, ed.lines.map(l=>({item_code:l.item_code,name:l.name,maker:l.maker,unit:l.unit,qty:Number(l.qty),price:Number(l.price),amount:Math.round((Number(l.qty)||0)*(Number(l.price)||0)),note:l.note})), ed.cust, kinds);
+}
+async function woAct(a){
+  const ed=WO.ed;
+  if(a==='copy'){ const n=woNewEd(); Object.assign(n.o,{customer_id:ed.o.customer_id,customer_name:ed.o.customer_name,dept:ed.o.dept,contact:ed.o.contact,contact_tel:ed.o.contact_tel,email:ed.o.email,addr:ed.o.addr,channel:ed.o.channel,pay_terms:ed.o.pay_terms,tax_type:ed.o.tax_type,delivery_note:ed.o.delivery_note,special_note:ed.o.special_note,due_period:'',due_date:''});
+    n.cust=ed.cust; n.lines=ed.lines.filter(l=>l.name).map(l=>Object.assign(woBlankLine(),{item_id:l.item_id,item_code:l.item_code,name:l.name,maker:l.maker,unit:l.unit,qty:l.qty,price:l.price,note:l.note,_src:'복사한 주문'})); if(!n.lines.length) n.lines=[woBlankLine()];
+    n.dirty=true; WO.ed=n; WO.openId=null; woRenderEdit(); toast('복사했어요. 쇼핑몰 주문번호와 날짜를 확인하세요'); return; }
+  if(a==='cancel'){ if(!confirm('이 주문을 취소할까요? 취소하면 숫자에서 빠집니다.')) return; const r=await sb.from('wo_orders').update({status:'취소',canceled_at:new Date().toISOString()}).eq('id',ed.id).select().single(); if(r.error){ toast('취소 실패: '+woMsg(r.error)); return; } Object.assign(ed.o,r.data); WO.orders=null; woRenderEdit(); return; }
+  if(a==='del'){ if(!confirm('이 주문을 완전히 삭제할까요? 되돌릴 수 없어요.')) return; const r=await sb.from('wo_orders').delete().eq('id',ed.id); if(r.error){ toast('삭제 실패: '+woMsg(r.error)); return; } toast('삭제했어요'); WO.orders=null; return woBack(); }
+  if(a==='unlock'){ if(!confirm('납품 단계로 되돌려서 내용을 고칠 수 있게 할까요? (변경 기록에 남아요)')) return; const r=await sb.from('wo_orders').update({status:'납품'}).eq('id',ed.id).select().single(); if(r.error){ toast('되돌리기 실패: '+woMsg(r.error)); return; } Object.assign(ed.o,r.data); WO.orders=null; woRenderEdit(); return; }
+  if(a==='ec'){ if(!WO.company) await woLoadCompany(); if(ed.dirty && !await woSave({silent:true})) return; if(woEcExport(ed.o, ed.lines, ed.cust)){ sb.from('wo_orders').update({ecount_exported_at:new Date().toISOString()}).eq('id',ed.id).then(()=>{}); toast('이카운트 판매입력 엑셀을 받았어요'); } return; }
+  if(a==='toInvoice'){ if(ed.dirty && !await woSave({silent:true})) return; const r=await woCreateInvoices([ed.o],'each'); if(r) { const o2=await sb.from('wo_orders').select('*').eq('id',ed.id).single(); if(o2.data) Object.assign(ed.o,o2.data); WO.orders=null; woRenderEdit(); } return; }
+  if(a==='addPay') return woPayModal(ed.o);
+}
+async function woDelPay(pid){
+  if(!confirm('이 입금 기록을 취소할까요? 주문은 미수 상태로 돌아가요.')) return;
+  const r=await sb.from('wo_payments').delete().eq('id',pid); if(r.error){ toast('취소 실패: '+woMsg(r.error)); return; }
+  const o=await sb.from('wo_orders').select('*').eq('id',WO.ed.id).single(); if(o.data) Object.assign(WO.ed.o,o.data); WO.orders=null; toast('입금 기록을 취소했어요'); woRenderEdit();
+}
+function woModal(html){
+  let m=document.getElementById('woModal'); if(m) m.remove(); m=document.createElement('div'); m.id='woModal'; m.className='wo-modal'; m.innerHTML=`<div>${html}</div>`; document.body.appendChild(m);
+  m.addEventListener('mousedown',e=>{ if(e.target===m) m.remove(); }); return m;
+}
+const woModalClose = ()=>{ const m=document.getElementById('woModal'); if(m) m.remove(); };
+function woPayModal(o){
+  const m=woModal(`<h3>💰 입금 직접 입력</h3><div class="wo-hint" style="margin-bottom:12px"><b>${esc(o.customer_name)}</b> · ${esc(o.doc_no)} · 남은 금액 <b>${woWon(woBal(o))}원</b></div>
+    <div class="wo-g"><div><label class="wo-lb">방법</label><select class="wo-in" id="wpM"><option>계좌이체</option><option>카드</option><option>현금</option><option>기타</option></select></div>
+    <div><label class="wo-lb">받은 금액</label><input class="wo-in" id="wpA" inputmode="numeric" value="${woBal(o)}"></div>
+    <div><label class="wo-lb">받은 날짜</label><input class="wo-in" type="date" id="wpD" value="${woToday()}"></div>
+    <div class="w2"><label class="wo-lb">메모</label><input class="wo-in" id="wpN" placeholder="예: 현금 수령"></div></div>
+    <div class="wo-row" style="margin-top:16px"><button class="wo-btn p" type="button" id="wpOk">저장</button><button class="wo-btn" type="button" id="wpNo">닫기</button></div>`);
+  m.querySelector('#wpNo').onclick=woModalClose;
+  m.querySelector('#wpOk').onclick=async()=>{
+    const amt=woNum(m.querySelector('#wpA').value); if(!(amt>0)){ toast('금액을 입력해 주세요'); return; }
+    const r=await sb.from('wo_payments').insert({order_id:o.id,method:m.querySelector('#wpM').value,amount:amt,paid_date:m.querySelector('#wpD').value||woToday(),note:m.querySelector('#wpN').value||null,matched_by:'manual'});
+    if(r.error){ toast('저장 실패: '+woMsg(r.error)); return; } woModalClose(); WO.orders=null; toast('입금을 기록했어요');
+    if(WO.ed && WO.ed.id===o.id){ const x=await sb.from('wo_orders').select('*').eq('id',o.id).single(); if(x.data) Object.assign(WO.ed.o,x.data); woRenderEdit(); } else if(WO.sub==='pay') woRenderPay(true);
+  };
+}
+
+// ---------- 거래처 ----------
+async function woCustQuery(){
+  const q=woSafeQ(WO.custQ); const cols='*';
+  let qb=sb.from('wo_customers').select(cols).eq('active',true);
+  if(WO.custF==='temp') qb=qb.eq('code_temp',true);
+  if(WO.custF==='nobiz') qb=qb.is('biz_no',null);
+  if(q) qb=qb.or(`name.ilike.%${q}%,code.ilike.%${q}%`);
+  const {data,error}=await qb.order('name').limit(40); if(error) throw error;
+  let rows=data||[];
+  if(q){ const a=await sb.from('wo_customer_alias').select('customer_id').ilike('alias','%'+q+'%').limit(10); const ids=(a.data||[]).map(x=>x.customer_id).filter(id=>!rows.some(r=>r.id===id));
+    if(ids.length){ const r=await sb.from('wo_customers').select(cols).in('id',ids); rows=rows.concat(r.data||[]); } }
+  return rows;
+}
+async function woRenderCustomers(){
+  const body=document.getElementById('woBody');
+  const [{count:total},{count:temp}] = await Promise.all([ sb.from('wo_customers').select('id',{count:'exact',head:true}).eq('active',true), sb.from('wo_customers').select('id',{count:'exact',head:true}).eq('code_temp',true).eq('active',true) ]);
+  body.innerHTML = `<div class="wo-kv"><div><div class="k">전체 거래처</div><div class="v">${woWon(total)}곳</div></div><div><div class="k">임시코드 (공식 코드 없음)</div><div class="v ${temp?'bad':''}">${woWon(temp)}곳</div></div></div>
+    <div class="wo-card"><div class="wo-row"><input class="wo-in" id="wcQ" style="max-width:380px" placeholder="거래처 이름 · 코드 검색" value="${esc(WO.custQ)}">
+      <span class="wo-chips"><button class="chip" type="button" data-f="" aria-pressed="${!WO.custF}">전체</button><button class="chip" type="button" data-f="temp" aria-pressed="${WO.custF==='temp'}">임시코드만</button><button class="chip" type="button" data-f="nobiz" aria-pressed="${WO.custF==='nobiz'}">사업자번호 없음</button></span>
+      <span class="wo-sp"></span><button class="wo-btn p" type="button" id="wcNew">＋ 새 거래처</button><button class="wo-btn" type="button" id="wcSync" title="기존 거래처 목록에 새로 생긴 곳을 가져옵니다">🔄 새로 생긴 거래처 가져오기</button></div>
+      <div class="wo-hint" style="margin-top:10px">코드가 없는 거래처는 <b>N-0001</b>처럼 임시코드가 붙어요. 나중에 공식 코드를 알게 되면 그 거래처를 열어서 코드만 바꾸면 되고, 주문 기록은 그대로 따라가요.</div></div>
+    <div class="wo-list" id="wcList"><div class="spin">불러오는 중…</div></div>`;
+  const draw=async()=>{ const box=document.getElementById('wcList'); if(!box) return; try{ const rows=await woCustQuery();
+      box.innerHTML = rows.length ? rows.map(c=>`<div class="wo-item" style="grid-template-columns:130px minmax(0,1fr) 150px" data-c="${c.id}"><div><span class="wo-code${c.code_temp?' tmp':''}" style="font-size:13px">${esc(c.code)}</span></div><div class="nm">${esc(c.name)}<small>${esc(c.addr||'주소 없음')}${c.tel?' · '+esc(c.tel):''}</small></div><div class="st">${c.biz_no?'<span class="small muted">사업자 '+esc(c.biz_no)+'</span>':'<span class="small muted">사업자번호 없음</span>'}</div></div>`).join('') + (rows.length>=40?'<div class="small muted" style="padding:8px">앞 40곳만 보여요. 검색으로 좁혀 주세요</div>':'') : '<div class="wo-card">검색 결과가 없어요</div>';
+    }catch(e){ box.innerHTML=`<div class="wo-card"><span class="err">${esc(woMsg(e))}</span></div>`; } };
+  draw();
+  let t; const q=document.getElementById('wcQ'); q.oninput=()=>{ WO.custQ=q.value; clearTimeout(t); t=setTimeout(draw,220); };
+  body.onclick = async e=>{
+    const f=e.target.closest('[data-f]'); if(f){ WO.custF=f.dataset.f; return woRenderCustomers(); }
+    const c=e.target.closest('[data-c]'); if(c){ const r=await sb.from('wo_customers').select('*').eq('id',Number(c.dataset.c)).single(); if(r.data) woCustModal(r.data); return; }
+    if(e.target.id==='wcNew') return woCustModal(null);
+    if(e.target.id==='wcSync'){ e.target.disabled=true; const r=await sb.rpc('wo_sync_customers'); e.target.disabled=false; if(r.error){ toast('가져오기 실패: '+woMsg(r.error)); return; } toast(r.data>0?`새 거래처 ${r.data}곳을 가져왔어요`:'새로 생긴 거래처가 없어요'); woRenderCustomers(); }
+  };
+}
+async function woCustModal(c){
+  const isNew=!c; c=c||{code:'',name:'',active:true};
+  let aliases=[], depts=[], stat=null;
+  if(!isNew){ const [a,d,s]=await Promise.all([ sb.from('wo_customer_alias').select('*').eq('customer_id',c.id), sb.from('wo_customer_depts').select('*').eq('customer_id',c.id).order('dept'), sb.from('wo_orders').select('id,total,doc_date,status').eq('customer_id',c.id).neq('status','취소') ]);
+    aliases=a.data||[]; depts=d.data||[]; const so=s.data||[]; stat={n:so.length,sum:so.reduce((x,o)=>x+(Number(o.total)||0),0),last:so.map(o=>o.doc_date).sort().pop()}; }
+  const F=(k,lb,ph,cls='')=>`<div class="${cls}"><label class="wo-lb">${lb}</label><input class="wo-in" data-k="${k}" value="${esc(c[k])}" placeholder="${ph||''}"></div>`;
+  const m=woModal(`<h3>${isNew?'새 거래처':esc(c.name)}</h3>
+    ${stat?`<div class="wo-hint" style="margin-bottom:12px">이 시스템의 주문 <b>${stat.n}건</b> · ${woWon(stat.sum)}원${stat.last?' · 마지막 주문 '+esc(stat.last):''}${c.legacy_customer_id?' · <span class="muted">기존 판매 이력과 연결됨</span>':''}</div>`:''}
+    <div class="wo-g">
+      <div><label class="wo-lb">거래처 코드 ${c.code_temp?'<span class="wo-code tmp">임시코드</span>':''}</label><input class="wo-in" data-k="code" value="${esc(c.code)}" placeholder="${isNew?'비워두면 임시코드가 자동으로 붙어요':''}"></div>
+      ${F('name','거래처명 *','기관·회사 이름')}
+      ${F('biz_no','사업자등록번호','000-00-00000')}${F('rep','대표자','')}
+      ${F('tel','전화','')}${F('fax','팩스','')}${F('email','이메일','')}
+      ${F('contact_name','담당자','')}${F('contact_tel','담당자 연락처','')}
+      ${F('addr','주소','','w2')}
+      ${F('memo','메모','','wf')}
+    </div>
+    ${isNew?'':`<div style="margin-top:14px"><label class="wo-lb">다른 이름 (입금자명·옛 이름 — 입금 자동 확인에 쓰여요)</label>
+      <div class="wo-chips" id="wcAl">${aliases.map(a=>`<button class="chip" type="button" data-al="${a.id}" title="누르면 지워요">${esc(a.alias)} ×</button>`).join('')||'<span class="small muted">없음</span>'}</div>
+      <div class="wo-row" style="margin-top:8px"><input class="wo-in" id="wcAlIn" style="max-width:300px" placeholder="예: 국립중앙도서관 기획연수부"><button class="wo-btn" type="button" id="wcAlAdd">추가</button></div></div>
+      <div style="margin-top:14px"><label class="wo-lb">부서 (주문할 때 자동으로 쌓여요)</label><div class="wo-chips">${depts.map(d=>`<span class="chip">${esc(d.dept)}</span>`).join('')||'<span class="small muted">아직 없음</span>'}</div></div>`}
+    <div class="wo-row" style="margin-top:18px"><button class="wo-btn p" type="button" id="wcSave">저장</button><button class="wo-btn" type="button" id="wcNo">닫기</button></div>`);
+  m.querySelector('#wcNo').onclick=woModalClose;
+  m.querySelector('#wcSave').onclick=async()=>{
+    const v={}; m.querySelectorAll('[data-k]').forEach(i=>{ v[i.dataset.k]=i.value.trim()||null; });
+    if(!v.name){ toast('거래처명을 입력해 주세요'); return; }
+    let r;
+    if(isNew){ r=await sb.from('wo_customers').insert({code:v.code||'',name:v.name,biz_no:v.biz_no,rep:v.rep,tel:v.tel,fax:v.fax,email:v.email,contact_name:v.contact_name,contact_tel:v.contact_tel,addr:v.addr,memo:v.memo}).select().single(); }
+    else { const patch={name:v.name,biz_no:v.biz_no,rep:v.rep,tel:v.tel,fax:v.fax,email:v.email,contact_name:v.contact_name,contact_tel:v.contact_tel,addr:v.addr,memo:v.memo};
+      if(v.code && v.code!==c.code){ patch.code=v.code; patch.code_temp=false; } r=await sb.from('wo_customers').update(patch).eq('id',c.id).select().single(); }
+    if(r.error){ toast('저장 실패: '+woMsg(r.error)); return; }
+    WO.cache.depts.clear(); woModalClose(); toast(isNew?`등록했어요 · 코드 ${r.data.code}`:'저장했어요'); if(WO.sub==='customers') woRenderCustomers();
+  };
+  if(!isNew){
+    m.querySelector('#wcAlAdd').onclick=async()=>{ const i=m.querySelector('#wcAlIn'); const a=i.value.trim(); if(!a) return; const r=await sb.from('wo_customer_alias').insert({customer_id:c.id,alias:a}); if(r.error){ toast('추가 실패: '+woMsg(r.error)); return; } woCustModal(c); };
+    m.querySelector('#wcAl').onclick=async e=>{ const b=e.target.closest('[data-al]'); if(!b) return; await sb.from('wo_customer_alias').delete().eq('id',Number(b.dataset.al)); woCustModal(c); };
+  }
+}
+
+// ---------- 품목 ----------
+async function woRenderItems(){
+  const body=document.getElementById('woBody');
+  const [{count:total},{count:temp}] = await Promise.all([ sb.from('wo_items').select('id',{count:'exact',head:true}).eq('active',true), sb.from('wo_items').select('id',{count:'exact',head:true}).eq('code_temp',true).eq('active',true) ]);
+  body.innerHTML = `<div class="wo-kv"><div><div class="k">전체 품목</div><div class="v">${woWon(total)}개</div></div><div><div class="k">임시코드 품목</div><div class="v ${temp?'bad':''}">${woWon(temp)}개</div></div></div>
+    <div class="wo-card"><div class="wo-row"><input class="wo-in" id="wiQ" style="max-width:380px" placeholder="품목명 · 코드 검색 (여러 단어 가능)" value="${esc(WO.itemQ)}"><span class="wo-sp"></span><button class="wo-btn p" type="button" id="wiNew">＋ 새 품목</button><button class="wo-btn" type="button" id="wiSync">🔄 새로 생긴 품목 가져오기</button></div>
+      <div class="wo-hint" style="margin-top:10px">기본 단가는 기존 판매 이력의 <b>가장 최근 단가</b>예요. 주문을 쓸 때는 그 거래처가 지난번에 산 단가가 있으면 그게 먼저 들어와요. 거래처마다 다른 단가는 품목을 열어서 따로 정해둘 수 있어요.</div></div>
+    <div class="wo-list" id="wiList"><div class="spin">검색어를 입력하거나 아래에서 골라 보세요…</div></div>`;
+  const draw=async()=>{ const box=document.getElementById('wiList'); if(!box) return; try{
+      let rows; const q=woSafeQ(WO.itemQ);
+      if(q) rows=await woSearchItem(q); else { const r=await sb.from('wo_items').select('*').eq('active',true).eq('code_temp',true).limit(40); rows=r.data||[]; }
+      if(q){ const ids=rows.map(r=>r.id); if(ids.length){ const r=await sb.from('wo_items').select('*').in('id',ids); const mp=new Map((r.data||[]).map(x=>[x.id,x])); rows=rows.map(x=>mp.get(x.id)||x); } }
+      box.innerHTML = rows.length ? rows.map(i=>`<div class="wo-item" style="grid-template-columns:110px minmax(0,1fr) 150px" data-i="${i.id}"><div><span class="wo-code${i.code_temp?' tmp':''}" style="font-size:13px">${esc(i.code)}</span></div><div class="nm">${esc(i.name)}<small>${esc(i.maker||'생산시설 없음')} · ${esc(i.unit||'')} · ${esc(i.tax_type)}</small></div><div class="am">${woWon(i.price)}원</div></div>`).join('') : `<div class="wo-card">${q?'검색 결과가 없어요':'임시코드 품목이 없어요. 위에서 검색해 보세요'}</div>`;
+    }catch(e){ box.innerHTML=`<div class="wo-card"><span class="err">${esc(woMsg(e))}</span></div>`; } };
+  draw();
+  let t; const q=document.getElementById('wiQ'); q.oninput=()=>{ WO.itemQ=q.value; clearTimeout(t); t=setTimeout(draw,240); };
+  body.onclick=async e=>{
+    const it=e.target.closest('[data-i]'); if(it){ const r=await sb.from('wo_items').select('*').eq('id',Number(it.dataset.i)).single(); if(r.data) woItemModal(r.data); return; }
+    if(e.target.id==='wiNew') return woItemModal(null);
+    if(e.target.id==='wiSync'){ e.target.disabled=true; const r=await sb.rpc('wo_sync_items'); e.target.disabled=false; if(r.error){ toast('가져오기 실패: '+woMsg(r.error)); return; } toast(r.data>0?`새 품목 ${r.data}개를 가져왔어요`:'새로 생긴 품목이 없어요'); woRenderItems(); }
+  };
+}
+async function woItemModal(it){
+  const isNew=!it; it=it||{code:'',name:'',unit:'개',price:0,tax_type:'면세'};
+  let prices=[]; if(!isNew){ const r=await sb.from('wo_item_prices').select('id,price,customer_id,wo_customers(name,code)').eq('item_id',it.id); prices=r.data||[]; }
+  const m=woModal(`<h3>${isNew?'새 품목':esc(it.name)}</h3><div class="wo-g">
+    <div><label class="wo-lb">품목코드 ${it.code_temp?'<span class="wo-code tmp">임시코드</span>':''}</label><input class="wo-in" data-k="code" value="${esc(it.code)}" placeholder="${isNew?'비워두면 임시코드(T-0001)':''}"></div>
+    <div class="w2"><label class="wo-lb">품목명 [규격] *</label><input class="wo-in" data-k="name" value="${esc(it.name)}"></div>
+    <div><label class="wo-lb">생산시설</label><input class="wo-in" data-k="maker" value="${esc(it.maker)}"></div>
+    <div><label class="wo-lb">단위</label><input class="wo-in" data-k="unit" value="${esc(it.unit)}"></div>
+    <div><label class="wo-lb">기본 단가</label><input class="wo-in" data-k="price" inputmode="numeric" value="${esc(it.price)}"></div>
+    <div><label class="wo-lb">과세 구분</label><select class="wo-in" data-k="tax_type"><option${it.tax_type==='면세'?' selected':''}>면세</option><option${it.tax_type==='과세'?' selected':''}>과세</option></select></div></div>
+    ${isNew?'':`<div style="margin-top:16px"><label class="wo-lb">거래처별 지정 단가 <span class="muted">(있으면 기본 단가보다 먼저 들어와요)</span></label>
+      <div class="wo-tbl" id="wiPr">${prices.map(p=>`<div class="wo-tr" style="grid-template-columns:1fr 110px auto"><span>${esc(p.wo_customers?p.wo_customers.name:'')}</span><b class="r">${woWon(p.price)}원</b><button class="wo-btn sm danger" type="button" data-dp="${p.id}">삭제</button></div>`).join('')||'<div class="wo-tr"><span class="small muted">없음</span></div>'}</div>
+      <div class="wo-row" style="margin-top:8px;position:relative"><div style="position:relative;flex:1;min-width:200px"><input class="wo-in" id="wiPc" placeholder="거래처 검색" autocomplete="off"></div><input class="wo-in" id="wiPp" style="max-width:130px" inputmode="numeric" placeholder="단가"><button class="wo-btn" type="button" id="wiPa">추가</button></div></div>`}
+    <div class="wo-row" style="margin-top:18px"><button class="wo-btn p" type="button" id="wiSave">저장</button><button class="wo-btn" type="button" id="wiNo">닫기</button></div>`);
+  m.querySelector('#wiNo').onclick=woModalClose;
+  m.querySelector('#wiSave').onclick=async()=>{
+    const v={}; m.querySelectorAll('[data-k]').forEach(i=>{ v[i.dataset.k]=i.value.trim(); });
+    if(!v.name){ toast('품목명을 입력해 주세요'); return; }
+    const row={name:v.name,maker:v.maker||null,unit:v.unit||'개',price:woNum(v.price),tax_type:v.tax_type};
+    let r; if(isNew){ r=await sb.from('wo_items').insert(Object.assign({code:v.code||''},row)).select().single(); }
+    else { if(v.code && v.code!==it.code){ row.code=v.code; row.code_temp=false; } r=await sb.from('wo_items').update(row).eq('id',it.id).select().single(); }
+    if(r.error){ toast('저장 실패: '+woMsg(r.error)); return; } woModalClose(); toast(isNew?`등록했어요 · 코드 ${r.data.code}`:'저장했어요'); if(WO.sub==='items') woRenderItems();
+  };
+  if(!isNew){
+    let pickC=null; const ci=m.querySelector('#wiPc'); let t;
+    ci.oninput=()=>{ pickC=null; clearTimeout(t); t=setTimeout(async()=>{ const rows=await woSearchCust(ci.value); woDdShow(ci.parentElement, rows.map(c=>({c,html:`<b><span class="wo-code${c.code_temp?' tmp':''}">${esc(c.code)}</span>${esc(c.name)}</b>`})), it2=>{ pickC=it2.c; ci.value=it2.c.name; }); },200); };
+    m.querySelector('#wiPa').onclick=async()=>{ const p=woNum(m.querySelector('#wiPp').value); if(!pickC||!(p>0)){ toast('거래처를 고르고 단가를 입력해 주세요'); return; }
+      const r=await sb.from('wo_item_prices').upsert({customer_id:pickC.id,item_id:it.id,price:p,updated_at:new Date().toISOString()},{onConflict:'customer_id,item_id'}); if(r.error){ toast('추가 실패: '+woMsg(r.error)); return; } WO.cache.prices.delete(pickC.id); woItemModal(it); };
+    m.querySelector('#wiPr').onclick=async e=>{ const b=e.target.closest('[data-dp]'); if(!b) return; await sb.from('wo_item_prices').delete().eq('id',Number(b.dataset.dp)); WO.cache.prices.clear(); woItemModal(it); };
+  }
+}
+
+// ---------- 입금 · 미수금 (통장·카드) ----------
+const woAge = d => d ? Math.max(0, Math.floor((Date.now() - new Date(String(d).slice(0,10)+'T00:00:00').getTime())/864e5)) : 0;
+async function woLoadPay(){
+  const [b,c,u] = await Promise.all([
+    sb.from('wo_bank_tx').select('*').order('tx_date',{ascending:false}).order('id',{ascending:false}).limit(400),
+    sb.from('wo_card_tx').select('*').order('approved_date',{ascending:false}).order('id',{ascending:false}).limit(400),
+    sb.from('wo_orders').select('*').in('status',['주문','납품','청구']).order('doc_date') ]);
+  const err=b.error||c.error||u.error; if(err) throw err;
+  const bank=b.data||[], card=c.data||[], open=u.data||[];
+  const bIds=bank.map(x=>x.id), cIds=card.map(x=>x.id);
+  const cids=[...new Set(open.map(o=>o.customer_id).filter(Boolean))];
+  const [pb,pc,al] = await Promise.all([
+    bIds.length ? sb.from('wo_payments').select('*').in('bank_tx_id',bIds) : {data:[]},
+    cIds.length ? sb.from('wo_payments').select('*').in('card_tx_id',cIds) : {data:[]},
+    cids.length ? sb.from('wo_customer_alias').select('customer_id,alias').in('customer_id',cids) : {data:[]} ]);
+  const assigned=new Map(); (pb.data||[]).forEach(p=>assigned.set('b'+p.bank_tx_id,(assigned.get('b'+p.bank_tx_id)||0)+Number(p.amount)));
+  (pc.data||[]).forEach(p=>assigned.set('c'+p.card_tx_id,(assigned.get('c'+p.card_tx_id)||0)+Number(p.amount)));
+  const aliasMap=new Map(); (al.data||[]).forEach(a=>{ if(!aliasMap.has(a.customer_id)) aliasMap.set(a.customer_id,[]); aliasMap.get(a.customer_id).push(woNorm(a.alias)); });
+  WO.pay={bank,card,open,unpaid:open.filter(o=>(o.status==='납품'||o.status==='청구')&&woBal(o)>0),assigned,aliasMap};
+}
+const woTxKey = (k,t)=> (k==='bank'?'b':'c')+t.id;
+function woPendingTx(){
+  const P=WO.pay, out=[];
+  P.bank.forEach(t=>{ if(t.kind==='in' && !t.ignored){ const rem=Number(t.amount)-(P.assigned.get('b'+t.id)||0); if(rem>0) out.push({kind:'bank',t,rem,date:t.tx_date}); } });
+  P.card.forEach(t=>{ if(!t.ignored){ if(t.kind==='approve'){ const rem=Number(t.amount)-(P.assigned.get('c'+t.id)||0); if(rem>0) out.push({kind:'card',t,rem,date:t.approved_date}); } else out.push({kind:'card',t,rem:Number(t.amount),date:t.approved_date,cancel:true}); } });
+  return out.sort((a,b)=> a.date<b.date?1:-1);
+}
+function woCandHtml(c,i){
+  const why=[]; if(c.amtHit) why.push(c.type==='combo'?`${c.orders.length}건 합계와 일치`:'금액 일치'); if(c.nameHit) why.push('이름 일치'); if(c.deptHit) why.push('부서 일치'); if(c.partial) why.push('일부 입금일 수 있음');
+  return `<div class="wo-tr" style="grid-template-columns:1fr auto;gap:10px;background:var(--surface-2);border-radius:10px;margin-top:6px;border:1px solid var(--line)">
+    <div><b>${c.orders.map(o=>esc(o.customer_name)+(o.dept?' '+esc(o.dept):'')).filter((x,j,a)=>a.indexOf(x)===j).join(' · ')}</b>
+      <div class="small muted" style="font-weight:600">${c.orders.map(o=>`${esc(o.doc_no)} (${woWon(woBal(o))}원)`).join(' + ')}</div>
+      <div class="wo-chips" style="margin-top:4px">${why.map(w=>`<span class="chip" style="cursor:default;font-size:12px">${w}</span>`).join('')}</div></div>
+    <button class="wo-btn p" type="button" data-conf="${i}">✔ 이걸로 확정</button></div>`;
+}
+function woTxCard(p){
+  const t=p.t, isBank=p.kind==='bank'; const key=woTxKey(p.kind,t);
+  const who = isBank ? (t.depositor||'(내용 없음)') : ((t.buyer||'')+(t.card_co?' · '+t.card_co:'')+(t.card_last4?' ····'+t.card_last4:'')||'(카드)');
+  if(p.cancel) return `<div class="wo-card" data-tx="${key}"><div class="wo-row"><span class="wo-st pay" style="--sc:var(--cat-orange)">카드 취소</span><b>${esc(t.approved_date)}</b><b>${esc(who)}</b><b style="color:var(--bad)">${woWon(t.amount)}원</b><span class="wo-sp"></span>
+    <button class="wo-btn sm" type="button" data-cancelpay="1">연결된 입금 취소하기</button><button class="wo-btn sm" type="button" data-ign="1">확인 끝</button></div>
+    <div class="small muted" style="margin-top:6px">이 취소와 같은 승인번호(${esc(t.approval_no||'-')})로 맞춰둔 입금이 있으면 취소해야 미수금이 바로잡혀요.</div></div>`;
+  const m = woMatchTx({amount:p.rem, depositor:t.depositor, buyer:t.buyer, memo:t.memo}, WO.pay.unpaid, WO.pay.aliasMap);
+  p.m=m;
+  return `<div class="wo-card" data-tx="${key}"><div class="wo-row" style="gap:6px 14px"><span class="wo-st" style="--sc:${isBank?'var(--accent)':'var(--cat-violet)'}">${isBank?'🏦 통장':'💳 카드'}</span><b>${esc(isBank?t.tx_date:t.approved_date)}</b><b style="font-size:16px">${esc(who)}</b>
+    <span class="wo-sp"></span><b style="font-size:20px;font-variant-numeric:tabular-nums">${woWon(p.rem)}원</b>${p.rem!==Number(t.amount)?`<span class="small muted">(전체 ${woWon(t.amount)}원 중 남은 금액)</span>`:''}</div>
+    ${m.cands.length ? m.cands.slice(0,3).map(woCandHtml).join('') : '<div class="small muted" style="margin-top:8px">비슷한 주문을 못 찾았어요. 아래 버튼으로 직접 골라 주세요.</div>'}
+    <div class="wo-row" style="margin-top:10px"><button class="wo-btn" type="button" data-pick="1">🔍 다른 주문 고르기</button><button class="wo-btn sm" type="button" data-ign="1" title="이자·기타 입금처럼 주문과 상관없는 돈">🙅 주문과 상관없는 돈</button></div></div>`;
+}
+async function woRenderPay(force){
+  const body=document.getElementById('woBody');
+  if(force || !WO.pay){ body.innerHTML='<div class="spin">입금 내역을 불러오는 중…</div>'; try{ await woLoadPay(); }catch(e){ body.innerHTML=`<div class="wo-card"><span class="err">${esc(woMsg(e))}</span></div>`; return; } if(WO.sub!=='pay') return; }
+  const P=WO.pay; const pend=woPendingTx();
+  const owe=P.unpaid.reduce((s,o)=>s+woBal(o),0), old=P.unpaid.filter(o=>woAge(o.doc_date)>=30);
+  const pendSum=pend.filter(p=>!p.cancel).reduce((s,p)=>s+p.rem,0);
+  body.innerHTML = `<div class="wo-kv"><div><div class="k">받을 돈 (납품·청구 후 미입금)</div><div class="v bad">${woWon(owe)}원</div><div class="small muted">${P.unpaid.length}건</div></div>
+    <div><div class="k">주문과 맞춰볼 입금</div><div class="v ${pend.length?'':'good'}">${pend.filter(p=>!p.cancel).length}건</div><div class="small muted">${woWon(pendSum)}원</div></div>
+    <div><div class="k">30일 넘게 못 받은 돈</div><div class="v ${old.length?'bad':'good'}">${old.length}건</div><div class="small muted">${woWon(old.reduce((s,o)=>s+woBal(o),0))}원</div></div></div>
+  <div class="wo-card"><h2>1. 입금 내역 올리기 <small>은행·카드사 사이트에서 내려받은 엑셀(.xlsx) 또는 CSV</small></h2>
+    <div class="wo-g"><label class="wo-drop"><input type="file" id="wpBank" accept=".xlsx,.csv,.txt,.tsv" style="display:none">🏦 통장 거래내역 올리기<br><span class="small muted" style="font-weight:600">입금·출금 내역 엑셀</span></label>
+      <label class="wo-drop"><input type="file" id="wpCard" accept=".xlsx,.csv,.txt,.tsv" style="display:none">💳 카드 승인내역 올리기<br><span class="small muted" style="font-weight:600">가맹점 매출·승인 내역 엑셀</span></label></div>
+    <div class="wo-hint" style="margin-top:10px">올리면 <b>이미 올린 거래는 건너뛰고</b>(같은 파일을 또 올려도 중복되지 않아요), 입금자 이름과 금액으로 주문을 자동으로 찾아 맞춰요. <b>금액과 기관명이 모두 맞고 후보가 하나뿐일 때만 자동 확정</b>하고, 애매하면 아래에서 사람이 확인해요. 카드번호는 저장하지 않고 끝 4자리만 남겨요.</div></div>
+  <div class="wo-card"><h2>2. 맞춰볼 입금 <small>${pend.length?pend.length+'건':'모두 확인했어요 🎉'}</small></h2>
+    ${pend.length?`<div id="wpPend">${pend.slice(0,30).map(woTxCard).join('')}${pend.length>30?`<div class="small muted">앞 30건만 보여요 (전체 ${pend.length}건)</div>`:''}</div>`:'<div class="wo-hint">올린 입금은 전부 주문과 맞춰졌어요. 새 내역을 올리면 여기에 나타나요.</div>'}</div>
+  <div class="wo-card"><h2>3. 받을 돈 <small>납품 또는 청구까지 했는데 아직 입금이 없는 주문</small></h2>
+    ${P.unpaid.length?`<div class="wo-list">${P.unpaid.slice().sort((a,b)=>a.doc_date<b.doc_date?-1:1).slice(0,60).map(o=>{ const d=woAge(o.doc_date); return woOrderRow(o).replace('<div class="st">',`<div class="st"><span class="wo-st pay${d>=30?'':' part'}">${d}일 경과</span>`); }).join('')}</div>`:'<div class="wo-hint">받을 돈이 없어요.</div>'}</div>
+  <details class="wo-more"><summary>🧾 올린 거래내역 보기 (통장 ${P.bank.length} · 카드 ${P.card.length})</summary><div>${woTxLog()}</div></details>`;
+  body.onclick = async e=>{
+    const card=e.target.closest('[data-tx]'); const act=e.target;
+    if(card){
+      const key=card.dataset.tx; const p=pend.find(x=>woTxKey(x.kind,x.t)===key); if(!p) return;
+      const cf=act.closest('[data-conf]'); if(cf){ const c=p.m.cands[Number(cf.dataset.conf)]; return woConfirm(p,c,'manual'); }
+      if(act.closest('[data-pick]')) return woManualMatch(p);
+      if(act.closest('[data-ign]')){ const tb=p.kind==='bank'?'wo_bank_tx':'wo_card_tx'; const r=await sb.from(tb).update({ignored:true}).eq('id',p.t.id); if(r.error){ toast('표시하지 못했어요 — DB 준비가 필요합니다 ('+woMsg(r.error)+')'); return; } return woRenderPay(true); }
+      if(act.closest('[data-cancelpay]')) return woCardCancel(p);
+    }
+    const it=e.target.closest('.wo-item[data-id]'); if(it){ WO.sub='orders'; return woOpen(Number(it.dataset.id)).then(()=>renderOrderView()); }
+  };
+  const up=(id,kind)=>{ const f=document.getElementById(id); f.onchange=()=>{ if(f.files[0]) woImportStart(kind,f.files[0]); f.value=''; }; };
+  up('wpBank','bank'); up('wpCard','card');
+}
+function woTxLog(){
+  const P=WO.pay; const rows=[];
+  P.bank.slice(0,80).forEach(t=>{ const a=P.assigned.get('b'+t.id)||0; rows.push({d:t.tx_date,t:'통장',w:t.depositor||t.memo||'',a:t.amount,k:t.kind,st:t.kind==='out'?'출금':t.ignored?'상관없음':(a>=Number(t.amount)?'맞춤':a>0?'일부 맞춤':'미확인')}); });
+  P.card.slice(0,80).forEach(t=>{ const a=P.assigned.get('c'+t.id)||0; rows.push({d:t.approved_date,t:'카드',w:(t.buyer||'')+(t.card_co?' '+t.card_co:''),a:t.amount,k:t.kind,st:t.kind==='cancel'?'취소':t.ignored?'상관없음':(a>=Number(t.amount)?'맞춤':a>0?'일부 맞춤':'미확인')}); });
+  rows.sort((a,b)=>a.d<b.d?1:-1);
+  return rows.length ? `<div class="wo-tbl">${rows.slice(0,120).map(r=>`<div class="wo-tr" style="grid-template-columns:92px 50px 1fr 120px 76px;font-size:13px"><span>${esc(r.d)}</span><b>${r.t}</b><span class="muted">${esc(r.w)}</span><span class="r"><b>${woWon(r.a)}</b></span><span class="wo-st" style="--sc:${r.st==='맞춤'?'var(--good)':r.st==='미확인'?'var(--bad)':'var(--idle)'}">${r.st}</span></div>`).join('')}</div>` : '<div class="small muted" style="padding:6px 0">아직 올린 내역이 없어요</div>';
+}
+async function woInsertPayments(p, parts, by){
+  const isBank=p.kind==='bank'; const rows=parts.map(x=>({order_id:x.order.id, method:isBank?'계좌이체':'카드', amount:x.amount, paid_date:isBank?p.t.tx_date:p.t.approved_date,
+    bank_tx_id:isBank?p.t.id:null, card_tx_id:isBank?null:p.t.id, matched_by:by||'manual', score:x.score||null}));
+  const r=await sb.from('wo_payments').insert(rows); if(r.error) throw r.error;
+}
+async function woConfirm(p,c,by){
+  try{
+    let left=p.rem; const parts=[];
+    c.orders.forEach(o=>{ const a=Math.min(left,woBal(o)); if(a>0){ parts.push({order:o,amount:a,score:c.score}); left-=a; } });
+    await woInsertPayments(p,parts,by); toast(`입금을 맞췄어요 · ${c.orders.map(o=>o.doc_no).join(', ')}`); WO.orders=null; woRenderPay(true);
+  }catch(e){ toast('저장 실패: '+woMsg(e)); }
+}
+function woManualMatch(p){
+  const P=WO.pay; const t=p.t; const open=P.open.filter(o=>woBal(o)>0);
+  const m=woModal(`<h3>🔍 어느 주문의 입금인가요?</h3><div class="wo-hint" style="margin-bottom:10px">입금 <b>${woWon(p.rem)}원</b> · ${esc(p.kind==='bank'?(t.depositor||''):(t.buyer||t.card_co||''))} · ${esc(p.kind==='bank'?t.tx_date:t.approved_date)}</div>
+    <input class="wo-in" id="mmQ" placeholder="거래처 · 일련번호로 좁히기" value="${esc(p.kind==='bank'?(t.depositor||''):(t.buyer||''))}">
+    <div class="wo-tbl" id="mmList" style="margin-top:10px;max-height:46vh;overflow:auto"></div>
+    <div class="wo-row" style="margin-top:12px"><b id="mmSum">선택한 금액 0원</b><span class="small muted" id="mmLeft"></span><span class="wo-sp"></span><button class="wo-btn p" type="button" id="mmOk">맞추기</button><button class="wo-btn" type="button" id="mmNo">닫기</button></div>`);
+  const state=new Map(); // orderId -> amount
+  const draw=()=>{
+    const q=woNorm(m.querySelector('#mmQ').value);
+    const list=open.filter(o=>!q || woNorm(o.customer_name+o.dept+o.doc_no).includes(q)).slice(0,60);
+    m.querySelector('#mmList').innerHTML = list.length ? list.map(o=>`<label class="wo-tr" style="grid-template-columns:24px 1fr 110px 110px;cursor:pointer"><input type="checkbox" data-o="${o.id}"${state.has(o.id)?' checked':''}><span><b>${esc(o.customer_name)}${o.dept?' '+esc(o.dept):''}</b><br><span class="small muted">${esc(o.doc_no)} · ${esc(o.status)}</span></span><span class="r">남은 ${woWon(woBal(o))}원</span><input class="wo-in r" data-a="${o.id}" inputmode="numeric" value="${state.has(o.id)?state.get(o.id):Math.min(woBal(o),Math.max(0,p.rem-[...state.values()].reduce((s,x)=>s+x,0)))}"></label>`).join('') : '<div class="wo-tr"><span class="muted">맞는 주문이 없어요</span></div>';
+    sum();
+  };
+  const sum=()=>{ const s=[...state.values()].reduce((a,b)=>a+b,0); m.querySelector('#mmSum').textContent=`선택한 금액 ${woWon(s)}원`; m.querySelector('#mmSum').style.color = s>p.rem?'var(--bad)':'inherit'; m.querySelector('#mmLeft').textContent = `입금 남은 금액 ${woWon(p.rem-s)}원`; };
+  draw(); m.querySelector('#mmQ').oninput=draw; m.querySelector('#mmNo').onclick=woModalClose;
+  m.querySelector('#mmList').onchange=e=>{ const c=e.target.closest('[data-o]'); const a=e.target.closest('[data-a]');
+    if(c){ const id=Number(c.dataset.o); if(c.checked){ const inp=m.querySelector(`[data-a="${id}"]`); state.set(id, Math.min(woNum(inp.value), woBal(open.find(o=>o.id===id)))); inp.value=state.get(id); } else state.delete(id); sum(); }
+    if(a){ const id=Number(a.dataset.a); if(state.has(id)){ state.set(id, Math.max(0,woNum(a.value))); sum(); } } };
+  m.querySelector('#mmOk').onclick=async()=>{
+    const parts=[...state.entries()].filter(([,a])=>a>0).map(([id,a])=>({order:open.find(o=>o.id===id),amount:a,score:null}));
+    if(!parts.length){ toast('주문을 하나 이상 골라 주세요'); return; }
+    const s=parts.reduce((x,y)=>x+y.amount,0); if(s>p.rem){ toast('고른 금액이 입금액보다 커요'); return; }
+    if(parts.some(x=>x.amount>woBal(x.order))){ toast('주문의 남은 금액보다 큰 금액이 있어요'); return; }
+    try{ await woInsertPayments(p,parts,'manual'); woModalClose(); toast('입금을 맞췄어요'); WO.orders=null; woRenderPay(true); }catch(e){ toast('저장 실패: '+woMsg(e)); }
+  };
+}
+async function woCardCancel(p){
+  const t=p.t; const orig=WO.pay.card.find(c=>c.kind==='approve' && t.approval_no && c.approval_no===t.approval_no);
+  if(!orig){ toast('같은 승인번호의 원래 승인 건을 못 찾았어요'); return; }
+  const r=await sb.from('wo_payments').delete().eq('card_tx_id',orig.id); if(r.error){ toast('취소 실패: '+woMsg(r.error)); return; }
+  await sb.from('wo_card_tx').update({ignored:true}).eq('id',t.id); toast('연결된 입금을 취소했어요'); WO.orders=null; woRenderPay(true);
+}
+
+// ---------- 파일 가져오기 ----------
+async function woImportStart(kind, file){
+  let rows; try{ rows=await woReadTable(file); }catch(e){ toast(woMsg(e)); return; }
+  let det=woDetect(rows,kind); const guess=!det;
+  if(!det){ const hi=0; det={headerIdx:hi, headers:(rows[hi]||[]).map(c=>String(c==null?'':c).trim()), map:{}}; }
+  woImportModal(kind, file.name, rows, det, guess);
+}
+function woImportModal(kind, fname, rows, det, guess){
+  const spec=WO_COLS[kind]; const meta={bank:'',acct:'',co:''};
+  const st={hi:det.headerIdx, map:Object.assign({},det.map)};
+  const m=woModal(`<h3>${kind==='bank'?'🏦 통장 거래내역':'💳 카드 승인내역'} 가져오기</h3>
+    <div class="wo-hint" style="margin-bottom:10px"><b>${esc(fname)}</b> · ${rows.length}줄을 읽었어요. ${guess?'<span style="color:var(--warn)">열 이름을 자동으로 못 찾았어요. 아래에서 직접 골라 주세요.</span>':'열을 자동으로 찾았어요. 맞는지 확인하세요.'}</div>
+    <div class="wo-g"><div><label class="wo-lb">제목 줄 번호</label><input class="wo-in" type="number" min="1" id="imHi" value="${st.hi+1}"></div>
+      ${kind==='bank'?`<div><label class="wo-lb">은행 이름 (선택)</label><input class="wo-in" id="imBank" placeholder="예: 제일은행"></div><div><label class="wo-lb">계좌 별명 (선택)</label><input class="wo-in" id="imAcct" placeholder="예: 운영계좌"></div>`:''}</div>
+    <div class="wo-g" id="imMap" style="margin-top:12px"></div>
+    <div id="imPrev" style="margin-top:14px"></div>
+    <div class="wo-row" style="margin-top:14px"><button class="wo-btn p" type="button" id="imGo">가져오기</button><button class="wo-btn" type="button" id="imNo">닫기</button></div>`);
+  const headers=()=>(rows[st.hi]||[]).map(c=>String(c==null?'':c).trim());
+  const drawMap=()=>{ const H=headers();
+    m.querySelector('#imMap').innerHTML = Object.keys(spec).map(k=>`<div><label class="wo-lb">${spec[k].label}</label><select class="wo-in" data-mk="${k}"><option value="-1">(없음)</option>${H.map((h,i)=>`<option value="${i}"${st.map[k]===i?' selected':''}>${i+1}열 · ${esc(h||'(제목 없음)')}</option>`).join('')}</select></div>`).join(''); };
+  let built=[];
+  const prev=()=>{
+    const H=headers(); const d={headerIdx:st.hi, headers:H};
+    meta.bank=(m.querySelector('#imBank')||{}).value||''; meta.acct=(m.querySelector('#imAcct')||{}).value||''; meta.batch=woToday()+'-'+Date.now().toString(36);
+    try{ built = kind==='bank' ? woBuildBank(rows,d,st.map,meta) : woBuildCard(rows,d,st.map,meta); }catch(e){ built=[]; }
+    const ok = kind==='bank' ? built.filter(x=>x.kind==='in') : built.filter(x=>x.kind==='approve');
+    const sample=built.slice(0,5);
+    m.querySelector('#imPrev').innerHTML = built.length ? `<div class="wo-hint" style="margin-bottom:6px">읽은 거래 <b>${built.length}건</b> ${kind==='bank'?`(입금 ${ok.length}건 · 출금 ${built.length-ok.length}건)`:`(승인 ${ok.length}건 · 취소 ${built.length-ok.length}건)`} · 처음 5건 미리보기</div>
+      <div class="wo-tbl">${sample.map(x=>`<div class="wo-tr" style="grid-template-columns:96px 70px 1fr 110px;font-size:13px"><span>${esc(kind==='bank'?x.tx_date:x.approved_date)}</span><b>${kind==='bank'?(x.kind==='in'?'입금':'출금'):(x.kind==='approve'?'승인':'취소')}</b><span class="muted">${esc(kind==='bank'?(x.depositor||x.memo||''):((x.buyer||'')+' '+(x.card_co||'')+(x.card_last4?' ····'+x.card_last4:'')))}</span><span class="r"><b>${woWon(x.amount)}</b></span></div>`).join('')}</div>`
+      : '<div class="wo-hint" style="color:var(--warn)">읽은 거래가 없어요. 제목 줄 번호와 열을 확인해 주세요. (날짜 열과 금액 열은 꼭 필요해요)</div>';
+  };
+  drawMap(); prev();
+  m.querySelector('#imHi').onchange=e=>{ st.hi=Math.max(0,(Number(e.target.value)||1)-1); const d2=woDetect(rows.slice(st.hi),kind); st.map = d2&&d2.headerIdx===0 ? d2.map : st.map; drawMap(); prev(); };
+  m.querySelector('#imMap').onchange=e=>{ const s=e.target.closest('[data-mk]'); if(!s) return; const v=Number(s.value); if(v<0) delete st.map[s.dataset.mk]; else st.map[s.dataset.mk]=v; prev(); };
+  m.addEventListener('input',e=>{ if(e.target.id==='imBank'||e.target.id==='imAcct') prev(); });
+  m.querySelector('#imNo').onclick=woModalClose;
+  m.querySelector('#imGo').onclick=async()=>{
+    if(!built.length){ toast('가져올 거래가 없어요'); return; }
+    const btn=m.querySelector('#imGo'); btn.disabled=true; btn.textContent='가져오는 중…';
+    try{
+      const table=kind==='bank'?'wo_bank_tx':'wo_card_tx'; const ins=[];
+      for(let i=0;i<built.length;i+=200){ const r=await sb.from(table).upsert(built.slice(i,i+200),{onConflict:'dedupe_key',ignoreDuplicates:true}).select('*'); if(r.error) throw r.error; ins.push(...(r.data||[])); }
+      await woLoadPay(); const res=await woAutoRun(ins,kind); woModalClose();
+      const dup=built.length-ins.length;
+      toast(`새 거래 ${ins.length}건${dup?` (이미 있던 ${dup}건 건너뜀)`:''} · 자동으로 맞춘 입금 ${res.done}건${res.need?` · 확인할 입금 ${res.need}건`:''}`); WO.orders=null; woRenderPay(true);
+    }catch(e){ btn.disabled=false; btn.textContent='가져오기'; toast('가져오기 실패: '+woMsg(e)); }
+  };
+}
+async function woAutoRun(newRows, kind){
+  const P=WO.pay; let done=0, need=0;
+  const list=newRows.filter(t=>kind==='bank'?t.kind==='in':t.kind==='approve').sort((a,b)=>(kind==='bank'?a.tx_date:a.approved_date)<(kind==='bank'?b.tx_date:b.approved_date)?-1:1);
+  for(const t of list){
+    const m=woMatchTx({amount:t.amount,depositor:t.depositor,buyer:t.buyer,memo:t.memo}, P.unpaid.filter(o=>woBal(o)>0), P.aliasMap);
+    if(m.auto){ const c=m.cands[0], o=c.orders[0], a=Math.min(Number(t.amount),woBal(o));
+      const r=await sb.from('wo_payments').insert({order_id:o.id,method:kind==='bank'?'계좌이체':'카드',amount:a,paid_date:kind==='bank'?t.tx_date:t.approved_date,bank_tx_id:kind==='bank'?t.id:null,card_tx_id:kind==='card'?t.id:null,matched_by:'auto',score:c.score});
+      if(!r.error){ o.paid_total=(Number(o.paid_total)||0)+a; done++; P.assigned.set((kind==='bank'?'b':'c')+t.id,a); continue; }
+    }
+    need++;
+  }
+  return {done,need};
+}
+
+// ---------- 계산서 (면세 물품 = 전자계산서, 과세 = 전자세금계산서) ----------
+const woInvKind = o => o.tax_type==='과세' ? '전자세금계산서' : '전자계산서';
+const woDigits = s => String(s||'').replace(/\D/g,'');
+async function woCreateInvoices(orders, mode){
+  // mode 'each' = 주문 1건당 1장, 'group' = 같은 거래처·같은 과세구분은 한 장으로 묶음
+  const groups=new Map();
+  orders.forEach(o=>{ const k = mode==='group' ? `${o.customer_id}|${o.tax_type}` : String(o.id); if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(o); });
+  try{
+    for(const list of groups.values()){
+      const f=list[0]; const supply=list.reduce((s,o)=>s+(Number(o.supply_total)||0),0), vat=list.reduce((s,o)=>s+(Number(o.vat_total)||0),0);
+      const r=await sb.from('wo_invoices').insert({customer_id:f.customer_id,customer_name:f.customer_name,kind:woInvKind(f),write_date:woToday(),supply,vat,total:supply+vat,status:'발행대기',src:'수동'}).select().single(); if(r.error) throw r.error;
+      const l=await sb.from('wo_invoice_orders').insert(list.map(o=>({invoice_id:r.data.id,order_id:o.id,amount:Number(o.total)||0}))); if(l.error) throw l.error;
+      const u=await sb.from('wo_orders').update({status:'청구',billed_at:new Date().toISOString()}).in('id',list.map(o=>o.id)); if(u.error) throw u.error;
+    }
+  }catch(e){ toast('계산서 만들기 실패: '+woMsg(e)); return false; }
+  WO.inv=null; WO.orders=null; toast(`계산서 ${groups.size}장을 발행 대기에 올렸어요`); return true;
+}
+async function woLoadInvoice(){
+  const [a,b]=await Promise.all([
+    sb.from('wo_orders').select('*').eq('status','납품').order('doc_date'),
+    sb.from('wo_invoices').select('*, wo_invoice_orders(order_id,amount)').order('write_date',{ascending:false}).order('id',{ascending:false}).limit(300) ]);
+  if(a.error||b.error) throw (a.error||b.error);
+  const ids=[...new Set((b.data||[]).map(i=>i.customer_id).filter(Boolean).concat((a.data||[]).map(o=>o.customer_id).filter(Boolean)))];
+  const c=ids.length ? await sb.from('wo_customers').select('id,code,name,biz_no,rep,addr,email').in('id',ids) : {data:[]};
+  WO.inv={pending:a.data||[], list:b.data||[], cust:new Map((c.data||[]).map(x=>[x.id,x])), sel:new Set(), selInv:new Set(), mode:'group'};
+}
+const woInvSt = {발행대기:'var(--cat-orange)',발행요청:'var(--cat-violet)',발행완료:'var(--good)',취소:'var(--bad)'};
+async function woRenderInvoice(force){
+  const body=document.getElementById('woBody');
+  if(force||!WO.inv){ body.innerHTML='<div class="spin">불러오는 중…</div>'; try{ await woLoadInvoice(); }catch(e){ body.innerHTML=`<div class="wo-card"><span class="err">${esc(woMsg(e))}</span></div>`; return; } if(WO.sub!=='invoice') return; }
+  const V=WO.inv; const ym=woToday().slice(0,7);
+  const waiting=V.list.filter(i=>i.status==='발행대기'||i.status==='발행요청'), doneM=V.list.filter(i=>i.status==='발행완료' && String(i.write_date).startsWith(ym));
+  const byCust=new Map(); V.pending.forEach(o=>{ if(!byCust.has(o.customer_id)) byCust.set(o.customer_id,[]); byCust.get(o.customer_id).push(o); });
+  body.innerHTML = `<div class="wo-kv"><div><div class="k">계산서 올릴 주문 (납품 완료)</div><div class="v ${V.pending.length?'bad':'good'}">${V.pending.length}건</div><div class="small muted">${woWon(V.pending.reduce((s,o)=>s+(Number(o.total)||0),0))}원</div></div>
+    <div><div class="k">발행 대기·요청 중</div><div class="v">${waiting.length}장</div><div class="small muted">${woWon(waiting.reduce((s,i)=>s+(Number(i.total)||0),0))}원</div></div>
+    <div><div class="k">이번 달 발행 완료</div><div class="v good">${doneM.length}장</div><div class="small muted">${woWon(doneM.reduce((s,i)=>s+(Number(i.total)||0),0))}원</div></div></div>
+  <div class="wo-card"><h2>1. 계산서 올릴 주문 <small>납품이 끝났고 아직 계산서를 안 만든 주문</small></h2>
+    ${V.pending.length?`<div id="viPend">${[...byCust.entries()].map(([cid,list])=>`<div class="wo-tbl" style="margin-bottom:10px"><div class="wo-tr hd" style="grid-template-columns:24px 1fr auto"><input type="checkbox" data-cust="${cid}"><span>${esc(list[0].customer_name)}</span><span>${list.length}건 · ${woWon(list.reduce((s,o)=>s+(Number(o.total)||0),0))}원</span></div>
+      ${list.map(o=>`<label class="wo-tr" style="grid-template-columns:24px 1fr 80px 110px;cursor:pointer"><input type="checkbox" data-ord="${o.id}"${V.sel.has(o.id)?' checked':''}><span>${esc(o.doc_no)}${o.dept?' · '+esc(o.dept):''}<br><span class="small muted">${esc(o.doc_date)} · ${esc(o.channel)}</span></span><span class="small muted">${woInvKind(o)==='전자계산서'?'면세':'과세'}</span><span class="r"><b>${woWon(o.total)}원</b></span></label>`).join('')}</div>`).join('')}</div>
+      <div class="wo-row"><span class="wo-chips"><button class="chip" type="button" data-mode="group" aria-pressed="${V.mode==='group'}">같은 거래처는 한 장으로 묶기</button><button class="chip" type="button" data-mode="each" aria-pressed="${V.mode==='each'}">주문마다 한 장씩</button></span><span class="wo-sp"></span><b id="viSel">선택 0건</b><button class="wo-btn p" type="button" id="viMake">🧾 계산서 만들기 (발행 대기로)</button></div>`
+      : '<div class="wo-hint">계산서를 올릴 주문이 없어요. 주문을 <b>납품 확정</b>하면 여기에 나와요.</div>'}</div>
+  <div class="wo-card"><h2>2. 계산서 목록 <small>홈택스에서 발행한 뒤 승인번호를 기록해 두면 끝나요</small></h2>
+    ${V.list.length?`<div class="wo-tbl">${V.list.slice(0,60).map(i=>{ const c=V.cust.get(i.customer_id); return `<div class="wo-tr" style="grid-template-columns:24px 92px 1fr 110px 100px auto" data-inv="${i.id}"><input type="checkbox" data-isel="${i.id}"${V.selInv.has(i.id)?' checked':''}><span>${esc(i.write_date)}</span><span><b>${esc(i.customer_name||'')}</b><br><span class="small muted">${esc(i.kind)} · 주문 ${(i.wo_invoice_orders||[]).length}건${i.approval_no?' · 승인번호 '+esc(i.approval_no):''}${c&&!c.biz_no?' · <span style="color:var(--warn)">사업자번호 없음</span>':''}</span></span><span class="r"><b>${woWon(i.total)}원</b></span><span class="wo-st" style="--sc:${woInvSt[i.status]}">${esc(i.status)}</span>
+      <span class="wo-row">${i.status==='발행대기'||i.status==='발행요청'?`<button class="wo-btn sm p" type="button" data-done="${i.id}">발행완료 기록</button>`:''}${i.status!=='취소'&&i.status!=='발행완료'?`<button class="wo-btn sm danger" type="button" data-icancel="${i.id}">취소</button>`:''}</span></div>`; }).join('')}</div>
+      <div class="wo-row" style="margin-top:10px"><button class="wo-btn" type="button" id="viXls">📤 선택한 계산서 → 발행용 엑셀 받기</button><span class="small muted">홈택스 일괄발행 양식과 열 이름이 다를 수 있어요. 홈택스 양식에 복사해 붙여넣는 참고 파일로 쓰세요.</span></div>`
+      : '<div class="wo-hint">아직 계산서가 없어요.</div>'}</div>
+  <div class="wo-card"><h2>3. 홈택스에서 발행한 내역 올리기 <small>홈택스 → 전자(세금)계산서 목록조회 → 엑셀 내려받기</small></h2>
+    <label class="wo-drop"><input type="file" id="viHt" accept=".xlsx,.csv" style="display:none">📥 홈택스 목록 엑셀 올리기</label>
+    <div class="wo-hint" style="margin-top:10px">올리면 승인번호를 <b>발행 대기 중인 계산서와 자동으로 맞추고</b>(거래처의 사업자번호 또는 이름 + 금액), 맞는 게 없으면 새 기록으로 남겨요. 같은 승인번호는 한 번만 들어가요.</div></div>`;
+  const upd=()=>{ const s=document.getElementById('viSel'); if(s) s.textContent=`선택 ${V.sel.size}건`; };
+  body.onchange=e=>{
+    const t=e.target; if(t.dataset.ord){ const id=Number(t.dataset.ord); t.checked?V.sel.add(id):V.sel.delete(id); upd(); }
+    if(t.dataset.cust){ const list=byCust.get(Number(t.dataset.cust)||null)||byCust.get(t.dataset.cust)||[]; list.forEach(o=>t.checked?V.sel.add(o.id):V.sel.delete(o.id)); body.querySelectorAll('[data-ord]').forEach(c=>{ c.checked=V.sel.has(Number(c.dataset.ord)); }); upd(); }
+    if(t.dataset.isel){ const id=Number(t.dataset.isel); t.checked?V.selInv.add(id):V.selInv.delete(id); }
+    if(t.id==='viHt'){ if(t.files[0]) woHometaxImport(t.files[0]); t.value=''; }
+  };
+  body.onclick=async e=>{
+    const t=e.target;
+    const md=t.closest('[data-mode]'); if(md){ V.mode=md.dataset.mode; body.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===V.mode))); return; }
+    if(t.id==='viMake'){ const os=V.pending.filter(o=>V.sel.has(o.id)); if(!os.length){ toast('계산서를 만들 주문을 골라 주세요'); return; } if(await woCreateInvoices(os,V.mode)) woRenderInvoice(true); return; }
+    const dn=t.closest('[data-done]'); if(dn) return woInvDoneModal(V.list.find(i=>i.id===Number(dn.dataset.done)));
+    const ic=t.closest('[data-icancel]'); if(ic){ if(!confirm('이 계산서를 취소할까요? 연결된 주문은 납품 단계로 돌아가요.')) return; await woInvCancel(Number(ic.dataset.icancel)); return; }
+    if(t.id==='viXls') return woInvXlsx();
+  };
+}
+async function woInvCancel(id){
+  const inv=WO.inv.list.find(i=>i.id===id); const oids=(inv.wo_invoice_orders||[]).map(x=>x.order_id);
+  const r=await sb.from('wo_invoices').update({status:'취소'}).eq('id',id); if(r.error){ toast('취소 실패: '+woMsg(r.error)); return; }
+  if(oids.length){ await sb.from('wo_orders').update({status:'납품'}).in('id',oids).in('status',['청구']); }
+  WO.orders=null; toast('계산서를 취소했어요'); woRenderInvoice(true);
+}
+function woInvDoneModal(inv){
+  const m=woModal(`<h3>🧾 발행 완료 기록</h3><div class="wo-hint" style="margin-bottom:12px"><b>${esc(inv.customer_name)}</b> · ${woWon(inv.total)}원 — 홈택스에서 발행한 뒤 국세청 승인번호를 적어 두세요.</div>
+    <div class="wo-g"><div class="w2"><label class="wo-lb">국세청 승인번호 (24자리 숫자)</label><input class="wo-in" id="ivA" inputmode="numeric" placeholder="비워도 저장돼요"></div><div><label class="wo-lb">발행일</label><input class="wo-in" type="date" id="ivD" value="${woToday()}"></div></div>
+    <div class="wo-row" style="margin-top:16px"><button class="wo-btn p" type="button" id="ivOk">저장</button><button class="wo-btn" type="button" id="ivNo">닫기</button></div>`);
+  m.querySelector('#ivNo').onclick=woModalClose;
+  m.querySelector('#ivOk').onclick=async()=>{ const a=woDigits(m.querySelector('#ivA').value);
+    const r=await sb.from('wo_invoices').update({status:'발행완료',approval_no:a||null,issued_at:m.querySelector('#ivD').value||woToday()}).eq('id',inv.id); if(r.error){ toast('저장 실패: '+woMsg(r.error)); return; } woModalClose(); toast('발행 완료로 기록했어요'); woRenderInvoice(true); };
+}
+async function woInvXlsx(){
+  const V=WO.inv; const sel=V.list.filter(i=>V.selInv.has(i.id)); if(!sel.length){ toast('엑셀로 받을 계산서를 목록에서 체크해 주세요'); return; }
+  const oids=[...new Set(sel.flatMap(i=>(i.wo_invoice_orders||[]).map(x=>x.order_id)))];
+  const [o,l]=await Promise.all([ sb.from('wo_orders').select('id,doc_no').in('id',oids), sb.from('wo_order_lines').select('order_id,name,qty').in('order_id',oids).order('line_no') ]);
+  const ono=new Map((o.data||[]).map(x=>[x.id,x.doc_no])); const lines=new Map(); (l.data||[]).forEach(x=>{ if(!lines.has(x.order_id)) lines.set(x.order_id,[]); lines.get(x.order_id).push(x); });
+  const head=['작성일자','공급받는자 사업자등록번호','공급받는자 상호','대표자명','공급받는자 주소','이메일','구분','공급가액','세액','합계금액','품목','비고(주문번호)'];
+  const rows=sel.map(i=>{ const c=V.cust.get(i.customer_id)||{}; const ids=(i.wo_invoice_orders||[]).map(x=>x.order_id); const first=(lines.get(ids[0])||[])[0]; const n=ids.reduce((s,id)=>s+(lines.get(id)||[]).length,0);
+    return [String(i.write_date).replace(/-/g,''), c.biz_no||'', i.customer_name||'', c.rep||'', c.addr||'', c.email||'', i.kind==='전자계산서'?'면세(계산서)':'과세(세금계산서)', String(i.supply), String(i.vat), String(i.total), first?(first.name+(n>1?` 외 ${n-1}건`:'')):'', ids.map(id=>ono.get(id)).filter(Boolean).join(', ')]; });
+  woDownload(xlsxBlob('계산서발행용',head,rows), `계산서발행용_${woToday().replace(/-/g,'')}.xlsx`); toast('발행용 엑셀을 받았어요');
+}
+// 홈택스 목록 엑셀 → 발행 대기 계산서와 맞추기
+const WO_HT = {approval:/승인번호/, write:/작성일자|작성일/, issue:/발급일자|발급일/, supBiz:/공급자.*사업자|공급자.*등록번호/, buyBiz:/공급받는자.*사업자|공급받는자.*등록번호|수요자.*등록번호/, buyName:/공급받는자.*상호|수요자.*상호/, supply:/공급가액/, vat:/^세액$|세액합계/, total:/합계금액|^합계$/, kind:/계산서종류|전자세금계산서분류|종류/};
+async function woHometaxImport(file){
+  let rows; try{ rows=await woReadTable(file); }catch(e){ toast(woMsg(e)); return; }
+  let hi=-1,best=0; for(let i=0;i<Math.min(rows.length,30);i++){ const c=(rows[i]||[]).map(x=>String(x==null?'':x).replace(/\s+/g,'')); const h=Object.values(WO_HT).filter(re=>c.some(x=>re.test(x))).length; if(h>best){ best=h; hi=i; } }
+  if(hi<0||best<3){ toast('홈택스 목록 형식을 못 찾았어요. 승인번호·작성일자·공급가액 열이 있는 파일인지 확인해 주세요'); return; }
+  const H=(rows[hi]||[]).map(x=>String(x==null?'':x).replace(/\s+/g,'')); const ix={}; Object.keys(WO_HT).forEach(k=>{ ix[k]=H.findIndex(x=>x&&WO_HT[k].test(x)); });
+  if(ix.approval<0||ix.total<0&&ix.supply<0){ toast('승인번호와 금액 열을 찾지 못했어요'); return; }
+  if(!WO.company) await woLoadCompany(); const myBiz=woDigits(WO.company&&WO.company.biz_no);
+  if(!WO.inv) await woLoadInvoice();
+  const V=WO.inv; const {data:cs}=await sb.from('wo_customers').select('id,name,biz_no').not('biz_no','is',null); const byBiz=new Map((cs||[]).map(c=>[woDigits(c.biz_no),c]));
+  const known=new Set(V.list.map(i=>i.approval_no).filter(Boolean)); let matched=0,created=0,dup=0,skip=0;
+  const cell=(r,k)=> ix[k]<0 ? '' : r[ix[k]];
+  for(let i=hi+1;i<rows.length;i++){
+    const r=rows[i]||[]; const ap=woDigits(cell(r,'approval')); if(!ap) continue;
+    if(ix.supBiz>=0 && myBiz && woDigits(cell(r,'supBiz'))!==myBiz){ skip++; continue; }
+    if(known.has(ap)){ dup++; continue; }
+    const supply=woNum(cell(r,'supply')), vat=woNum(cell(r,'vat')), total=woNum(cell(r,'total'))||supply+vat; const wd=woParseDate(cell(r,'write')), id=woParseDate(cell(r,'issue'));
+    const bb=woDigits(cell(r,'buyBiz')), bn=woNorm(cell(r,'buyName')); const cust=byBiz.get(bb);
+    const cand=V.list.find(x=>(x.status==='발행대기'||x.status==='발행요청') && !x.approval_no && Number(x.total)===total && ( (cust&&x.customer_id===cust.id) || (bn && woNorm(x.customer_name)===bn) ));
+    if(cand){ const u=await sb.from('wo_invoices').update({status:'발행완료',approval_no:ap,issued_at:(id||wd||{}).date||woToday(),src:'홈택스엑셀'}).eq('id',cand.id); if(!u.error){ cand.status='발행완료'; cand.approval_no=ap; known.add(ap); matched++; } continue; }
+    const ins=await sb.from('wo_invoices').insert({customer_id:cust?cust.id:null,customer_name:String(cell(r,'buyName')||'').trim()||null,kind:/세금계산서/.test(String(cell(r,'kind')||''))&&vat>0?'전자세금계산서':'전자계산서',write_date:(wd||{}).date||woToday(),supply,vat,total,status:'발행완료',approval_no:ap,issued_at:(id||wd||{}).date||woToday(),src:'홈택스엑셀',memo:'홈택스 엑셀에서 가져옴 (연결된 주문 없음)'});
+    if(!ins.error){ known.add(ap); created++; }
+  }
+  toast(`홈택스 내역: 발행 대기와 맞춤 ${matched}장 · 새 기록 ${created}장${dup?` · 이미 있던 ${dup}장`:''}${skip?` · 매입분 ${skip}장 제외`:''}`); woRenderInvoice(true);
+}
+
+// ---------- 설정 · 연동 ----------
+async function woRenderSettings(){
+  const body=document.getElementById('woBody'); await woLoadCompany(true); const c=WO.company||{};
+  const ig = await sb.from('wo_integrations').select('*').order('key'); const integ=ig.data||[];
+  const F=(k,lb,cls='')=>`<div class="${cls}"><label class="wo-lb">${lb}</label><input class="wo-in" data-c="${k}" value="${esc(c[k])}"></div>`;
+  const T=(k,lb,rows)=>`<div class="wf"><label class="wo-lb">${lb}</label><textarea class="wo-in" data-c="${k}" rows="${rows}">${esc(c[k])}</textarea></div>`;
+  body.innerHTML = `<div class="wo-card"><h2>1. 회사 정보 <small>견적서·주문서·거래명세서 위쪽 공급자 칸에 들어가요</small></h2>
+    <div class="wo-g">${F('name','상호','w2')}${F('biz_no','사업자등록번호')}${F('rep','대표자')}${F('addr','주소','w2')}${F('biz_type','업태')}${F('biz_item','종목')}${F('tel','대표 전화')}${F('fax','팩스')}${F('email','이메일')}${F('quote_days','견적 유효기간(일)')}
+      ${T('quote_note','견적서 인사말 (견적서 왼쪽 아래 칸)',3)}${T('bank_accounts','결제계좌 (견적서 아래쪽에 인쇄돼요)',3)}${T('pay_notice','대금 입금 유의사항 (견적서 아래쪽 빨간 글씨)',3)}</div>
+    <div style="margin-top:14px"><label class="wo-lb">직인 (도장 이미지)</label><div class="wo-row">${c.stamp_data?`<img src="${c.stamp_data}" alt="직인" style="width:64px;height:64px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff">`:'<span class="small muted">등록 안 됨</span>'}
+      <label class="wo-btn sm" style="cursor:pointer">이미지 올리기<input type="file" id="wsStamp" accept="image/*" style="display:none"></label>${c.stamp_data?'<button class="wo-btn sm danger" type="button" id="wsStampX">지우기</button>':''}</div>
+      <div class="small muted" style="margin-top:6px">도장이 찍힌 이미지를 올리면 견적서·거래명세서의 (인) 자리에 겹쳐 인쇄돼요. 가짜로 만든 직인은 쓰지 마세요. 실제 도장을 흰 종이에 찍어 사진·스캔한 것이 좋아요.</div></div>
+    <div class="wo-row" style="margin-top:16px"><button class="wo-btn p" type="button" id="wsSave">저장</button></div></div>
+  <div class="wo-card"><h2>2. 자동연동 준비 상태 <small>지금은 모두 엑셀 업로드로 쓰고 있어요</small></h2>
+    <div class="wo-list">${integ.map(i=>`<div class="wo-item" style="grid-template-columns:200px minmax(0,1fr) 150px;cursor:default"><div class="nm">${esc(i.label)}</div><div class="small" style="line-height:1.55">${esc(i.note||'')}</div><div class="st"><span class="wo-st" style="--sc:${i.mode==='api'&&i.enabled?'var(--good)':'var(--idle)'}">${i.mode==='api'&&i.enabled?'자동연동 켜짐':'엑셀 업로드 사용'}</span></div></div>`).join('')}</div>
+    <details class="wo-more" style="margin-top:12px"><summary>자동연동을 켜려면 무엇이 필요한가요?</summary><div class="wo-hint">
+      <b>① 회사 승인</b> — 통장·카드·홈택스 조회는 회사 돈과 세무 정보라서 부장님·회사의 승인이 먼저 필요해요.<br>
+      <b>② 연동 서비스 선택·계약</b> — 홈택스 전자(세금)계산서, 은행 거래내역, 카드 승인내역을 대신 가져와 주는 서비스(예: 팝빌, CODEF, 쿠콘 등)를 골라 계약해요. 서비스마다 요금과 지원하는 은행·카드사가 달라서 계약 전에 꼭 확인해야 해요.<br>
+      <b>③ 인증 정보 등록</b> — 공동인증서나 은행·카드사 조회용 계정은 <u>연동 서비스 화면에서 등록</u>해요. 이 앱에는 비밀번호나 인증서를 저장하지 않아요.<br>
+      <b>④ 연동 키 보관</b> — 서비스에서 받은 키는 서버 쪽 비밀 저장소에만 두고, 앱 화면에는 절대 나오지 않게 해요.<br>
+      <b>⑤ 켜기</b> — 가져온 데이터는 지금 쓰는 <b>같은 입금·계산서 테이블</b>에 들어가요. 그래서 화면과 자동 맞추기 로직은 그대로 쓰고, 서버에서 가져오는 부분만 새로 붙이면 돼요.<br>
+      <span class="muted">※ 지금 만들어 둔 것은 데이터 구조·화면·맞추기 로직이에요. 서비스와 직접 통신하는 서버 코드는 계약 후 실제 계정으로 확인하면서 붙여야 해요.</span></div></details></div>
+  <div class="wo-card"><h2>3. 시험 데이터 정리</h2><div class="wo-hint">시험하다 쌓인 <b>주문·입금·계산서·통장·카드 기록</b>을 한 번에 비워요. 거래처·품목·회사 정보는 그대로 남아요. 이 시스템의 기록만 지워지고 기존 판매·주문 데이터는 영향이 없어요.</div>
+    <div class="wo-row" style="margin-top:10px"><input class="wo-in" id="wsRst" style="max-width:220px" placeholder="지우려면 '비우기' 입력"><button class="wo-btn danger" type="button" id="wsRstGo">시험 기록 비우기</button></div></div>`;
+  body.onclick=async e=>{
+    const t=e.target;
+    if(t.id==='wsSave'){ const v={}; body.querySelectorAll('[data-c]').forEach(i=>{ v[i.dataset.c]=i.value.trim()||null; }); v.quote_days=Number(v.quote_days)||30;
+      const r=await sb.from('wo_company').upsert(Object.assign({id:1,updated_at:new Date().toISOString()},v),{onConflict:'id'}); if(r.error){ toast('저장 실패: '+woMsg(r.error)); return; } WO.company=null; await woLoadCompany(true); toast('저장했어요'); }
+    if(t.id==='wsStampX'){ await sb.from('wo_company').update({stamp_data:null}).eq('id',1); WO.company=null; woRenderSettings(); }
+    if(t.id==='wsRstGo'){ if(body.querySelector('#wsRst').value.trim()!=='비우기'){ toast("'비우기'라고 입력해야 지워져요"); return; } if(!confirm('시험 주문·입금·계산서·통장·카드 기록을 모두 지웁니다. 되돌릴 수 없어요.')) return;
+      const r=await sb.rpc('wo_reset_trial'); if(r.error){ toast('지우지 못했어요 — DB 준비가 필요합니다 ('+woMsg(r.error)+')'); return; } WO.orders=null; WO.pay=null; WO.inv=null; toast('시험 기록을 비웠어요'); }
+  };
+  body.onchange=e=>{ if(e.target.id!=='wsStamp') return; const f=e.target.files[0]; if(!f) return;
+    const img=new Image(); const url=URL.createObjectURL(f); img.onload=async()=>{ const s=Math.min(1,260/Math.max(img.width,img.height)); const cv=document.createElement('canvas'); cv.width=Math.round(img.width*s); cv.height=Math.round(img.height*s); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(url);
+      const data=cv.toDataURL('image/png'); const r=await sb.from('wo_company').update({stamp_data:data}).eq('id',1); if(r.error){ toast('저장 실패: '+woMsg(r.error)); return; } WO.company=null; toast('직인을 저장했어요'); woRenderSettings(); };
+    img.onerror=()=>toast('이미지를 읽지 못했어요'); img.src=url; };
+}
+
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script>
 <div id="stmtPrintRoot"></div>
