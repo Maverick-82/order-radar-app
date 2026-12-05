@@ -2147,6 +2147,41 @@ textarea.wo-in{resize:vertical;min-height:58px;line-height:1.5}
 #view-order .wo-main .wo-card>h2{font-size:15.5px;gap:8px}
 #view-order .wo-main .wo-card>h2::before{height:16px}
 
+/* ---- v4.18 입출금 내역 ---- */
+.wo-kv4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wo-kvb{cursor:pointer;transition:border-color .15s,background .15s}
+.wo-kvb:hover{border-color:var(--accent)}
+.wo-kvb.on{border-color:var(--accent)!important;background:var(--accent-soft)!important}
+.wo-txf .wo-in{width:auto}.wo-txf #wtQ{width:100%}
+.wo-tx{display:grid;grid-template-columns:96px 52px 190px minmax(130px,1.3fr) 118px 118px minmax(140px,1.2fr) 118px;gap:10px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.wo-tx:first-child{border-top:0}
+.wo-tx:not(.wo-tx-h):hover{background:var(--surface-2)}
+.wo-tx.out{background:color-mix(in srgb,var(--bad) 4%,transparent)}
+.wo-tx.ign{opacity:.55}
+.wo-tx-h{background:var(--surface-2);font-size:12.5px;font-weight:800;color:var(--muted);padding:9px 16px}
+.wo-tx .r{text-align:right}
+.wo-tx .dt b{font-weight:800}.wo-tx .dt i{font-style:normal;color:var(--muted);font-size:12.5px;margin-left:4px}.wo-tx .dt em{display:block;font-style:normal;font-size:11.5px;color:var(--muted)}
+.wo-tx .dr{display:inline-block;text-align:center;font-size:12px;font-weight:800;border-radius:7px;padding:3px 0}
+.wo-tx .dr.in{color:var(--accent-ink);background:var(--accent-soft)}
+.wo-tx .dr.out{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.wo-tx .ac{color:var(--ink-2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wo-tx .wh b,.wo-tx .lk b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wo-tx small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wo-tx .am{font-weight:800}.wo-tx .am.in{color:var(--accent-ink)}.wo-tx .am.out{color:var(--bad)}
+.wo-tx .sb{color:var(--ink-2)}
+.wo-tx .stt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wo-txp{padding:12px 16px;border-top:1px solid var(--line)}
+@media (max-width:1040px){
+  .wo-kv4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wo-tx-h{display:none}
+  .wo-tx{grid-template-columns:auto 1fr auto;grid-template-areas:"dt dr am" "wh wh sb" "ac ac ac" "lk lk stt";gap:4px 10px;padding:12px 14px}
+  .wo-tx .dt{grid-area:dt}.wo-tx .dr{grid-area:dr;padding:3px 8px}.wo-tx .am{grid-area:am}.wo-tx .wh{grid-area:wh}.wo-tx .sb{grid-area:sb;font-size:12.5px}
+  .wo-tx .ac{grid-area:ac;font-size:12px}.wo-tx .lk{grid-area:lk}.wo-tx .stt{grid-area:stt;justify-content:flex-end}
+  .wo-tx .dt em{display:none}
+}
+.wo-tx .lk{padding-left:10px}@media (max-width:1040px){.wo-tx .lk{padding-left:0}}
+@media (max-width:1040px){.wo-tx .dr{justify-self:start;min-width:44px}}
+
 </style>
 </head>
 <body>
@@ -2219,7 +2254,7 @@ textarea.wo-in{resize:vertical;min-height:58px;line-height:1.5}
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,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" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.17</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.18</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
@@ -8607,8 +8642,11 @@ function woParseDate(v){
   if(!m){ const m8 = /^(\d{4})(\d{2})(\d{2})/.exec(s); if(m8) m = m8; }
   if(!m) return null;
   const date = `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
-  const t = /(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(s.slice(m.index+m[0].length));
-  return {date, time: t ? `${String(t[1]).padStart(2,'0')}:${t[2]}:${t[3]||'00'}` : ''};
+  const rest = s.slice(m.index+m[0].length);
+  const t = /(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(rest);
+  let hh = t ? Number(t[1]) : 0; const pm = /오후|PM/i.test(rest), am = /오전|AM/i.test(rest);
+  if(t){ if(pm && hh<12) hh+=12; else if(am && hh===12) hh=0; }
+  return {date, time: t ? `${String(hh).padStart(2,'0')}:${t[2]}:${t[3]||'00'}` : ''};
 }
 
 // ---------- 파일 읽기 (xlsx / csv) ----------
@@ -8646,7 +8684,8 @@ const WO_COLS = {
     out:{re:/^(출금|지급|찾으신)(액|금액|금)?(\(원\))?$|출금액|출금금액|지급금액|찾으신금액/, ex:/자|인|처|계좌|은행/, label:'출금액'},
     amount:{re:/^거래금액$|^금액$/, label:'거래금액(한 칸)'}, type:{re:/^(구분|입출금구분|입출구분|거래구분)$/, label:'입출 구분'},
     balance:{re:/잔액/, label:'잔액'},
-    who:{re:/입금자|보낸|의뢰인|송금인|거래내용|내용|기재|상대|거래기록|적요/, label:'입금자/내용'},
+    who:{re:/입금자|입금처|출금처|보낸|의뢰인|송금인|거래내용|내용|기재|상대|거래기록|적요/, label:'입금자/내용'},
+    acctno:{re:/^계좌번호$/, label:'계좌번호(여러 계좌일 때)'}, acctname:{re:/^(계좌명|계좌별명|계좌이름)$/, label:'계좌 이름(여러 계좌일 때)'},
     memo:{re:/메모|비고|거래기록|적요|기재|내용/, label:'추가 메모'}},
   card:{
     date:{re:/승인일|매출일|거래일|일자|일시/, label:'승인일'}, time:{re:/승인시간|시간/, label:'승인시간'},
@@ -8665,11 +8704,11 @@ function woDetect(rows, kind){
   const H=(rows[hi]||[]).map(c=>String(c==null?'':c).replace(/\s+/g,''));
   const map={}, used=new Set();
   const pick=(key,skipUsed)=>{ const sp=spec[key]; for(let c=0;c<H.length;c++){ if(!H[c]) continue; if(skipUsed&&used.has(c)) continue; if(sp.re.test(H[c]) && !(sp.ex&&sp.ex.test(H[c]))) return c; } return -1; };
-  ['date','time','in','out','amount','type','balance','no','co','cardno','settle','fee'].forEach(k=>{ if(spec[k]){ const c=pick(k,false); if(c>=0){ map[k]=c; used.add(c); } } });
+  ['date','time','in','out','amount','type','balance','acctno','acctname','no','co','cardno','settle','fee'].forEach(k=>{ if(spec[k]){ const c=pick(k,false); if(c>=0){ map[k]=c; used.add(c); } } });
   if(kind==='bank'){
     // 날짜 열과 시간 열이 같은 칸이면 시간 열 없음
     if(map.time===map.date) delete map.time;
-    const WHO=['입금자','보낸','의뢰인','송금인','기재내용','거래내용','내용','거래기록','적요','메모','비고']; const ws=[];
+    const WHO=['입금자','입금처','출금처','보낸','의뢰인','송금인','기재내용','거래내용','내용','거래기록','적요','메모','비고']; const ws=[];
     WHO.forEach(k=>{ H.forEach((h,i)=>{ if(h && h.includes(k) && !ws.includes(i) && !used.has(i) && !/금액|잔액|일시|일자|시간/.test(h)) ws.push(i); }); });
     if(ws.length){ map.who=ws[0]; used.add(ws[0]); } if(ws.length>1) map.memo=ws[1];
   } else {
@@ -8691,9 +8730,10 @@ function woBuildBank(rows, det, map, meta){
     const time = dt.time || (map.time>=0 ? String(g(r,'time')||'').trim() : '');
     const bal = map.balance>=0 ? woNum(g(r,'balance')) : null;
     const who = String(g(r,'who')==null?'':g(r,'who')).trim(); const memo = map.memo>=0 && map.memo!==map.who ? String(g(r,'memo')==null?'':g(r,'memo')).trim() : '';
-    const base = [dt.date,time,kind,amount,bal==null?'':bal,woNorm(who+memo)].join('|');
+    const aNo = map.acctno>=0 ? String(g(r,'acctno')==null?'':g(r,'acctno')).trim() : '', aNm = map.acctname>=0 ? String(g(r,'acctname')==null?'':g(r,'acctname')).trim() : '';
+    const base = [dt.date,time,kind,amount,bal==null?'':bal,woNorm(who+memo),aNo||aNm].join('|');
     seen[base]=(seen[base]||0)+1;
-    out.push({bank:meta.bank||null, acct_alias:meta.acct||null, tx_date:dt.date, tx_time:time||null, kind, amount, balance:bal, depositor:who||null, memo:memo||null,
+    out.push({bank:aNo||meta.bank||null, acct_alias:aNm||meta.acct||null, tx_date:dt.date, tx_time:time||null, kind, amount, balance:bal, depositor:who||null, memo:memo||null,
       raw:Object.fromEntries(det.headers.map((h,ci)=>[h||('열'+(ci+1)), r[ci]==null?null:String(r[ci])]).filter(([k,v])=>v!=null)), batch:meta.batch, dedupe_key:base+'#'+seen[base]});
   }
   return out;
@@ -8947,10 +8987,10 @@ function woEcExport(o, lines, cust){
 }
 
 // ---------- 화면 뼈대 ----------
-const WO_SUBS = [['orders','📋 주문'],['pay','💰 입금·미수금','admin'],['invoice','🧾 계산서','admin'],['customers','🏢 거래처'],['items','📦 품목'],['settings','⚙️ 설정·연동','admin']];
+const WO_SUBS = [['orders','📋 주문'],['pay','💰 입금·미수금','admin'],['txn','🏦 입출금 내역','admin'],['invoice','🧾 계산서','admin'],['customers','🏢 거래처'],['items','📦 품목'],['settings','⚙️ 설정·연동','admin']];
 async function renderOrderView(){
   const el = document.getElementById('view-order'); if(!el) return;
-  if(!WO.sub || (!woIsAdmin() && ['pay','invoice','settings'].includes(WO.sub))) WO.sub='orders';
+  if(!WO.sub || (!woIsAdmin() && ['pay','txn','invoice','settings'].includes(WO.sub))) WO.sub='orders';
   const subs = WO_SUBS.filter(s=>!s[2] || woIsAdmin());
   el.innerHTML = `<div class="wo-banner"><span>🧪</span><span>시험 중인 주문 시스템이에요. 기존 판매·주문 데이터와 완전히 분리돼 있어서, 여기서 입력하거나 지워도 기존 화면의 숫자는 바뀌지 않아요.</span></div>
     <div class="wo-nav"><div class="seg" id="woSeg">${subs.map(s=>`<button type="button" data-s="${s[0]}" aria-pressed="${WO.sub===s[0]}">${s[1]}</button>`).join('')}</div>
@@ -8967,6 +9007,7 @@ async function woRoute(){
   if(WO.sub==='customers') return woRenderCustomers();
   if(WO.sub==='items') return woRenderItems();
   if(WO.sub==='pay') return woRenderPay();
+  if(WO.sub==='txn') return woRenderTxn();
   if(WO.sub==='invoice') return woRenderInvoice();
   if(WO.sub==='settings') return woRenderSettings();
 }
@@ -9627,11 +9668,12 @@ async function woItemModal(it){
 }
 
 // ---------- 입금 · 미수금 (통장·카드) ----------
+const woPayRefresh = ()=> (WO.sub==='txn') ? woRenderTxn(true) : woRenderPay(true);
 const woAge = d => d ? Math.max(0, Math.floor((Date.now() - new Date(String(d).slice(0,10)+'T00:00:00').getTime())/864e5)) : 0;
 async function woLoadPay(){
   const [b,c,u] = await Promise.all([
-    sb.from('wo_bank_tx').select('*').order('tx_date',{ascending:false}).order('id',{ascending:false}).limit(400),
-    sb.from('wo_card_tx').select('*').order('approved_date',{ascending:false}).order('id',{ascending:false}).limit(400),
+    sb.from('wo_bank_tx').select('*').order('tx_date',{ascending:false}).order('id',{ascending:false}).limit(1500),
+    sb.from('wo_card_tx').select('*').order('approved_date',{ascending:false}).order('id',{ascending:false}).limit(1500),
     sb.from('wo_orders').select('*').in('status',['주문','납품','청구']).order('doc_date') ]);
   const err=b.error||c.error||u.error; if(err) throw err;
   const bank=b.data||[], card=c.data||[], open=u.data||[];
@@ -9643,8 +9685,12 @@ async function woLoadPay(){
     cids.length ? sb.from('wo_customer_alias').select('customer_id,alias').in('customer_id',cids) : {data:[]} ]);
   const assigned=new Map(); (pb.data||[]).forEach(p=>assigned.set('b'+p.bank_tx_id,(assigned.get('b'+p.bank_tx_id)||0)+Number(p.amount)));
   (pc.data||[]).forEach(p=>assigned.set('c'+p.card_tx_id,(assigned.get('c'+p.card_tx_id)||0)+Number(p.amount)));
+  const links=new Map(); const allPay=[...(pb.data||[]).map(p=>({k:'b'+p.bank_tx_id,p})),...(pc.data||[]).map(p=>({k:'c'+p.card_tx_id,p}))];
+  const oids=[...new Set(allPay.map(x=>x.p.order_id))]; const onames=new Map();
+  for(let i=0;i<oids.length;i+=100){ const r=await sb.from('wo_orders').select('id,doc_no,customer_name').in('id',oids.slice(i,i+100)); (r.data||[]).forEach(o=>onames.set(o.id,o)); }
+  allPay.forEach(({k,p})=>{ const o=onames.get(p.order_id)||{}; if(!links.has(k)) links.set(k,[]); links.get(k).push({order_id:p.order_id,doc_no:o.doc_no,customer_name:o.customer_name,amount:p.amount}); });
   const aliasMap=new Map(); (al.data||[]).forEach(a=>{ if(!aliasMap.has(a.customer_id)) aliasMap.set(a.customer_id,[]); aliasMap.get(a.customer_id).push(woNorm(a.alias)); });
-  WO.pay={bank,card,open,unpaid:open.filter(o=>(o.status==='납품'||o.status==='청구')&&woBal(o)>0),assigned,aliasMap};
+  WO.pay={bank,card,open,unpaid:open.filter(o=>(o.status==='납품'||o.status==='청구')&&woBal(o)>0),assigned,aliasMap,links};
 }
 const woTxKey = (k,t)=> (k==='bank'?'b':'c')+t.id;
 function woPendingTx(){
@@ -9698,7 +9744,7 @@ async function woRenderPay(force){
       const key=card.dataset.tx; const p=pend.find(x=>woTxKey(x.kind,x.t)===key); if(!p) return;
       const cf=act.closest('[data-conf]'); if(cf){ const c=p.m.cands[Number(cf.dataset.conf)]; return woConfirm(p,c,'manual'); }
       if(act.closest('[data-pick]')) return woManualMatch(p);
-      if(act.closest('[data-ign]')){ const tb=p.kind==='bank'?'wo_bank_tx':'wo_card_tx'; const r=await sb.from(tb).update({ignored:true}).eq('id',p.t.id); if(r.error){ toast('표시하지 못했어요 — DB 준비가 필요합니다 ('+woMsg(r.error)+')'); return; } return woRenderPay(true); }
+      if(act.closest('[data-ign]')){ const tb=p.kind==='bank'?'wo_bank_tx':'wo_card_tx'; const r=await sb.from(tb).update({ignored:true}).eq('id',p.t.id); if(r.error){ toast('표시하지 못했어요 — DB 준비가 필요합니다 ('+woMsg(r.error)+')'); return; } return woPayRefresh(); }
       if(act.closest('[data-cancelpay]')) return woCardCancel(p);
     }
     const it=e.target.closest('.wo-item[data-id]'); if(it){ WO.sub='orders'; return woOpen(Number(it.dataset.id)).then(()=>renderOrderView()); }
@@ -9722,7 +9768,7 @@ async function woConfirm(p,c,by){
   try{
     let left=p.rem; const parts=[];
     c.orders.forEach(o=>{ const a=Math.min(left,woBal(o)); if(a>0){ parts.push({order:o,amount:a,score:c.score}); left-=a; } });
-    await woInsertPayments(p,parts,by); toast(`입금 처리했어요 · ${c.orders.map(o=>o.doc_no).join(', ')}`); WO.orders=null; woRenderPay(true);
+    await woInsertPayments(p,parts,by); toast(`입금 처리했어요 · ${c.orders.map(o=>o.doc_no).join(', ')}`); WO.orders=null; woPayRefresh();
   }catch(e){ toast('저장 실패: '+woMsg(e)); }
 }
 function woManualMatch(p){
@@ -9748,14 +9794,14 @@ function woManualMatch(p){
     if(!parts.length){ toast('주문을 하나 이상 골라 주세요'); return; }
     const s=parts.reduce((x,y)=>x+y.amount,0); if(s>p.rem){ toast('고른 금액이 입금액보다 커요'); return; }
     if(parts.some(x=>x.amount>woBal(x.order))){ toast('주문의 남은 금액보다 큰 금액이 있어요'); return; }
-    try{ await woInsertPayments(p,parts,'manual'); woModalClose(); toast('입금 처리했어요'); WO.orders=null; woRenderPay(true); }catch(e){ toast('저장 실패: '+woMsg(e)); }
+    try{ await woInsertPayments(p,parts,'manual'); woModalClose(); toast('입금 처리했어요'); WO.orders=null; woPayRefresh(); }catch(e){ toast('저장 실패: '+woMsg(e)); }
   };
 }
 async function woCardCancel(p){
   const t=p.t; const orig=WO.pay.card.find(c=>c.kind==='approve' && t.approval_no && c.approval_no===t.approval_no);
   if(!orig){ toast('같은 승인번호의 원래 승인 건을 못 찾았어요'); return; }
   const r=await sb.from('wo_payments').delete().eq('card_tx_id',orig.id); if(r.error){ toast('취소 실패: '+woMsg(r.error)); return; }
-  await sb.from('wo_card_tx').update({ignored:true}).eq('id',t.id); toast('연결된 입금을 취소했어요'); WO.orders=null; woRenderPay(true);
+  await sb.from('wo_card_tx').update({ignored:true}).eq('id',t.id); toast('연결된 입금을 취소했어요'); WO.orders=null; woPayRefresh();
 }
 
 // ---------- 파일 가져오기 ----------
@@ -9802,7 +9848,7 @@ function woImportModal(kind, fname, rows, det, guess){
       for(let i=0;i<built.length;i+=200){ const r=await sb.from(table).upsert(built.slice(i,i+200),{onConflict:'dedupe_key',ignoreDuplicates:true}).select('*'); if(r.error) throw r.error; ins.push(...(r.data||[])); }
       await woLoadPay(); const res=await woAutoRun(ins,kind); woModalClose();
       const dup=built.length-ins.length;
-      toast(`새 거래 ${ins.length}건${dup?` (이미 있던 ${dup}건 건너뜀)`:''} · 자동 확인된 입금 ${res.done}건${res.need?` · 확인할 입금 ${res.need}건`:''}`); WO.orders=null; woRenderPay(true);
+      toast(`새 거래 ${ins.length}건${dup?` (이미 있던 ${dup}건 건너뜀)`:''} · 자동 확인된 입금 ${res.done}건${res.need?` · 확인할 입금 ${res.need}건`:''}`); WO.orders=null; woPayRefresh();
     }catch(e){ btn.disabled=false; btn.textContent='가져오기'; toast('가져오기 실패: '+woMsg(e)); }
   };
 }
@@ -9818,6 +9864,118 @@ async function woAutoRun(newRows, kind){
     need++;
   }
   return {done,need};
+}
+
+// ---------- 입출금 내역 조회 (통장 · 카드) ----------
+const WO_TX = {kind:'bank', page:1, st:'', dir:'', acct:'', q:'', range:'month', from:'', to:''};
+const WO_TX_PER = 50;
+const woYm = (d)=> d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+function woTxRange(){
+  const t=woToday(), n=new Date(t+'T00:00:00');
+  if(WO_TX.range==='month') return [t.slice(0,7)+'-01', t.slice(0,7)+'-31'];
+  if(WO_TX.range==='last'){ const p=new Date(n.getFullYear(), n.getMonth()-1, 1); return [woYm(p)+'-01', woYm(p)+'-31']; }
+  if(WO_TX.range==='custom') return [WO_TX.from||'0000-01-01', WO_TX.to||'9999-12-31'];
+  return ['0000-01-01','9999-12-31'];
+}
+async function woRenderTxn(force){
+  const body=document.getElementById('woBody'); if(!body) return;
+  if(force || !WO.pay){ body.innerHTML='<div class="spin">입출금 내역을 불러오는 중…</div>'; try{ await woLoadPay(); }catch(e){ body.innerHTML=`<div class="wo-card"><span class="err">${esc(woMsg(e))}</span></div>`; return; } if(WO.sub!=='txn') return; }
+  woDrawTxn();
+}
+function woTxRows(kind){
+  const P=WO.pay, rows=[];
+  const info=(key,amount)=>{ const ls=P.links.get(key)||[]; const a=P.assigned.get(key)||0;
+    const names=[...new Set(ls.map(x=>x.customer_name).filter(Boolean))], docs=ls.map(x=>x.doc_no).filter(Boolean);
+    return {names,docs,assigned:a, rem:Number(amount)-a}; };
+  if(kind==='bank') P.bank.forEach(t=>{ const key='b'+t.id, dir=t.kind==='in'?'in':'out', f=info(key,t.amount);
+    const st = dir==='out' ? '출금' : t.ignored ? '제외' : (f.assigned>=Number(t.amount)?'확인완료': f.assigned>0?'일부확인':'미확인');
+    rows.push({key,kind,t,date:t.tx_date||'',time:String(t.tx_time||'').slice(0,5),dir,amount:Number(t.amount)||0,sub:t.balance,who:t.depositor||t.memo||'',memo:t.depositor?t.memo:'',acct:(/\d/.test(String(t.bank||''))?[t.acct_alias,t.bank]:[t.bank,t.acct_alias]).filter(Boolean).join(' · '),st,f}); });
+  else P.card.forEach(t=>{ const key='c'+t.id, dir=t.kind==='approve'?'in':'out', f=info(key,t.amount);
+    const st = dir==='out' ? '취소' : t.ignored ? '제외' : (f.assigned>=Number(t.amount)?'확인완료': f.assigned>0?'일부확인':'미확인');
+    rows.push({key,kind,t,date:t.approved_date||'',time:String(t.approved_time||'').slice(0,5),dir,amount:Number(t.amount)||0,sub:t.approval_no||'',who:t.buyer||t.memo||'',memo:'',acct:[t.card_co, t.card_last4?('****'+t.card_last4):''].filter(Boolean).join(' '),st,f}); });
+  return rows.sort((a,b)=> (a.date+a.time)<(b.date+b.time)?1:(a.date+a.time)>(b.date+b.time)?-1:0);
+}
+const WO_TXST = {'미확인':'var(--bad)','확인완료':'var(--good)','일부확인':'var(--cat-orange)','출금':'var(--idle)','취소':'var(--idle)','제외':'var(--idle)'};
+function woTxFiltered(){
+  const [from,to]=woTxRange(), q=woNorm(WO_TX.q), qn=String(WO_TX.q||'').replace(/[^\d]/g,'');
+  const all=woTxRows(WO_TX.kind);
+  const inRange=all.filter(r=>r.date>=from && r.date<=to);
+  const rows=inRange.filter(r=>{
+    if(WO_TX.dir && r.dir!==WO_TX.dir) return false;
+    if(WO_TX.acct && r.acct!==WO_TX.acct) return false;
+    if(WO_TX.st && r.st!==WO_TX.st) return false;
+    if(q){ const hay=woNorm([r.who,r.memo,r.acct,r.f.names.join(' '),r.f.docs.join(' ')].join(' ')); if(!hay.includes(q) && !(qn.length>=3 && String(r.amount).includes(qn))) return false; }
+    return true; });
+  return {all,inRange,rows};
+}
+function woDrawTxn(){
+  const body=document.getElementById('woBody'); if(!body) return; const bank=WO_TX.kind==='bank';
+  const {all,inRange,rows}=woTxFiltered();
+  const sumIn=inRange.filter(r=>r.dir==='in').reduce((s,r)=>s+r.amount,0), sumOut=inRange.filter(r=>r.dir==='out').reduce((s,r)=>s+r.amount,0);
+  const pendN=inRange.filter(r=>r.st==='미확인').length, pendAmt=inRange.filter(r=>r.st==='미확인').reduce((s,r)=>s+r.amount,0);
+  const accts=[...new Set(all.map(r=>r.acct).filter(Boolean))];
+  const pages=Math.max(1,Math.ceil(rows.length/WO_TX_PER)); if(WO_TX.page>pages) WO_TX.page=pages;
+  const pg=rows.slice((WO_TX.page-1)*WO_TX_PER, WO_TX.page*WO_TX_PER);
+  const [rf,rt]=woTxRange();
+  const chip=(k,v,l,cur)=>`<button class="chip" type="button" data-${k}="${v}" aria-pressed="${cur===v}">${l}</button>`;
+  const pageBtns=()=>{ const a=[]; const lo=Math.max(1,WO_TX.page-3), hi=Math.min(pages,lo+6); for(let i=lo;i<=hi;i++) a.push(`<button class="chip" type="button" data-pg="${i}" aria-pressed="${i===WO_TX.page}">${i}</button>`);
+    return `${WO_TX.page>1?`<button class="chip" type="button" data-pg="${WO_TX.page-1}">‹</button>`:''}${a.join('')}${WO_TX.page<pages?`<button class="chip" type="button" data-pg="${WO_TX.page+1}">›</button>`:''}`; };
+  body.innerHTML=`
+  <div class="wo-card"><div class="wo-row" style="justify-content:space-between;gap:10px">
+    <div><div class="wo-h1">${bank?'🏦 통장 입출금 내역':'💳 카드 승인 내역'}</div><div class="wo-sub">${rf>'0001'?esc(rf.slice(0,10))+' ~ '+esc(rt>'9999'?'':(rt.replace('-31','').length===7?rt:rt)):'전체 기간'} · 등록된 거래 ${woWon(all.length)}건</div></div>
+    <div class="wo-row"><div class="seg" id="wtKind"><button type="button" data-k="bank" aria-pressed="${bank}">🏦 통장</button><button type="button" data-k="card" aria-pressed="${!bank}">💳 카드</button></div>
+      <label class="wo-btn p" style="cursor:pointer">${bank?'🏦 통장 거래내역 등록':'💳 카드 승인내역 등록'}<input type="file" id="wtFile" accept=".xlsx,.csv,.txt,.tsv" style="display:none"></label>
+      <button class="wo-btn" type="button" id="wtXls">📥 엑셀 다운로드</button></div></div></div>
+  <div class="wo-kv wo-kv4">
+    <div><div class="k">${bank?'입금 합계':'승인 합계'}</div><div class="v">${woWon(sumIn)}원</div><div class="small muted">${inRange.filter(r=>r.dir==='in').length}건</div></div>
+    <div><div class="k">${bank?'출금 합계':'취소 합계'}</div><div class="v">${woWon(sumOut)}원</div><div class="small muted">${inRange.filter(r=>r.dir==='out').length}건</div></div>
+    <div><div class="k">전체 거래</div><div class="v">${woWon(inRange.length)}건</div><div class="small muted">${rf>'0001'?'선택한 기간':'전체 기간'}</div></div>
+    <div class="wo-kvb${WO_TX.st==='미확인'?' on':''}" data-st="미확인" role="button" tabindex="0"><div class="k">입금 확인 대기</div><div class="v ${pendN?'bad':'good'}">${woWon(pendN)}건</div><div class="small muted">${woWon(pendAmt)}원 · 누르면 모아 보기</div></div></div>
+  <div class="wo-card wo-txf">
+    <div class="wo-row" style="gap:6px 8px">
+      <span class="wo-seg2">${[['month','이번 달'],['last','지난달'],['all','전체 기간'],['custom','직접 선택']].map(x=>chip('r',x[0],x[1],WO_TX.range)).join('')}</span>
+      ${WO_TX.range==='custom'?`<input class="wo-in" type="date" id="wtFrom" value="${esc(WO_TX.from)}" style="width:150px"><span class="muted">~</span><input class="wo-in" type="date" id="wtTo" value="${esc(WO_TX.to)}" style="width:150px">`:''}
+      <span class="wo-sp"></span>
+      <input class="wo-in" id="wtQ" style="max-width:300px" placeholder="입금처 · 거래처 · 금액 · 주문번호 검색" value="${esc(WO_TX.q)}"></div>
+    <div class="wo-row" style="gap:6px 8px;margin-top:10px">
+      <span class="wo-seg2">${chip('d','','전체',WO_TX.dir)}${chip('d','in',bank?'입금':'승인',WO_TX.dir)}${chip('d','out',bank?'출금':'취소',WO_TX.dir)}</span>
+      <span class="wo-seg2">${[['','모든 상태'],['미확인','미확인'],['일부확인','일부확인'],['확인완료','확인완료'],['제외','제외']].map(x=>chip('st',x[0],x[1],WO_TX.st)).join('')}</span>
+      ${accts.length>1?`<select class="wo-in" id="wtAcct" style="width:auto;max-width:240px"><option value="">${bank?'모든 계좌':'모든 카드'}</option>${accts.map(a=>`<option${WO_TX.acct===a?' selected':''}>${esc(a)}</option>`).join('')}</select>`:''}</div></div>
+  <div class="wo-card wo-txc" style="padding:0;overflow:hidden">
+    ${rows.length?`<div class="wo-tx wo-tx-h"><span>일시</span><span>구분</span><span>${bank?'계좌':'카드'}</span><span>${bank?'입금처 (출금처)':'구매자'}</span><span class="r">금액</span><span class="r">${bank?'잔액':'승인번호'}</span><span>연결된 거래처 · 주문</span><span>상태</span></div>
+    ${pg.map(r=>`<div class="wo-tx${r.dir==='out'?' out':''}${r.st==='제외'?' ign':''}" data-k="${r.key}">
+      <span class="dt"><b>${esc(r.date.slice(5)||'')}</b> <i>${esc(r.time)}</i><em>${esc(r.date.slice(0,4))}</em></span>
+      <span class="dr ${r.dir}">${bank?(r.dir==='in'?'입금':'출금'):(r.dir==='in'?'승인':'취소')}</span>
+      <span class="ac">${esc(r.acct)}</span>
+      <span class="wh"><b>${esc(r.who||'-')}</b>${r.memo?`<small>${esc(r.memo)}</small>`:''}</span>
+      <span class="am r ${r.dir}">${r.dir==='out'?'−':''}${woWon(r.amount)}</span>
+      <span class="sb r">${bank?(r.sub!=null&&r.sub!==''?woWon(r.sub):''):esc(r.sub||'')}</span>
+      <span class="lk">${r.f.names.length?`<b>${esc(r.f.names.join(', '))}</b>`:'<span class="muted">—</span>'}${r.f.docs.length?`<small>${esc(r.f.docs.join(', '))}</small>`:''}</span>
+      <span class="stt"><span class="wo-st" style="--sc:${WO_TXST[r.st]}">${r.st}</span>${(r.st==='미확인'||r.st==='일부확인')?`<button class="wo-btn sm" type="button" data-m="${r.key}">확인</button>`:''}</span></div>`).join('')}`
+      :`<div style="text-align:center;padding:40px 20px"><div style="font-size:32px">🏦</div><div style="font-weight:800;font-size:16px;margin:6px 0">${all.length?'조건에 맞는 거래가 없어요':'등록된 거래가 없어요'}</div><div class="wo-hint">${all.length?'기간이나 상태 조건을 바꿔 보세요.':'위의 <b>거래내역 등록</b>으로 은행·카드사에서 내려받은 엑셀을 넣으면 여기에 나타나요.'}</div></div>`}
+    ${rows.length?`<div class="wo-row wo-txp"><span class="small muted">${woWon(rows.length)}건 중 ${(WO_TX.page-1)*WO_TX_PER+1}–${Math.min(rows.length,WO_TX.page*WO_TX_PER)}</span><span class="wo-sp"></span>${pages>1?pageBtns():''}</div>`:''}</div>`;
+  body.onclick=e=>{
+    const t=e.target;
+    const k=t.closest('#wtKind [data-k]'); if(k){ WO_TX.kind=k.dataset.k; WO_TX.page=1; WO_TX.acct=''; WO_TX.st=''; return woDrawTxn(); }
+    const r=t.closest('[data-r]'); if(r){ WO_TX.range=r.dataset.r; WO_TX.page=1; return woDrawTxn(); }
+    const d=t.closest('[data-d]'); if(d){ WO_TX.dir=d.dataset.d; WO_TX.page=1; return woDrawTxn(); }
+    const s=t.closest('[data-st]'); if(s){ WO_TX.st=(WO_TX.st===s.dataset.st&&s.classList.contains('wo-kvb'))?'':s.dataset.st; WO_TX.page=1; return woDrawTxn(); }
+    const p=t.closest('[data-pg]'); if(p){ WO_TX.page=Number(p.dataset.pg); woDrawTxn(); const c=document.querySelector('.wo-txc'); if(c) c.scrollIntoView({block:'start',behavior:'smooth'}); return; }
+    if(t.id==='wtXls') return woTxXlsx();
+    const m=t.closest('[data-m]'); if(m){ const row=woTxRows(WO_TX.kind).find(x=>x.key===m.dataset.m); if(!row) return;
+      const rem=Number(row.t.amount)-(WO.pay.assigned.get(row.key)||0); return woManualMatch({kind:row.kind,t:row.t,rem,date:row.date}); }
+  };
+  const q=document.getElementById('wtQ'); let tm; q.oninput=()=>{ WO_TX.q=q.value; WO_TX.page=1; clearTimeout(tm); tm=setTimeout(()=>{ woDrawTxn(); const n=document.getElementById('wtQ'); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } },250); };
+  const f=document.getElementById('wtFrom'), tt=document.getElementById('wtTo');
+  if(f) f.onchange=()=>{ WO_TX.from=f.value; WO_TX.page=1; woDrawTxn(); }; if(tt) tt.onchange=()=>{ WO_TX.to=tt.value; WO_TX.page=1; woDrawTxn(); };
+  const ac=document.getElementById('wtAcct'); if(ac) ac.onchange=()=>{ WO_TX.acct=ac.value; WO_TX.page=1; woDrawTxn(); };
+  const fi=document.getElementById('wtFile'); if(fi) fi.onchange=()=>{ if(fi.files[0]) woImportStart(WO_TX.kind, fi.files[0]); fi.value=''; };
+}
+function woTxXlsx(){
+  const {rows}=woTxFiltered(); if(!rows.length){ toast('내려받을 내역이 없어요'); return; } const bank=WO_TX.kind==='bank';
+  const head=bank?['거래일자','시간','구분','계좌','입금처(출금처)','적요','금액','잔액','연결 거래처','연결 주문','상태']:['승인일자','시간','구분','카드','구매자','적요','금액','승인번호','연결 거래처','연결 주문','상태'];
+  const data=rows.map(r=>[r.date,r.time,bank?(r.dir==='in'?'입금':'출금'):(r.dir==='in'?'승인':'취소'),r.acct,r.who,r.memo,String(r.dir==='out'?-r.amount:r.amount),r.sub==null?'':String(r.sub),r.f.names.join(', '),r.f.docs.join(', '),r.st]);
+  woDownload(xlsxBlob(bank?'통장입출금':'카드승인',head,data), `${bank?'통장입출금내역':'카드승인내역'}_${woToday().replace(/-/g,'')}.xlsx`); toast('엑셀로 다운로드했어요');
 }
 
 // ---------- 계산서 (면세 물품 = 전자계산서, 과세 = 전자세금계산서) ----------
