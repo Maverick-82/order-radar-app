@@ -2203,6 +2203,30 @@ select.wo-in.need{border-color:var(--bad);background:color-mix(in srgb,var(--bad
 #view-delivery #dlvSeg.seg button{flex:0 0 auto;white-space:nowrap;padding:8px 12px;font-size:13.5px}
 @media (max-width:520px){ #view-delivery #dlvSeg.seg{display:flex !important;width:100% !important;padding:3px;gap:0} #view-delivery #dlvSeg.seg button{flex:1 1 auto;padding:8px 3px;font-size:11.5px;letter-spacing:-.4px} }
 
+/* v4.23 품목·거래처 찾기 팝업 */
+.wo-find{position:absolute;right:6px;width:32px;height:30px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface-2);cursor:pointer;font-size:14px;padding:0;line-height:1}
+.wo-ln .nmbox .wo-find{top:5px}
+#woFindCust{top:25px}
+.wo-ln .nmbox>.wo-in,#woCust{padding-right:44px}
+.wp-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.wp #wpQ{font-size:16px;min-height:46px}
+.wp-tabs{display:flex;gap:6px;margin:10px 0 2px;flex-wrap:wrap}
+.wp-tabs button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:8px 14px;cursor:pointer}
+.wp-tabs button i{font-style:normal;font-weight:600;color:var(--muted);margin-left:2px}
+.wp-tabs button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent)}
+.wp-hint{font-size:12.5px;color:var(--muted);font-weight:600;margin:8px 2px}
+.wp-list{max-height:min(52vh,460px);overflow:auto;border:1px solid var(--line);border-radius:12px}
+.wp-row{display:block;width:100%;text-align:left;font:inherit;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 14px;cursor:pointer}
+.wp-row:last-child{border-bottom:0}
+.wp-row:hover,.wp-row.act{background:var(--accent-soft)}
+.wp-row b{display:block;font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.wp-sub{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.wp-hot{display:inline-block;margin-left:6px;color:var(--good);font-weight:800}
+.wp-hot.top{color:#d9480f}
+.wp-cold{color:var(--muted);font-weight:600}
+.wp-none{padding:22px;text-align:center;color:var(--muted);font-weight:600}
+.wp-foot{margin-top:12px;display:flex;justify-content:flex-end}
+
 </style>
 </head>
 <body>
@@ -2275,7 +2299,7 @@ select.wo-in.need{border-color:var(--bad);background:color-mix(in srgb,var(--bad
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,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" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.22</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.23</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
@@ -9013,22 +9037,23 @@ function woEcExport(o, lines, cust){
 }
 
 // ---------- 화면 뼈대 ----------
-const WO_SUBS = [['orders','📋 주문'],['pay','💰 입금·미수금','admin'],['txn','🏦 입출금 내역','admin'],['invoice','🧾 계산서','admin'],['customers','🏢 거래처'],['items','📦 품목'],['settings','⚙️ 설정·연동','admin']];
+const WO_SUBS = [['inq','📨 문의/견적'],['orders','📋 주문'],['pay','💰 입금·미수금','admin'],['txn','🏦 입출금 내역','admin'],['invoice','🧾 계산서','admin'],['customers','🏢 거래처'],['items','📦 품목'],['settings','⚙️ 설정·연동','admin']];
 async function renderOrderView(){
   const el = document.getElementById('view-order'); if(!el) return;
   if(!WO.sub || (!woIsAdmin() && ['pay','txn','invoice','settings'].includes(WO.sub))) WO.sub='orders';
   const subs = WO_SUBS.filter(s=>!s[2] || woIsAdmin());
   el.innerHTML = `<div class="wo-banner"><span>🧪</span><span>시험 중인 주문 시스템이에요. 기존 판매·주문 데이터와 완전히 분리돼 있어서, 여기서 입력하거나 지워도 기존 화면의 숫자는 바뀌지 않아요.</span></div>
     <div class="wo-nav"><div class="seg" id="woSeg">${subs.map(s=>`<button type="button" data-s="${s[0]}" aria-pressed="${WO.sub===s[0]}">${s[1]}</button>`).join('')}</div>
-      <button class="wo-btn p" type="button" id="woNew">➕ 새 주문</button></div>
+      <button class="wo-btn p" type="button" id="woNew">${WO.sub==='inq'?'➕ 새 문의':'➕ 새 주문'}</button></div>
     <div id="woBody"></div>`;
   el.querySelector('#woSeg').onclick = e=>{ const b=e.target.closest('button[data-s]'); if(!b) return; WO.sub=b.dataset.s; WO.openId=undefined; WO.ed=null; renderOrderView(); };
-  el.querySelector('#woNew').onclick = ()=>{ WO.sub='orders'; WO.ed=woNewEd(); WO.openId=null; renderOrderView(); };
+  el.querySelector('#woNew').onclick = ()=>{ if(WO.sub==='inq'){ woInqModal(null); return; } WO.sub='orders'; WO.ed=woNewEd(); WO.openId=null; renderOrderView(); };
   woRoute();
 }
 async function woRoute(){
   const body = document.getElementById('woBody'); if(!body) return;
   if(!WO.company) woLoadCompany();
+  if(WO.sub==='inq') return woRenderInq();
   if(WO.sub==='orders') return WO.openId!==undefined ? woRenderEdit() : woRenderList();
   if(WO.sub==='customers') return woRenderCustomers();
   if(WO.sub==='items') return woRenderItems();
@@ -9132,7 +9157,7 @@ function woBack(){ WO.openId=undefined; WO.ed=null; WO.orders=null; renderOrderV
 
 function woLineHtml(l,i,lock){
   return `<div class="wo-ln${(l.name&&!l.item_id&&!l.item_code)?' nolink':''}" data-i="${i}"><div class="i">${i+1}</div>
-    <div class="nmbox"><input class="wo-in" data-l="name" data-i="${i}" placeholder="품목명 · 코드 검색 (예: 복사용지)" value="${esc(l.name)}" autocomplete="off"${lock?' disabled':''}>
+    <div class="nmbox"><input class="wo-in" data-l="name" data-i="${i}" placeholder="🔍 눌러서 품목 찾기 (예: 복사용지)" value="${esc(l.name)}" autocomplete="off"${lock?' disabled':''}>${lock?'':`<button type="button" class="wo-find" data-find="${i}" title="품목 찾기 창 열기">🔍</button>`}
       <div class="sub" id="woSub${i}">${woLineSub(l,i)}</div></div>
     <input class="wo-in mk" data-l="maker" data-i="${i}" placeholder="생산시설" value="${esc(l.maker)}"${lock?' disabled':''}>
     <input class="wo-in" data-l="unit" data-i="${i}" placeholder="단위" value="${esc(l.unit)}"${lock?' disabled':''}>
@@ -9204,7 +9229,7 @@ function woRenderEdit(){
   <div class="wo-split"><div class="wo-main">
   <div class="wo-card"><h2>1. 거래처 정보 <small>거래처를 검색해서 고르세요</small></h2>
     <div class="wo-g">
-      <div class="w2" style="position:relative"><label class="wo-lb">거래처</label><input class="wo-in" id="woCust" autocomplete="off" placeholder="거래처 이름이나 코드로 검색" value="${esc(o.customer_name)}"${dis}>
+      <div class="w2" style="position:relative"><label class="wo-lb">거래처</label><input class="wo-in" id="woCust" autocomplete="off" placeholder="🔍 눌러서 거래처 찾기" value="${esc(o.customer_name)}"${dis}>${dis?'':'<button type="button" class="wo-find" id="woFindCust" title="거래처 찾기 창 열기">🔍</button>'}
         <div id="woCustInfo" class="small" style="margin-top:4px;font-weight:600">${woCustInfo(ed)}</div><div id="woCustLoaded" class="small" style="margin-top:3px;color:var(--good);font-weight:700">${esc(ed._loadedNote||'')}</div></div>
       <div><label class="wo-lb">거래처 분류 <b style="color:var(--bad)">*</b> <span class="muted">(매출 분석 기준)</span></label><select class="wo-in" id="woCType"${dis}><option value="">거래처를 고르면 분류가 나와요</option>${WO_CTYPES.map(t=>`<option>${t}</option>`).join('')}</select></div>
       <div><label class="wo-lb">부서명</label><input class="wo-in" data-o="dept" list="woDeptList" value="${esc(o.dept)}" placeholder="예: 운영지원과"${dis}><datalist id="woDeptList"></datalist><div class="wo-chips" id="woDeptChips" style="margin-top:6px"></div></div>
@@ -9368,23 +9393,17 @@ function woBindEdit(body){
     woDrawLines();
     const next=document.querySelector(`.wo-ln[data-i="${i}"] input[data-l="qty"]`); if(next){ next.focus(); next.select(); }
   };
+  const openCust = ()=>{ if(woLocked(ed)) return; const inp=document.getElementById('woCust'); woPickOpen('cust', ed.o.customer_name||'', {host:inp, onPick:c=>woPickCust(c),
+    onAdd: async name=>{ const r=await sb.from('wo_customers').insert({code:'',name,addr:ed.o.addr||null,tel:ed.o.contact_tel||null,email:ed.o.email||null}).select().single();
+      if(r.error){ toast('거래처 등록 실패: '+woMsg(r.error)); return; } toast('새 거래처로 등록했어요 · 임시코드 '+r.data.code); woPickCust(r.data); } }); };
+  const openItem = i=>{ if(woLocked(ed)) return; const l=ed.lines[i]; if(!l) return; const inp=document.querySelector(`.wo-ln[data-i="${i}"] input[data-l="name"]`);
+    woPickOpen('item', l.name||'', {host:inp, onPick:it=>setLineFromItem(i,it),
+      onAdd: async name=>{ const l2=ed.lines[i]; const r=await sb.from('wo_items').insert({code:'',name,maker:(l2&&l2.maker)||null,unit:(l2&&l2.unit)||'개',price:Number(l2&&l2.price)||0,tax_type:ed.o.tax_type}).select().single();
+        if(r.error){ toast('품목 등록 실패: '+woMsg(r.error)); return; } toast('새 품목으로 등록했어요 · 임시코드 '+r.data.code); setLineFromItem(i,r.data); } }); };
   body.oninput = e=>{
     const t=e.target;
     if(t.id==='woCust'){
       ed.o.customer_name=t.value; ed.o.customer_id=null; ed.cust=null; ed.dirty=true; woSyncCType(); const ci=document.getElementById('woCustInfo'); if(ci) ci.innerHTML=woCustInfo(ed);
-      clearTimeout(tC); const q=t.value; if(!q.trim()){ woDdHide(); return; }
-      tC=setTimeout(async()=>{
-        const rows=await woSearchCust(q); if(document.activeElement!==t) return;
-        const exact=rows.find(c=>String(c.code).toLowerCase()===q.trim().toLowerCase());
-        if(exact){ woDdHide(); woPickCust(exact); return; }
-        const items=rows.map(c=>({c, html:`<b>${c.code_temp?'':''}<span class="wo-code${c.code_temp?' tmp':''}">${esc(c.code)}</span>${esc(c.name)}</b><span>${esc(c.addr||'')}</span>`}));
-        items.push({add:true, name:q.trim(), html:`<b>＋ "${esc(q.trim())}" 새 거래처로 등록</b><span>임시 코드가 자동으로 붙어요</span>`});
-        woDdShow(t.parentElement, items, async it=>{
-          if(it.add){ const r=await sb.from('wo_customers').insert({code:'',name:it.name,addr:ed.o.addr||null,tel:ed.o.contact_tel||null,email:ed.o.email||null}).select().single();
-            if(r.error){ toast('거래처 등록 실패: '+woMsg(r.error)); return; } toast('새 거래처로 등록했어요 · 임시코드 '+r.data.code); woPickCust(r.data); }
-          else woPickCust(it.c);
-        });
-      },180);
       return;
     }
     if(t.dataset.o){ ed.o[t.dataset.o]=t.value; ed.dirty=true; if(t.dataset.o==='tax_type') woDrawTotals(); woSyncSide(); return; }
@@ -9392,27 +9411,24 @@ function woBindEdit(body){
       const i=Number(t.dataset.i), f=t.dataset.l, l=ed.lines[i]; if(!l) return; l[f]=t.value; ed.dirty=true;
       if(f==='name'){ l.item_id=null; l.item_code=''; l._src='';
         const sub=document.getElementById('woSub'+i); if(sub) sub.innerHTML=woLineSub(l,i); const row=document.querySelector(`.wo-ln[data-i="${i}"]`); if(row) row.classList.toggle('nolink',!!(l.name&&!l.item_id&&!l.item_code));
-        clearTimeout(tI); const q=t.value; if(!q.trim()){ woDdHide(); return; }
-        tI=setTimeout(async()=>{
-          const rows=await woSearchItem(q); if(document.activeElement!==t) return;
-          const items=rows.map(it=>({it, html:`<b>${esc(it.name)}</b><span><span class="wo-code${it.code_temp?' tmp':''}">${esc(it.code)}</span>${esc(it.maker||'')} · ${woWon(it.price)}원/${esc(it.unit||'')}</span>`}));
-          items.push({add:true, name:q.trim(), html:`<b>＋ "${esc(q.trim())}" 새 품목으로 등록</b><span>임시 코드(T-0001…)가 자동으로 붙어요 · 단가는 지금 입력한 값</span>`});
-          woDdShow(t.parentElement, items, async p=>{
-            if(p.add){ const l2=ed.lines[i]; const r=await sb.from('wo_items').insert({code:'',name:p.name,maker:l2.maker||null,unit:l2.unit||'개',price:Number(l2.price)||0,tax_type:ed.o.tax_type}).select().single();
-              if(r.error){ toast('품목 등록 실패: '+woMsg(r.error)); return; } toast('새 품목으로 등록했어요 · 임시코드 '+r.data.code); setLineFromItem(i,r.data); }
-            else setLineFromItem(i,p.it);
-          });
-        },180);
       }
       if(f==='qty'||f==='price'){ const a=Math.round((Number(l.qty)||0)*(Number(l.price)||0)); l.amount=a; woDrawTotals(); }
     }
   };
   body.onchange = e=>{ const t=e.target; if(t.id==='woCType'){ if(ed.cust){ ed.cust.ctype=t.value||null; ed.ctypeDirty=true; ed.dirty=true; t.classList.toggle('need',!t.value); } return; } if(t.dataset.o){ ed.o[t.dataset.o]=t.value; ed.dirty=true; if(t.dataset.o==='tax_type'||t.dataset.o==='channel') woDrawTotals(); } };
-  body.onkeydown = e=>{ if(woDdKey(e)) return; };
+  body.onkeydown = e=>{ if(woDdKey(e)) return; const t=e.target;
+    if(e.key==='Enter' && !e.isComposing){
+      if(t.id==='woCust' && !ed.cust){ e.preventDefault(); openCust(); return; }
+      if(t.dataset && t.dataset.l==='name'){ const i=Number(t.dataset.i), l=ed.lines[i]; if(l && !l.item_id){ e.preventDefault(); openItem(i); return; } } } };
+  body.onmousedown = e=>{ const t=e.target;   // 빈 칸을 누르면 찾기 창이 열려요
+    if(t.id==='woCust' && !ed.cust && !t.value.trim()){ e.preventDefault(); openCust(); return; }
+    if(t.dataset && t.dataset.l==='name'){ const i=Number(t.dataset.i), l=ed.lines[i]; if(l && !l.item_id && !String(l.name||'').trim()){ e.preventDefault(); openItem(i); } } };
   body.onfocusout = e=>{ if(e.target.id==='woCust'||e.target.dataset.l==='name') setTimeout(woDdHide,160); };
   body.onclick = e=>{
     const t=e.target;
     if(t.id==='woBack') return woBack();
+    if(t.id==='woFindCust'){ return openCust(); }
+    const fd=t.closest('[data-find]'); if(fd){ return openItem(Number(fd.dataset.find)); }
     if(t.id==='woAddLine'){ ed.lines.push(woBlankLine()); woDrawLines(); const last=document.querySelector('.wo-ln:last-child input[data-l="name"]'); if(last) last.focus(); return; }
     const rm=t.closest('[data-rm]'); if(rm){ ed.lines.splice(Number(rm.dataset.rm),1); if(!ed.lines.length) ed.lines.push(woBlankLine()); ed.dirty=true; woDrawLines(); return; }
     if(t.id==='woSave'||t.id==='woSaveQ'){ if(t.dataset.as) ed.o.status=t.dataset.as; return woSave(); }
@@ -9546,7 +9562,8 @@ async function woSave(opts){
     put('addr',o.addr); put('email',o.email); put('contact_name',o.contact); put('contact_tel',o.contact_tel);
     if(ed.ctypeDirty && c.ctype){ patch.ctype=c.ctype; ed.ctypeDirty=false; }
     if(Object.keys(patch).length){ sb.from('wo_customers').update(patch).eq('id',c.id).then(()=>{}); Object.assign(c,patch); } }
-  const wasNew=!ed.id; ed.id=id; Object.assign(ed.o,row,{mall_order_no:row.mall_order_no||'',due_date:row.due_date||''}); ed.lines=lines.map(l=>Object.assign(woBlankLine(),l)); ed.dirty=false; WO.openId=id; WO.orders=null;
+  const wasNew=!ed.id; if(wasNew && ed.inqId){ const iq=ed.inqId; ed.inqId=null; sb.from('wo_inquiries').update({order_id:id,status:row.status==='견적'?'견적발송':'주문전환',updated_at:new Date().toISOString()}).eq('id',iq).then(()=>{ if(typeof WOI!=='undefined') WOI.rows=null; }); }
+  ed.id=id; Object.assign(ed.o,row,{mall_order_no:row.mall_order_no||'',due_date:row.due_date||''}); ed.lines=lines.map(l=>Object.assign(woBlankLine(),l)); ed.dirty=false; WO.openId=id; WO.orders=null;
   try{ if(typeof wdGeoAfterSave==='function') wdGeoAfterSave(row); }catch(e){}
   toast(wasNew?`저장했어요 · 일련번호 ${row.doc_no}`:'저장했어요'); if(!(opts&&opts.silent)) woRenderEdit(); return true;
 }
@@ -9627,6 +9644,221 @@ function woPayModal(o){
     if(r.error){ toast('저장 실패: '+woMsg(r.error)); return; } woModalClose(); WO.orders=null; toast('입금을 등록했어요');
     if(WO.ed && WO.ed.id===o.id){ const x=await sb.from('wo_orders').select('*').eq('id',o.id).single(); if(x.data) Object.assign(WO.ed.o,x.data); woRenderEdit(); } else if(WO.sub==='pay') woRenderPay(true);
   };
+}
+
+// ---------- 품목·거래처 찾기 팝업 (최근 1년 많이 판매된 순) ----------
+// 품목: 기본 품목이 먼저, 공동구매·특가는 '공동구매·특가' 탭에서 따로 골라요.
+const WP = {kind:'item', q:'', tab:'basic', rows:[], cnt:{basic:null,special:null}, onPick:null, onAdd:null, host:null, seq:0, idx:0, picked:false};
+const wpChunk = (a,n)=>{ const r=[]; for(let i=0;i<a.length;i+=n) r.push(a.slice(i,i+n)); return r; };
+
+async function wpItemRows(q, special){
+  q=woSafeQ(q); const toks=q.split(/\s+/).filter(Boolean); const cols='id,code,code_temp,name,maker,unit,price,tax_type,is_special';
+  const flt=qb=>{ qb=qb.eq('active',true); qb= special ? qb.eq('is_special',true) : qb.neq('is_special',true);
+    if(toks.length>1) toks.forEach(t=>{ qb=qb.ilike('name','%'+t+'%'); }); else if(toks.length) qb=qb.or(`name.ilike.%${q}%,code.ilike.${q}%`); return qb; };
+  let items=[], rank=new Map();
+  if(toks.length){
+    const r=await flt(sb.from('wo_items').select(cols)).limit(300); items=r.data||[];
+    for(const part of wpChunk(items.map(x=>x.code).filter(Boolean),100)){ const rr=await sb.from('wo_item_rank').select('item_code,n_sales,amt,last_sale').in('item_code',part); (rr.data||[]).forEach(x=>rank.set(x.item_code,x)); }
+  } else { // 검색어가 없으면: 많이 팔린 순으로 바로 보여줘요
+    const t=await sb.from('wo_item_rank').select('item_code,n_sales,amt,last_sale').order('n_sales',{ascending:false}).limit(400); const top=t.data||[]; top.forEach(x=>rank.set(x.item_code,x));
+    for(const part of wpChunk(top.map(x=>x.item_code),100)){ const r=await (special?sb.from('wo_items').select(cols).eq('active',true).eq('is_special',true):sb.from('wo_items').select(cols).eq('active',true).neq('is_special',true)).in('code',part); items=items.concat(r.data||[]); }
+  }
+  items.forEach(x=>{ const r=rank.get(x.code); x._n=r?Number(r.n_sales)||0:0; x._amt=r?Number(r.amt)||0:0; x._last=r?r.last_sale:null; });
+  const nq=woNorm(q);
+  items.sort((a,b)=> b._n-a._n || (woNorm(b.name).startsWith(nq)?1:0)-(woNorm(a.name).startsWith(nq)?1:0) || a.name.length-b.name.length || String(a.name).localeCompare(String(b.name),'ko'));
+  return items.slice(0,60);
+}
+async function wpItemCount(q, special){
+  q=woSafeQ(q); const toks=q.split(/\s+/).filter(Boolean); if(!toks.length) return null;
+  let qb=sb.from('wo_items').select('id',{count:'exact',head:true}).eq('active',true); qb= special ? qb.eq('is_special',true) : qb.neq('is_special',true);
+  if(toks.length>1) toks.forEach(t=>{ qb=qb.ilike('name','%'+t+'%'); }); else qb=qb.or(`name.ilike.%${q}%,code.ilike.${q}%`);
+  const r=await qb; return r.count==null?null:r.count;
+}
+async function wpCustRows(q){
+  q=woSafeQ(q); const cols='id,code,code_temp,name,addr,tel,fax,email,contact_name,contact_tel,legacy_customer_id,biz_no,ctype';
+  let rows=[]; const rank=new Map();
+  if(q){
+    const like='%'+q+'%';
+    const [a,b]=await Promise.all([ sb.from('wo_customers').select(cols).eq('active',true).or(`name.ilike.${like},code.ilike.${like}`).limit(200), sb.from('wo_customer_alias').select('customer_id').ilike('alias',like).limit(30) ]);
+    rows=a.data||[]; const ids=(b.data||[]).map(x=>x.customer_id).filter(id=>!rows.some(r=>r.id===id));
+    if(ids.length){ const r=await sb.from('wo_customers').select(cols).in('id',ids); rows=rows.concat(r.data||[]); }
+    const lids=[...new Set(rows.map(c=>c.legacy_customer_id).filter(Boolean))];
+    for(const part of wpChunk(lids,100)){ const rr=await sb.from('wo_cust_rank').select('legacy_customer_id,n_sales,amt,last_sale').in('legacy_customer_id',part); (rr.data||[]).forEach(x=>rank.set(x.legacy_customer_id,x)); }
+  } else {
+    const t=await sb.from('wo_cust_rank').select('legacy_customer_id,n_sales,amt,last_sale').order('n_sales',{ascending:false}).limit(60); const top=t.data||[]; top.forEach(x=>rank.set(x.legacy_customer_id,x));
+    if(top.length){ const r=await sb.from('wo_customers').select(cols).eq('active',true).in('legacy_customer_id',top.map(x=>x.legacy_customer_id)); rows=r.data||[]; }
+    else { const r=await sb.from('wo_customers').select(cols).eq('active',true).order('id',{ascending:false}).limit(30); rows=r.data||[]; }
+  }
+  rows.forEach(c=>{ const r=rank.get(c.legacy_customer_id); c._n=r?Number(r.n_sales)||0:0; c._amt=r?Number(r.amt)||0:0; c._last=r?r.last_sale:null; });
+  const nq=woNorm(q);
+  rows.sort((a,b)=> b._n-a._n || (woNorm(b.name).startsWith(nq)?1:0)-(woNorm(a.name).startsWith(nq)?1:0) || a.name.length-b.name.length);
+  return rows.slice(0,50);
+}
+function wpRowHtml(x,i){
+  const hot = x._n>0 ? `<span class="wp-hot${x._n>=100?' top':''}">${x._n>=100?'🔥 ':''}최근 1년 ${woWon(x._n)}회 판매</span>` : '<span class="wp-cold">최근 1년 판매 없음</span>';
+  if(WP.kind==='item') return `<button type="button" class="wp-row" data-i="${i}"><b>${esc(x.name)}</b><span class="wp-sub"><span class="wo-code${x.code_temp?' tmp':''}">${esc(x.code)}</span>${esc(x.maker||'')} · ${woWon(x.price)}원/${esc(x.unit||'')} ${hot}</span></button>`;
+  return `<button type="button" class="wp-row" data-i="${i}"><b><span class="wo-code${x.code_temp?' tmp':''}">${esc(x.code)}</span>${esc(x.name)}</b><span class="wp-sub">${esc(x.addr||'주소 없음')} ${hot}${x._amt?` <span class="wp-cold">· ${woWon(Math.round(x._amt/10000))}만원</span>`:''}</span></button>`;
+}
+function woPickOpen(kind, q, o){
+  WP.kind=kind; WP.q=q||''; WP.tab='basic'; WP.onPick=o.onPick; WP.onAdd=o.onAdd; WP.onCancel=o.onCancel||null; WP.host=o.host||null; WP.picked=false; WP.idx=0; WP.rows=[]; WP.cnt={basic:null,special:null};
+  const isI=kind==='item';
+  const m=woModal(`<div class="wp"><div class="wp-h"><h3 style="margin:0">${isI?'🔍 품목 찾기':'🔍 거래처 찾기'}</h3><button type="button" class="wo-btn" id="wpX">닫기</button></div>
+    <input class="wo-in" id="wpQ" autocomplete="off" placeholder="${isI?'품목명 · 코드 (예: 복사용지 A4)':'거래처 이름 · 코드 (예: 서울남부초)'}" value="${esc(WP.q)}">
+    ${isI?`<div class="wp-tabs" id="wpTabs"><button type="button" data-t="basic" aria-pressed="true">기본 품목 <i id="wpCb"></i></button><button type="button" data-t="special" aria-pressed="false">공동구매 · 특가 <i id="wpCs"></i></button></div>`:''}
+    <div class="wp-hint" id="wpHint"></div><div class="wp-list" id="wpList"><div class="wp-none">불러오는 중…</div></div>
+    <div class="wp-foot"><button type="button" class="wo-btn" id="wpAdd"></button></div></div>`);
+  m.firstElementChild.style.width='min(720px,100%)';
+  const qi=m.querySelector('#wpQ'); setTimeout(()=>{ qi.focus(); try{ qi.setSelectionRange(qi.value.length,qi.value.length); }catch(e){} },30);
+  let tm; qi.oninput=()=>{ WP.q=qi.value; clearTimeout(tm); tm=setTimeout(wpRun,200); };
+  m.addEventListener('mousedown',e=>{ if(e.target===m) wpClose(); });
+  m.querySelector('#wpX').onclick=wpClose;
+  const tabs=m.querySelector('#wpTabs'); if(tabs) tabs.onclick=e=>{ const b=e.target.closest('button[data-t]'); if(!b) return; WP.tab=b.dataset.t; tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); wpRun(); qi.focus(); };
+  m.querySelector('#wpList').onclick=e=>{ const b=e.target.closest('.wp-row'); if(b) wpChoose(Number(b.dataset.i)); };
+  m.querySelector('#wpAdd').onclick=()=>{ const q=WP.q.trim(); if(!q) { toast('등록할 이름을 먼저 입력해 주세요'); return; } const f=WP.onAdd; wpClose(true); if(f) f(q); };
+  m.onkeydown=e=>{ const bs=[...m.querySelectorAll('.wp-row')];
+    if(e.key==='Escape'){ e.preventDefault(); wpClose(); return; }
+    if((e.key==='ArrowDown'||e.key==='ArrowUp') && bs.length){ e.preventDefault(); WP.idx=(WP.idx+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length; bs.forEach((b,i)=>b.classList.toggle('act',i===WP.idx)); bs[WP.idx].scrollIntoView({block:'nearest'}); return; }
+    if(e.key==='Enter' && !e.isComposing){ e.preventDefault(); if(bs.length) wpChoose(WP.idx); } };
+  wpRun();
+}
+function wpClose(picked){ const m=document.getElementById('woModal'); const was=!!(m && m.querySelector('.wp')); if(was) m.remove(); const h=WP.host; if(was && !picked && WP.onCancel){ const f=WP.onCancel; WP.onCancel=null; f(); return; } if(!picked && h && h.isConnected){ try{ h.focus(); }catch(e){} } }
+function wpChoose(i){ const x=WP.rows[i]; if(!x) return; const f=WP.onPick; WP.picked=true; wpClose(true); if(f) f(x); }
+async function wpRun(){
+  const my=++WP.seq, list=document.getElementById('wpList'); if(!list) return;
+  const hint=document.getElementById('wpHint'), q=WP.q;
+  try{
+    let rows; if(WP.kind==='item') rows=await wpItemRows(q, WP.tab==='special'); else rows=await wpCustRows(q);
+    if(my!==WP.seq || !document.getElementById('wpList')) return;
+    WP.rows=rows; WP.idx=0;
+    if(WP.kind==='item'){
+      const [cb,cs]=await Promise.all([wpItemCount(q,false),wpItemCount(q,true)]); if(my!==WP.seq) return;
+      const sb_=document.getElementById('wpCb'), ss_=document.getElementById('wpCs'); if(sb_) sb_.textContent=cb==null?'':'('+woWon(cb)+')'; if(ss_) ss_.textContent=cs==null?'':'('+woWon(cs)+')';
+      hint.textContent = !q.trim() ? (WP.tab==='special'?'공동구매 · 특가 품목 중 최근 1년 많이 판매된 순이에요':'기본 품목 중 최근 1년 많이 판매된 순이에요') : (WP.tab==='special'?'공동구매 · 특가 품목이에요. 이번 주문에 꼭 필요할 때만 고르세요':(cs?`공동구매 · 특가에 ${woWon(cs)}건이 더 있어요 (위 탭에서 따로 골라요)`:'최근 1년 많이 판매된 순이에요'));
+    } else hint.textContent = !q.trim() ? '최근 1년 판매가 많은 거래처 순이에요' : '최근 1년 판매가 많은 거래처가 먼저 나와요';
+    list.innerHTML = rows.length ? rows.map(wpRowHtml).join('') : `<div class="wp-none">${q.trim()?'검색 결과가 없어요':'표시할 목록이 없어요'}</div>`;
+    const b0=list.querySelector('.wp-row'); if(b0) b0.classList.add('act');
+    const ab=document.getElementById('wpAdd'); if(ab) ab.textContent = q.trim() ? `＋ "${q.trim()}" 새 ${WP.kind==='item'?'품목':'거래처'}로 등록 (임시 코드가 붙어요)` : `＋ 새 ${WP.kind==='item'?'품목':'거래처'}로 등록`;
+  }catch(e){ if(my===WP.seq && list) list.innerHTML=`<div class="wp-none err">불러오지 못했어요: ${esc(woMsg(e))}</div>`; }
+}
+
+// ---------- 문의/견적 시트 (주문 전 단계) ----------
+// 문의 접수 → 견적 발송 → 협의 → 주문 전환(또는 무산). 견적서·주문은 기존 주문 입력 화면을 그대로 써요.
+const WOI_ST = ['문의','견적발송','협의중','주문전환','무산'];
+const WOI_CH = ['전화','이메일','카카오톡','방문','쇼핑몰','나라장터','기타'];
+const WOI = {rows:null, q:'', f:'', err:null};
+const woiMe = ()=> (typeof ME!=='undefined' && ME && ME.name) ? ME.name : null;
+
+async function woiLoad(){
+  WOI.err=null;
+  const q=await sb.from('wo_inquiries').select('*').order('inq_date',{ascending:false}).order('id',{ascending:false}).limit(1500);
+  if(q.error){ WOI.err=woMsg(q.error); WOI.rows=[]; return; }
+  const inq=q.data||[]; const oids=[...new Set(inq.map(x=>x.order_id).filter(Boolean))], om=new Map();
+  for(let i=0;i<oids.length;i+=100){ const r=await sb.from('wo_orders').select('id,doc_no,status,total,customer_name,dept').in('id',oids.slice(i,i+100)); (r.data||[]).forEach(o=>om.set(o.id,o)); }
+  const rows=inq.map(x=>{ const o=x.order_id?om.get(x.order_id):null; let eff=x.status;
+    if(o){ if(o.status==='취소') eff='무산'; else if(o.status==='견적') eff=(x.status==='협의중'?'협의중':'견적발송'); else eff='주문전환'; }
+    return Object.assign({},x,{_t:'inq',_o:o||null,_eff:eff}); });
+  // 문의 없이 '견적서만 만들기'로 만든 견적도 같이 보여줘요
+  const qq=await sb.from('wo_orders').select('id,doc_no,doc_date,customer_id,customer_name,dept,contact,contact_tel,total,status,created_at').eq('status','견적').order('doc_date',{ascending:false}).limit(500);
+  (qq.data||[]).filter(o=>!om.has(o.id)).forEach(o=>rows.push({id:'q'+o.id,_t:'quote',_o:o,_eff:'견적발송',inq_date:o.doc_date,channel:'',customer_name:o.customer_name,dept:o.dept,contact:o.contact,contact_tel:o.contact_tel,subject:'견적서 '+o.doc_no,items_note:'',follow_date:null}));
+  rows.sort((a,b)=> (a.inq_date<b.inq_date?1:a.inq_date>b.inq_date?-1:0));
+  WOI.rows=rows;
+}
+const woiDue = x => x.follow_date && x.follow_date<=woToday() && ['문의','견적발송','협의중'].includes(x._eff);
+function woiRowHtml(x){
+  const o=x._o, due=woiDue(x), late=x.follow_date && x.follow_date<woToday() && ['문의','견적발송','협의중'].includes(x._eff);
+  const sc={문의:'',견적발송:'',협의중:'',주문전환:'done',무산:'cancel'}[x._eff]||'';
+  return `<div class="wo-item woi-item" data-k="${esc(x.id)}" style="grid-template-columns:104px minmax(0,1fr) 150px 160px">
+    <div><div class="no">${esc((x.inq_date||'').slice(5))}</div><div class="dt">${esc(x.channel||'견적')}</div></div>
+    <div class="nm">${esc(x.customer_name||'(거래처 미입력)')}${x.dept?` <span class="muted" style="font-weight:600">· ${esc(x.dept)}</span>`:''}
+      <small>${esc(x.subject||'')}${x.items_note?' · '+esc(String(x.items_note).slice(0,50)):''}</small></div>
+    <div class="am">${o&&o.total?woWon(o.total)+'원':'<span class="muted" style="font-weight:600">-</span>'}<small>${o?esc(o.doc_no)+' · '+esc(o.status):'견적 전'}</small></div>
+    <div class="st"><span class="wo-st ${sc}">${esc(x._eff)}</span>${x.follow_date?`<small style="font-size:12px;font-weight:700;color:${late?'var(--bad)':due?'var(--cat-orange)':'var(--muted)'}">📞 ${esc(x.follow_date.slice(5))} 연락${late?' (지남)':''}</small>`:''}</div></div>`;
+}
+async function woRenderInq(){
+  const body=document.getElementById('woBody'); if(!body) return;
+  if(!WOI.rows){ body.innerHTML='<div class="spin">문의/견적을 불러오는 중…</div>'; await woiLoad(); if(WO.sub!=='inq') return; }
+  if(WOI.err){ body.innerHTML=`<div class="wo-card"><span class="err">${esc(WOI.err)}</span><div class="wo-hint" style="margin-top:6px">문의/견적 DB가 아직 준비되지 않았을 수 있어요.</div></div>`; return; }
+  const all=WOI.rows, by=st=>all.filter(x=>x._eff===st), dueN=all.filter(woiDue).length;
+  const cards=WOI_ST.map(st=>{ const a=by(st); const sum=a.reduce((s,x)=>s+(Number(x._o&&x._o.total)||0),0);
+    return `<button class="wo-stage" type="button" data-f="${st}" aria-pressed="${WOI.f===st}"><span>${st}</span><b>${a.length}</b><small>${sum?woWon(sum)+'원':'&nbsp;'}</small></button>`; }).join('');
+  body.innerHTML=`<div class="wo-stages wo-pipe" style="grid-template-columns:repeat(5,minmax(0,1fr))">${cards}</div>
+    <div class="wo-row" style="margin-bottom:12px"><input class="wo-in" id="woiQ" style="max-width:420px" placeholder="거래처 · 부서 · 제목 · 품목 검색" value="${esc(WOI.q)}">
+      <button class="chip" type="button" data-f="due" aria-pressed="${WOI.f==='due'}">📞 오늘까지 연락할 곳 ${dueN}건</button>
+      <button class="chip" type="button" id="woiAll" aria-pressed="${WOI.f===''}">진행 중 전체</button></div>
+    <div class="wo-list" id="woiBox"></div>`;
+  const draw=()=>{ const q=woNorm(WOI.q);
+    const rows=all.filter(x=>{
+      if(WOI.f==='due'){ if(!woiDue(x)) return false; }
+      else if(WOI.f){ if(x._eff!==WOI.f) return false; }
+      else if(x._eff==='주문전환'||x._eff==='무산') return false;     // 기본은 아직 진행 중인 건만
+      if(q && !woNorm([x.customer_name,x.dept,x.subject,x.items_note,x.contact,x.content].join(' ')).includes(q)) return false; return true; });
+    const box=document.getElementById('woiBox'); if(!box) return;
+    box.innerHTML = rows.length ? rows.slice(0,200).map(woiRowHtml).join('') :
+      `<div class="wo-card" style="text-align:center;padding:34px 20px"><div style="font-size:34px">📨</div><div style="font-weight:800;font-size:17px;margin:6px 0">${all.length?'조건에 맞는 문의/견적이 없어요':'아직 문의/견적이 없어요'}</div><div class="wo-hint">${all.length?'':'위의 <b>➕ 새 문의</b>로 전화·이메일·카카오톡으로 들어온 문의를 기록해 보세요.<br>견적서를 만들고, 주문이 확정되면 주문으로 바로 넘길 수 있어요.'}</div></div>`; };
+  draw();
+  body.onclick=e=>{ const f=e.target.closest('[data-f]'); if(f){ WOI.f=(WOI.f===f.dataset.f)?'':f.dataset.f; return woRenderInq(); }
+    if(e.target.id==='woiAll'){ WOI.f=''; WOI.q=''; return woRenderInq(); }
+    const it=e.target.closest('.woi-item'); if(!it) return; const x=all.find(r=>String(r.id)===it.dataset.k); if(!x) return;
+    if(x._t==='quote'){ WO.sub='orders'; return woOpen(x._o.id).then(()=>renderOrderView()); }
+    woInqModal(x); };
+  const q=document.getElementById('woiQ'); let t; q.oninput=()=>{ WOI.q=q.value; clearTimeout(t); t=setTimeout(draw,120); };
+}
+function woInqModal(x){
+  const isNew=!x||!x.id; x=x||{inq_date:woToday(),channel:'전화',customer_id:null,customer_name:'',dept:'',contact:'',contact_tel:'',email:'',subject:'',content:'',items_note:'',due_note:'',status:'문의',follow_date:'',result_note:'',order_id:null};
+  const st=x.status==='주문전환'?'협의중':x.status; const o=x._o||null;
+  const m=woModal(`<h3>${isNew?'📨 새 문의':'📨 '+esc(x.subject||'문의')}</h3>${(!isNew&&x.updated_by_name)?`<div class="small muted" style="margin:-6px 0 10px">🕘 최종 수정 ${esc(x.updated_by_name)}</div>`:''}
+    ${o?`<div class="wo-hint" style="margin-bottom:10px;padding:9px 12px;border-radius:10px;background:var(--accent-soft)">🔗 연결된 ${esc(o.status)}: <b>${esc(o.doc_no)}</b> · ${woWon(o.total)}원 <button class="wo-btn sm" type="button" id="wiOpenOrd" style="margin-left:6px">열기</button></div>`:''}
+    <div class="wo-g">
+      <div><label class="wo-lb">접수일</label><input class="wo-in" type="date" data-k="inq_date" value="${esc(x.inq_date)}"></div>
+      <div><label class="wo-lb">접수 경로</label><select class="wo-in" data-k="channel">${WOI_CH.map(c=>`<option${x.channel===c?' selected':''}>${c}</option>`).join('')}</select></div>
+      <div class="w2" style="position:relative"><label class="wo-lb">거래처</label><input class="wo-in" data-k="customer_name" id="wiCn" value="${esc(x.customer_name)}" placeholder="🔍 눌러서 거래처 찾기 (없으면 이름만 적어도 돼요)" autocomplete="off"><button type="button" class="wo-find" id="wiFind" style="top:25px">🔍</button>
+        <div class="small" id="wiCnInfo" style="margin-top:3px;font-weight:700;color:var(--good)">${x.customer_id?'✔ 거래처 목록과 연결됨':''}</div></div>
+      <div><label class="wo-lb">부서명</label><input class="wo-in" data-k="dept" value="${esc(x.dept)}"></div>
+      <div><label class="wo-lb">담당자</label><input class="wo-in" data-k="contact" value="${esc(x.contact)}"></div>
+      <div><label class="wo-lb">연락처</label><input class="wo-in" data-k="contact_tel" value="${esc(x.contact_tel)}"></div>
+      <div><label class="wo-lb">이메일</label><input class="wo-in" data-k="email" value="${esc(x.email)}"></div>
+      <div class="w2"><label class="wo-lb">문의 제목 *</label><input class="wo-in" data-k="subject" value="${esc(x.subject)}" placeholder="예: 복사용지 A4 500박스 견적 문의"></div>
+      <div class="w2"><label class="wo-lb">문의 품목 · 수량</label><input class="wo-in" data-k="items_note" value="${esc(x.items_note)}" placeholder="예: 복사용지 A4/80g 200박스, 화일 500속"></div>
+      <div class="w2"><label class="wo-lb">문의 내용</label><textarea class="wo-in" data-k="content" rows="3" style="height:auto">${esc(x.content||'')}</textarea></div>
+      <div><label class="wo-lb">희망 납기</label><input class="wo-in" data-k="due_note" value="${esc(x.due_note||'')}" placeholder="예: 12월 중순"></div>
+      <div><label class="wo-lb">진행 상태</label><select class="wo-in" data-k="status">${['문의','견적발송','협의중','무산'].map(s=>`<option${st===s?' selected':''}>${s}</option>`).join('')}</select></div>
+      <div><label class="wo-lb">다음 연락일</label><input class="wo-in" type="date" data-k="follow_date" value="${esc(x.follow_date||'')}"></div>
+      <div class="w2"><label class="wo-lb">처리 메모 (협의 내용 · 무산 사유)</label><textarea class="wo-in" data-k="result_note" rows="2" style="height:auto">${esc(x.result_note||'')}</textarea></div></div>
+    <div class="wo-row" style="margin-top:16px;flex-wrap:wrap"><button class="wo-btn p" type="button" id="wiSv">💾 저장</button>
+      ${o?'':`<button class="wo-btn" type="button" id="wiQt">📄 견적서 만들기</button><button class="wo-btn" type="button" id="wiOd">🧾 바로 주문으로</button>`}
+      <button class="wo-btn" type="button" id="wiNo">닫기</button>${isNew?'':'<button class="wo-btn danger" type="button" id="wiDel" style="margin-left:auto">삭제</button>'}</div>`);
+  m.firstElementChild.style.width='min(760px,100%)';
+  const val=()=>{ const v={}; m.querySelectorAll('[data-k]').forEach(i=>{ v[i.dataset.k]=i.value.trim(); }); return v; };
+  let cust=null;   // 찾기 창에서 고른 거래처
+  m.querySelector('#wiNo').onclick=woModalClose;
+  m.querySelector('#wiFind').onclick=()=>woPickOpen('cust', m.querySelector('#wiCn').value, {host:m.querySelector('#wiCn'), onPick:c=>{
+    // 찾기 창이 이 팝업을 대체하므로, 입력한 내용을 보존해서 다시 열어요
+    const v=Object.assign({},x,val()); v.customer_id=c.id; v.customer_name=c.name; if(!v.contact) v.contact=c.contact_name||''; if(!v.contact_tel) v.contact_tel=c.contact_tel||c.tel||''; if(!v.email) v.email=c.email||'';
+    v._o=x._o; woInqModal(Object.assign(v,{id:x.id})); },
+    onCancel:()=>woInqModal(Object.assign({},x,val(),{id:x.id,_o:x._o,customer_id:x.customer_id}))});
+  m.querySelector('#wiCn').onmousedown=e=>{ if(!e.target.value.trim()){ e.preventDefault(); m.querySelector('#wiFind').click(); } };
+  m.querySelector('#wiCn').oninput=()=>{ x=Object.assign({},x,{customer_id:null}); const i=m.querySelector('#wiCnInfo'); if(i) i.textContent=''; };
+  const save=async(quiet)=>{
+    const v=val(); if(!v.subject){ toast('문의 제목을 입력해 주세요'); return null; } if(!v.customer_name){ toast('거래처(또는 이름)를 입력해 주세요'); return null; }
+    const row={inq_date:v.inq_date||woToday(),channel:v.channel,customer_id:x.customer_id||null,customer_name:v.customer_name,dept:v.dept||null,contact:v.contact||null,contact_tel:v.contact_tel||null,email:v.email||null,
+      subject:v.subject,content:v.content||null,items_note:v.items_note||null,due_note:v.due_note||null,status:v.status,follow_date:v.follow_date||null,result_note:v.result_note||null,updated_at:new Date().toISOString(),updated_by_name:woiMe()};
+    if(x.order_id && x._o && x._o.status!=='견적' && x._o.status!=='취소') row.status='주문전환';
+    let r; if(isNew){ row.created_by_name=woiMe(); r=await sb.from('wo_inquiries').insert(row).select().single(); } else r=await sb.from('wo_inquiries').update(row).eq('id',x.id).select().single();
+    if(r.error){ toast('저장 실패: '+woMsg(r.error)); return null; } WOI.rows=null; if(!quiet) toast('저장했어요'); return r.data; };
+  m.querySelector('#wiSv').onclick=async()=>{ const r=await save(); if(r){ woModalClose(); if(WO.sub==='inq') woRenderInq(); } };
+  const del=m.querySelector('#wiDel'); if(del) del.onclick=async()=>{ if(!confirm('이 문의를 지울까요? 연결된 견적서·주문은 그대로 남아요.')) return; const r=await sb.from('wo_inquiries').delete().eq('id',x.id); if(r.error){ toast('삭제 실패: '+woMsg(r.error)); return; } WOI.rows=null; woModalClose(); toast('지웠어요'); if(WO.sub==='inq') woRenderInq(); };
+  const oo=m.querySelector('#wiOpenOrd'); if(oo) oo.onclick=()=>{ woModalClose(); WO.sub='orders'; woOpen(o.id).then(()=>renderOrderView()); };
+  const go=async status=>{ const r=await save(true); if(!r) return; woModalClose(); await woInqToOrder(r,status); };
+  const qt=m.querySelector('#wiQt'); if(qt) qt.onclick=()=>go('견적');
+  const od=m.querySelector('#wiOd'); if(od) od.onclick=()=>go('주문');
+}
+// 문의 내용으로 견적서/주문 입력 화면을 미리 채워서 열어요
+async function woInqToOrder(r,status){
+  const ed=woNewEd(); ed.inqId=r.id; ed.dirty=true;
+  Object.assign(ed.o,{status, customer_id:r.customer_id||null, customer_name:r.customer_name||'', dept:r.dept||'', contact:r.contact||'', contact_tel:r.contact_tel||'', email:r.email||''});
+  if(r.customer_id){ const c=await sb.from('wo_customers').select('*').eq('id',r.customer_id).maybeSingle(); if(c.data){ ed.cust=c.data; ed.o.addr=c.data.addr||''; } }
+  const memo=[r.subject, r.items_note, r.due_note?('희망 납기 '+r.due_note):''].filter(Boolean).join(' / '); ed._loadedNote='📨 문의: '+memo.slice(0,120);
+  WO.sub='orders'; WO.ed=ed; WO.openId=null; renderOrderView();
 }
 
 // ---------- 거래처 ----------
@@ -9741,6 +9973,7 @@ async function woItemModal(it,pre,cb){
     <div><label class="wo-lb">단위</label><input class="wo-in" data-k="unit" value="${esc(it.unit)}"></div>
     <div><label class="wo-lb">기본 단가</label><input class="wo-in" data-k="price" inputmode="numeric" value="${esc(it.price)}"></div>
     <div><label class="wo-lb">과세 구분</label><select class="wo-in" data-k="tax_type"><option${it.tax_type==='면세'?' selected':''}>면세</option><option${it.tax_type==='과세'?' selected':''}>과세</option></select></div></div>
+    <label class="wo-row" style="margin-top:12px;gap:8px;font-weight:700;cursor:pointer"><input type="checkbox" id="wiSp"${it.is_special?' checked':''}> 공동구매 · 특가 품목 <span class="muted" style="font-weight:600">(주문서에서는 '공동구매 · 특가' 탭에서만 나와요)</span></label>
     ${isNew?'':`<div style="margin-top:16px"><label class="wo-lb">거래처별 지정 단가 <span class="muted">(있으면 기본 단가보다 먼저 들어와요)</span></label>
       <div class="wo-tbl" id="wiPr">${prices.map(p=>`<div class="wo-tr" style="grid-template-columns:1fr 110px auto"><span>${esc(p.wo_customers?p.wo_customers.name:'')}</span><b class="r">${woWon(p.price)}원</b><button class="wo-btn sm danger" type="button" data-dp="${p.id}">삭제</button></div>`).join('')||'<div class="wo-tr"><span class="small muted">없음</span></div>'}</div>
       <div class="wo-row" style="margin-top:8px;position:relative"><div style="position:relative;flex:1;min-width:200px"><input class="wo-in" id="wiPc" placeholder="거래처 검색" autocomplete="off"></div><input class="wo-in" id="wiPp" style="max-width:130px" inputmode="numeric" placeholder="단가"><button class="wo-btn" type="button" id="wiPa">추가</button></div></div>`}
@@ -9749,7 +9982,7 @@ async function woItemModal(it,pre,cb){
   m.querySelector('#wiSave').onclick=async()=>{
     const v={}; m.querySelectorAll('[data-k]').forEach(i=>{ v[i.dataset.k]=i.value.trim(); });
     if(!v.name){ toast('품목명을 입력해 주세요'); return; }
-    const row={name:v.name,maker:v.maker||null,unit:v.unit||'개',price:woNum(v.price),tax_type:v.tax_type};
+    const row={name:v.name,maker:v.maker||null,unit:v.unit||'개',price:woNum(v.price),tax_type:v.tax_type,is_special:!!m.querySelector('#wiSp').checked};
     let r; if(isNew){ r=await sb.from('wo_items').insert(Object.assign({code:v.code||''},row)).select().single(); }
     else { if(v.code && v.code!==it.code){ row.code=v.code; row.code_temp=false; } r=await sb.from('wo_items').update(row).eq('id',it.id).select().single(); }
     if(r.error){ toast('저장 실패: '+woMsg(r.error)); return; } woModalClose(); toast(isNew?`등록했어요 · 코드 ${r.data.code}`:'저장했어요'); if(cb) cb(r.data); if(WO.sub==='items') woRenderItems();
