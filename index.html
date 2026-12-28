@@ -2501,6 +2501,23 @@ html[data-theme="dark"] .ws-bulk{background:#232736}html[data-theme="dark"] .ws-
 .wo-st.inv{background:#eef0f4;color:#555}.wo-st.inv.done{background:#e6f5ec;color:#117a3e}
 .wo-st.pay.done{background:#e6f5ec;color:#117a3e}
 
+/* ===== v4.36 업무 흐름 바 ===== */
+.wf-bar{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px 4px;background:#fff;border:1px solid #e3e5ea;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.wf-grp{display:flex;flex-direction:column;gap:5px;min-width:0}
+.wf-t{font-size:11px;font-weight:700;color:#7b8190;letter-spacing:.2px}
+.wf-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.wf-bar i{font-style:normal;color:#b4b9c4;font-weight:700}
+.wf-ar{align-self:center;margin:14px 4px 0}
+.wf-st{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"no l" "no b" "no s";column-gap:8px;padding:7px 12px;border:1px solid #e3e5ea;border-radius:10px;min-width:104px;background:#fafbfc}
+.wf-st:hover{border-color:#1a1d2e}
+.wf-st.on{background:#1a1d2e;color:#fff;border-color:#1a1d2e}
+.wf-st.warn{border-color:#f3b0b3;background:#fff5f5}.wf-st.on.warn{background:#1a1d2e}
+.wf-no{grid-area:no;align-self:center;font-weight:800;font-size:15px;color:#e5171f}.wf-st.on .wf-no{color:#ff7a80}
+.wf-l{grid-area:l;font-size:12px;font-weight:700}.wf-st b{grid-area:b;font-size:19px;line-height:1.1}
+.wf-st small{grid-area:s;font-size:10.5px;opacity:.7;white-space:nowrap}
+@media(max-width:760px){.wf-ar{display:none}.wf-grp{width:100%}.wf-st{flex:1;min-width:0}}
+html[data-theme="dark"] .wf-bar{background:#1c1f2c;border-color:#333848}html[data-theme="dark"] .wf-st{background:#232736;border-color:#333848}
+
 </style>
 </head>
 <body>
@@ -2573,7 +2590,7 @@ html[data-theme="dark"] .ws-bulk{background:#232736}html[data-theme="dark"] .ws-
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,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" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.35</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.36</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
@@ -11079,6 +11096,46 @@ async function wdGeoMissing(){
   }
 }
 
+// ===== v4.36 업무 흐름 (기준) =====
+// 주문 접수 → ① 분류(물류) → ② 배송 · 판매 대기 → ③ 판매완료(판매현황 반영) → ④ 입금 확인 → ⑤ 계산서 확인 → 완료
+//  - 판매 전/후의 기준은 '판매현황(판매 업로드)에 올라왔는가' 하나예요. (주문 번호의 sold_date)
+//  - 우리배송 = 배송지도에 찍힘 / 시설직납 = 생산시설이 직접 납품
+const woFlowCache = { t:0, c:null };
+document.addEventListener('click', e=>{ const b=e.target.closest('[data-flow]'); if(!b) return; const [g,i]=b.dataset.flow.split('|'); try{ grpGo(g,i); }catch(err){} });
+async function woFlowLoad(force){
+  if(!force && woFlowCache.c && Date.now()-woFlowCache.t<15000) return woFlowCache.c;
+  const q = await sb.from('wo_orders').select('id,status,sold_date,ship_type,total,paid_total').neq('status','견적').neq('status','취소').gte('doc_date',WD_FROM).limit(3000);
+  const R = q.data||[], sold = R.filter(o=>o.sold_date), unsold = R.filter(o=>!o.sold_date);
+  const inv = new Map(); const ids = sold.map(o=>o.id);
+  for(let i=0;i<ids.length;i+=100){ try{ const r = await sb.from('wo_invoice_orders').select('order_id, wo_invoices(status)').in('order_id',ids.slice(i,i+100)); (r.data||[]).forEach(x=>{ const st=x.wo_invoices&&x.wo_invoices.status; if(st && st!=='취소'){ const cur=inv.get(x.order_id); if(!cur||st==='발행완료') inv.set(x.order_id,st); } }); }catch(e){} }
+  const payDone = o => o.status==='입금완료' || (Number(o.total)||0)-(Number(o.paid_total)||0)<=0;
+  const invSt = o => inv.get(o.id) || ((o.status==='청구'||o.status==='입금완료') ? '발행완료' : '미발행');
+  const c = {
+    sort: unsold.filter(o=>o.status==='주문' && !o.ship_type).length,
+    our:  unsold.filter(o=>o.status==='주문' && o.ship_type==='우리배송').length,
+    fac:  unsold.filter(o=>o.status==='주문' && o.ship_type==='시설직납').length,
+    wait: unsold.filter(o=>o.status!=='주문').length,
+    sold: sold.length,
+    pay:  sold.filter(o=>!payDone(o)).length,
+    inv:  sold.filter(o=>invSt(o)==='미발행').length,
+    done: sold.filter(o=>payDone(o) && invSt(o)==='발행완료').length };
+  woFlowCache.c = c; woFlowCache.t = Date.now(); return c;
+}
+function woFlowHtml(c, active){
+  if(!c) return '';
+  const st = (k, to, no, label, n, sub, warn)=>`<button type="button" class="wf-st${active===k?' on':''}${warn&&n?' warn':''}" data-flow="${to}"><span class="wf-no">${no}</span><span class="wf-l">${label}</span><b>${n}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+  return `<div class="wf-bar" aria-label="업무 흐름">
+    <div class="wf-grp"><span class="wf-t">물류관리</span><div class="wf-row">
+      ${st('sort','g-logi|sort','①','분류 대기',c.sort,'우리배송/시설직납',true)}<i>›</i>
+      ${st('ship','g-logi|wmap','②','배송 중',c.our+c.fac,`🚚 ${c.our} · 🏭 ${c.fac}`)}</div></div><i class="wf-ar">›</i>
+    <div class="wf-grp"><span class="wf-t">판매현황 반영</span><div class="wf-row">
+      ${st('sold','g-sales|sold','③','판매완료',c.sold,c.wait?`판매 입력 대기 ${c.wait}`:'')}</div></div><i class="wf-ar">›</i>
+    <div class="wf-grp"><span class="wf-t">영업관리</span><div class="wf-row">
+      ${st('pay','g-sales|txn','④','입금 확인',c.pay,'입출금 내역',true)}<i>›</i>
+      ${st('inv','g-sales|inv','⑤','계산서 확인',c.inv,'미발행',true)}<i>›</i>
+      ${st('done','g-sales|sold','✔','완료',c.done,'입금·계산서 끝')}</div></div></div>`;
+}
+
 // ===== v4.34 물류관리: 주문 분류 (우리배송 / 시설직납) =====
 // 영업관리에서 받은 주문(status '주문')을 물류팀이 '우리배송'과 '시설직납'으로 나눠요.
 // 우리배송으로 나눈 주문만 배송지도에 점으로 찍혀요.
@@ -11117,7 +11174,7 @@ function wsDraw(){
   const R = WS.rows, n0 = R.filter(o=>!o.ship_type).length, n1 = R.filter(o=>o.ship_type==='우리배송').length, n2 = R.filter(o=>o.ship_type==='시설직납').length;
   const P = wsFiltered(), allOn = P.length && P.every(o=>WS.sel.has(o.id)), t = woToday();
   const chip = (k,l)=>`<button class="chip" type="button" data-wf="${k}" aria-pressed="${WS.f===k}">${l}</button>`;
-  el.innerHTML = `<div class="panel">
+  el.innerHTML = `${woFlowHtml(WS.flow,'sort')}<div class="panel">
     <div class="panel-h"><h2>🗂️ 주문 분류</h2><span class="period-tag">영업관리에서 받은 주문을 나눠요</span></div>
     <p class="small muted" style="margin:0 0 10px">주문마다 <b>🚚 우리배송</b>(우리가 직접 배송)인지 <b>🏭 시설직납</b>(생산시설이 직접 납품)인지 골라 주세요. 우리배송으로 나누면 <b>배송지도에 점으로 찍혀요.</b> 판매현황에 올라온 주문은 <b>판매완료</b>로 넘어가서 여기서 빠져요${WS.synced?` <b>(방금 ${WS.synced}건이 판매완료로 넘어갔어요)</b>`:''}.</p>
     <div class="ws-chips">${chip('new',`분류 안 됨 ${n0}`)}${chip('our',`🚚 우리배송 ${n1}`)}${chip('fac',`🏭 시설직납 ${n2}`)}${chip('all',`전체 ${R.length}`)}
@@ -11154,6 +11211,7 @@ async function renderWoSort(){
   el.innerHTML = '<div class="panel"><p class="small muted">불러오는 중…</p></div>';
   let sync=null; try{ sync = await woSyncSold(true); }catch(e){}
   WS.synced = sync && sync.done || 0;
+  try{ WS.flow = await woFlowLoad(true); }catch(e){ WS.flow = null; }
   try{ await wsLoad(); }catch(e){ el.innerHTML = `<div class="panel err">불러오기 실패: ${esc(woMsg(e))}</div>`; return; }
   if(WS.f==='new' && !WS.rows.some(o=>!o.ship_type) && WS.rows.length) WS.f = 'all';
   wsDraw();
@@ -11165,6 +11223,7 @@ const WSD = { rows:[], inv:new Map(), f:'need', q:'', sel:new Set(), loaded:fals
 const WSD_INV_ORDER = {발행완료:4, 발행요청:3, 발행대기:2};
 async function wsdLoad(){
   try{ await woSyncSold(true); }catch(e){}
+  try{ WSD.flow = await woFlowLoad(true); }catch(e){ WSD.flow = null; }
   const q = await sb.from('wo_orders').select('*').not('sold_date','is',null).neq('status','취소').order('sold_date',{ascending:false}).order('id',{ascending:false}).limit(800);
   if(q.error) throw q.error;
   WSD.rows = q.data||[];
@@ -11203,7 +11262,7 @@ function wsdDraw(){
   const P = wsdFiltered(), isAdm = woIsAdmin();
   const chip = (k,l)=>`<button class="chip" type="button" data-wf="${k}" aria-pressed="${WSD.f===k}">${l}</button>`;
   const canMake = P.filter(o=>WSD.sel.has(o.id) && o.status==='납품' && wsdInv(o)==='미발행');
-  el.innerHTML = `
+  el.innerHTML = `${woFlowHtml(WSD.flow,'sold')}
   <div class="wo-kv wsd-kv">
     <div><div class="k">판매완료 (판매현황 반영)</div><div class="v">${num(R.length)}건</div><div class="small muted">${woWon(sum(R))}원</div></div>
     <div><div class="k">입금 확인 필요</div><div class="v ${nPay.length?'bad':'good'}">${num(nPay.length)}건</div><div class="small muted">미수 ${woWon(sum(nPay,woBal))}원</div></div>
@@ -11211,7 +11270,6 @@ function wsdDraw(){
     <div><div class="k">모두 끝난 주문</div><div class="v good">${num(nDone.length)}건</div><div class="small muted">입금·계산서 완료</div></div></div>
   <div class="wo-card">
     <h2>✅ 판매완료 주문 <small>판매 업로드로 판매가 확인된 주문 · 여기서 입금·계산서로 넘겨요</small></h2>
-    <div class="wsd-flow"><span class="on">주문 받음</span> → <span class="on">배송</span> → <span class="on">판매완료</span> → <button type="button" class="wsd-go" data-go="txn">💰 입출금 확인</button> → <button type="button" class="wsd-go" data-go="inv">🧾 계산서 확인</button></div>
     <div class="ws-chips">${chip('need',`처리 필요 ${num(R.filter(o=>wsdPay(o)!=='done'||wsdInv(o)!=='발행완료').length)}`)}${chip('pay',`입금 확인 ${nPay.length}`)}${chip('inv',`계산서 미발행 ${nInv.length}`)}${chip('done',`모두 끝남 ${nDone.length}`)}${chip('all',`전체 ${R.length}`)}${chip('wait',`⏳ 판매 입력 대기 ${(WSD.wait||[]).length}`)}
       <input class="pf-in" id="wsd-q" placeholder="거래처 · 주문번호 · 판매번호 검색" value="${esc(WSD.q)}" style="max-width:260px"></div>
     ${WSD.f==='wait' ? wsdWaitHtml() : `
@@ -11260,12 +11318,13 @@ async function renderLogiDash(){
   const el = document.getElementById('view-ldash'); if(!el) return;
   el.innerHTML = '<div class="panel"><p class="small muted">불러오는 중…</p></div>';
   try{ await woSyncSold(true); }catch(e){}
+  let FL=null; try{ FL = await woFlowLoad(true); }catch(e){}
   try{ await wdLoad(); }catch(e){ el.innerHTML = `<div class="panel">불러오기 실패: ${esc(e.message||e)}</div>`; return; }
   const t = woToday(), rows = WD.rows || [], all = WD.all || [], done = WD.done || [];
   const due = rows.filter(o=>o.due_date && o.due_date<=t), late = rows.filter(o=>wdLate(o));
   const sum = rows.reduce((a,o)=>a+(Number(o.total)||0),0);
   const soon = rows.slice().sort((a,b)=>String(a.due_date||'9999').localeCompare(String(b.due_date||'9999'))).slice(0,10);
-  el.innerHTML = `
+  el.innerHTML = `${woFlowHtml(FL,'')}
   <div class="td-hero">
     <div class="td-main"><div class="td-k">🚚 우리배송 대기 <span>${esc(t)} 기준</span></div>
       <div class="td-v">${num(rows.length)}<small>건</small></div>
