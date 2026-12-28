@@ -2474,6 +2474,23 @@ html[data-theme="dark"] .grp-sub button[aria-selected="true"]{background:var(--a
 @media(max-width:760px){.td-hero,.td-cols{grid-template-columns:1fr}.td-side{border-left:0;border-top:1px solid rgba(255,255,255,.12)}.td-v{font-size:36px}}
 @media(max-width:760px){.td-cols tbody tr:nth-child(n+6){display:none!important}}
 
+/* ===== v4.34 주문 분류 ===== */
+.td-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.td-btns .td-go{margin-top:0}
+.td-go2{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;font-weight:600}
+.ws-chips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:10px}
+.ws-bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:#f6f7f9;border-radius:10px;margin-bottom:10px}
+.ws-all{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer}
+.ws-bulk .btn[disabled]{opacity:.4;cursor:default}
+.ws-list{display:flex;flex-direction:column;gap:8px}
+.ws-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid #e3e5ea;border-radius:10px;background:#fff}
+.ws-row.on{border-color:#1a1d2e;background:rgba(26,29,46,.03)}
+.ws-ck{display:flex;align-items:center;cursor:pointer}.ws-ck input{width:18px;height:18px}
+.ws-nm{font-weight:700;font-size:14.5px}
+.ws-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ws-ty.on{background:#1a1d2e!important;color:#fff!important;border-color:#1a1d2e!important}
+@media(max-width:760px){.ws-row{grid-template-columns:auto minmax(0,1fr)}.ws-act{grid-column:1/-1;justify-content:flex-start}.ws-ty{flex:1}}
+html[data-theme="dark"] .ws-bulk{background:#232736}html[data-theme="dark"] .ws-row{background:#1c1f2c;border-color:#333848}
+
 </style>
 </head>
 <body>
@@ -2546,7 +2563,7 @@ html[data-theme="dark"] .grp-sub button[aria-selected="true"]{background:var(--a
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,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" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.33</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.34</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
@@ -2585,6 +2602,7 @@ html[data-theme="dark"] .grp-sub button[aria-selected="true"]{background:var(--a
 <section class="view hide" id="view-ph"></section>
 <section class="view hide" id="view-ldash"></section>
 <section class="view hide" id="view-sdash"></section>
+<section class="view hide" id="view-wsort"></section>
 <section class="view hide" id="view-delivery"></section>
 <section class="view hide" id="view-stmt"></section>
 <section class="view hide" id="view-recon"></section>
@@ -2767,7 +2785,7 @@ let CUSTS = []; // customer_stats rows, loaded once per session
 let custById = new Map();
 let currentTab = 'summary';
 let currentSalesSub = 'coretarget';
-const VIEW_IDS = ['summary','customers','delivery','sales','products','cityhall','report','dailyreport','order','ph','ldash','sdash','stmt','recon','admin'];
+const VIEW_IDS = ['summary','customers','delivery','sales','products','cityhall','report','dailyreport','order','ph','ldash','sdash','wsort','stmt','recon','admin'];
 // Supabase는 한 번에 1000줄까지만 주므로, 판매 줄이 많은 거래처는 나눠서 끝까지 가져옴
 async function sbAll(build){
   const all=[]; for(let from=0;;from+=1000){ const {data,error}=await build().range(from,from+999); if(error) return {data:all,error}; all.push(...(data||[])); if(!data||data.length<1000) break; }
@@ -2777,7 +2795,7 @@ const ALL_TABS = [['summary','Dashboard'],['cityhall','시청'],['delivery','배
 const ID_DOMAIN = 'example.com'; // 아이디(able1 등)로 가입·로그인할 때 내부적으로 붙이는 주소 (실제 메일은 안 감)
 function loginEmail(v){ v = String(v||'').trim(); return v.includes('@') ? v : v.toLowerCase()+'@'+ID_DOMAIN; }
 function loginIdOnly(v){ v = String(v||'').trim(); return v.includes('@') ? v : v.toLowerCase(); }
-function canTab(t){ if(!ME) return false; if(t==='ph') return true; if(t==='ldash') return canTab('delivery'); if(t==='sdash') return canTab('sales'); if(t==='stmt') return canTab('delivery'); /* 거래명세서는 배송 화면 안에 있음 */ if(t==='admin') return ME.role==='admin'; if(t==='order') return ME.role==='admin' || (Array.isArray(ME.tabs) && ME.tabs.includes('order')); if(ME.role==='admin') return true; if(t==='dailyreport' && ME.team) return true; /* 소속 팀이 지정된 사람은 업무보고 화면은 항상 볼 수 있음 */ return !Array.isArray(ME.tabs) || ME.tabs.includes(t); }
+function canTab(t){ if(!ME) return false; if(t==='ph') return true; if(t==='ldash' || t==='wsort') return canTab('delivery'); if(t==='sdash') return canTab('sales'); if(t==='stmt') return canTab('delivery'); /* 거래명세서는 배송 화면 안에 있음 */ if(t==='admin') return ME.role==='admin'; if(t==='order') return ME.role==='admin' || (Array.isArray(ME.tabs) && ME.tabs.includes('order')); if(ME.role==='admin') return true; if(t==='dailyreport' && ME.team) return true; /* 소속 팀이 지정된 사람은 업무보고 화면은 항상 볼 수 있음 */ return !Array.isArray(ME.tabs) || ME.tabs.includes(t); }
 
 // ---------------- Auth ----------------
 const authBoxes = ['loginBox','signupBox','forgotBox','resetBox','pendingBox'];
@@ -3131,6 +3149,7 @@ function renderTab(){
   else if(currentTab==='order') renderOrderView();
   else if(currentTab==='ph') grpRenderPh();
   else if(currentTab==='ldash') renderLogiDash();
+  else if(currentTab==='wsort') renderWoSort();
   else if(currentTab==='sdash') renderStratDash();
   else if(currentTab==='stmt') renderStmtView();
   else if(currentTab==='admin') renderAdminView();
@@ -4173,6 +4192,78 @@ function execBriefHtml(){
   </div>`;
 }
 
+function salesPanelsBuild(nowYM, dayOfMonth, monthActs){
+  // 이번달 신규 거래처(첫 주문이 이번달) — customer_stats.first_date 기준, CUSTS는 이미 전량 로드돼 있음
+  const newCustomersThisMonth = CUSTS.filter(c=>c.first_date && c.first_date.slice(0,7)===nowYM).length;
+  const actKindCount = {call:0, visit:0, sms:0};
+  monthActs.forEach(a=>{ if(actKindCount[a.kind]!=null) actKindCount[a.kind]++; });
+  // "이번달 영업 활동" 카드(신규 거래처·전화·방문·문자)를 누르면 그 거래처/기록 목록을 아래에 펼쳐서 보여줌
+  const newCustList = CUSTS.filter(c=>c.first_date && c.first_date.slice(0,7)===nowYM)
+    .sort((a,b)=> a.first_date<b.first_date ? 1 : a.first_date>b.first_date ? -1 : (Number(b.total_amount)||0)-(Number(a.total_amount)||0));
+  // 예전엔 자주·많이 주문했는데 지금은 끊긴 "핵심 영업 거래처" 5곳: 이탈의심 중 판매 5회 이상,
+  // 누적금액·판매일수 순위(백분위)를 평균한 값이 높은 순. (5곳이 안 되면 기준을 조금 넓힘)
+  const coreLapsed = (()=>{
+    const pick = (sts, minN)=> CUSTS.filter(c=> sts.includes(c.status) && (Number(c.n_dates)||0) >= minN && !Number(c.umbrella_children) && (Number(c.days_since_last_order)||0) <= CORE_MAX_DAYS); // 마지막 주문이 최근 1년 안인 곳만
+    let pool = pick(['이탈의심'], 5);
+    if(pool.length < 5) pool = pick(['이탈의심','주의'], 3);
+    const pr = key=>{ const a = pool.slice().sort((x,y)=>(Number(x[key])||0)-(Number(y[key])||0)); const m = new Map(); a.forEach((c,i)=> m.set(c.customer_id, a.length>1 ? i/(a.length-1) : 1)); return m; };
+    const pa = pr('total_amount'), pn = pr('n_dates');
+    return pool.map(c=>Object.assign({}, c, {_sc:(pa.get(c.customer_id)+pn.get(c.customer_id))/2})).sort((a,b)=> b._sc-a._sc || (Number(b.total_amount)||0)-(Number(a.total_amount)||0)).slice(0,5);
+  })();
+  const agoLbl = d=>{ d = Number(d)||0; return d<60 ? d+'일 전' : d<365 ? '약 '+Math.round(d/30)+'개월 전' : '약 '+(d/365).toFixed(1)+'년 전'; };
+  const coreHtml = coreLapsed.length ? `<div class="core5">${coreLapsed.map((c,i)=>{
+      const cyc = Math.round(Number(c.typical_cycle_days)||0);
+      return `<div class="c5 click" data-goto-cust="${c.customer_id}" role="button" tabindex="0"><span class="rk">${i+1}</span>
+        <div style="min-width:0"><div class="nm" title="${esc(c.name)}">${esc(c.name)}</div>
+        <div class="sub">${esc(c.ctype||'')} · 주문 ${num(c.n_dates)}회 · <span class="late">마지막 주문 ${agoLbl(c.days_since_last_order)}</span>${cyc?` (평소 ${cyc}일마다 주문)`:''}</div></div>
+        <div class="amt">${amtShort(Number(c.total_amount)||0)}<small>누적 판매금액</small></div></div>`; }).join('')}</div>` : '<p class="small muted">조건에 맞는 거래처가 아직 없습니다.</p>';
+  const actRowsHtml = list => list.map(a=>`<tr class="click" data-goto-cust="${a.customer_id}"><td>${esc((a.customers&&a.customers.name)||'-')}</td><td><span class="tag">${LOG_TYPE[a.kind]||a.kind}</span></td><td class="small muted">${esc((a.note||'').slice(0,40))}${(a.note||'').length>40?'…':''}</td><td class="num small muted">${esc((a.created_at||'').slice(0,10))}</td></tr>`).join('');
+  const actDefaultHtml = monthActs.length ? `
+    <div class="tbl-wrap" style="margin-top:14px"><table><thead><tr><th>거래처</th><th>구분</th><th>내용</th><th class="num">일시</th></tr></thead><tbody>
+      ${actRowsHtml(monthActs.slice(0,8))}
+    </tbody></table></div>
+    ${monthActs.length>8?`<p class="small muted" style="margin-top:6px">이번달 총 ${num(monthActs.length)}건 중 8건만 표시했습니다. 위 카드를 누르면 종류별로 전부 볼 수 있습니다.</p>`:''}
+    ` : `<p class="small muted" style="margin-top:12px">아직 이번달에 기록된 통화·방문·문자가 없습니다. 거래처 상세에서 "기록 남기기"로 남기면 여기서 볼 수 있습니다.</p>`;
+  const actDetailHtml = key => {
+    if(key==='new') return newCustList.length ? `
+      <div class="panel-h" style="margin-top:14px"><h3>이번달 신규 거래처 (${num(newCustList.length)}곳)</h3><span class="note">이번달에 처음 판매가 생긴 곳 · 눌러서 상세 보기</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>거래처</th><th>유형</th><th class="num">첫 판매일</th><th class="num">판매건수</th><th class="num">금액</th></tr></thead><tbody>
+        ${newCustList.map(c=>`<tr class="click" data-goto-cust="${c.customer_id}"><td>${esc(c.name)}</td><td class="small muted">${esc(c.ctype||'-')}</td><td class="num small">${esc(c.first_date)}</td><td class="num">${num(c.order_count)}</td><td class="num">${won(c.total_amount)}</td></tr>`).join('')}
+      </tbody></table></div>` : `<p class="small muted" style="margin-top:12px">이번달에 처음 판매가 생긴 거래처가 아직 없습니다.</p>`;
+    const list = monthActs.filter(a=>a.kind===key);
+    const nm = LOG_TYPE[key]||key;
+    return list.length ? `
+      <div class="panel-h" style="margin-top:14px"><h3>이번달 ${nm} 기록 (${num(list.length)}건)</h3><span class="note">눌러서 거래처 상세 보기</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>거래처</th><th>구분</th><th>내용</th><th class="num">일시</th></tr></thead><tbody>${actRowsHtml(list)}</tbody></table></div>`
+      : `<p class="small muted" style="margin-top:12px">이번달에 기록된 ${nm} 기록이 아직 없습니다. 거래처 상세에서 "기록 남기기"로 남기면 여기서 볼 수 있습니다.</p>`;
+  };
+  const html = `
+  <div class="panel"><div class="panel-h"><h2>📞 이번달 영업 활동</h2><span class="period-tag">${esc(nowYM)} · ${dayOfMonth}일째</span></div>
+    <div class="kpis">
+      <div class="kpi click" data-act="new"><div class="l">신규 거래처</div><div class="v">${num(newCustomersThisMonth)}곳</div><div class="s">이번달 첫 판매 · 눌러서 보기</div></div>
+      <div class="kpi click" data-act="call"><div class="l">전화</div><div class="v">${num(actKindCount.call)}건</div><div class="s">눌러서 보기</div></div>
+      <div class="kpi click" data-act="visit"><div class="l">방문</div><div class="v">${num(actKindCount.visit)}건</div><div class="s">눌러서 보기</div></div>
+      <div class="kpi click" data-act="sms"><div class="l">문자</div><div class="v">${num(actKindCount.sms)}건</div><div class="s">눌러서 보기</div></div>
+    </div>
+    <div id="actDetail">${actDefaultHtml}</div>
+  </div>
+  <div class="panel"><div class="panel-h"><h2>🔥 핵심영업대상</h2><span class="note">예전엔 자주·많이 샀는데 지금은 끊긴 곳 · 눌러서 상세 보기</span></div>
+    ${coreHtml}
+    <p class="small muted" style="margin:10px 0 0;line-height:1.6">기준: 마지막 주문이 최근 1년 이내인 구매 늦어진 거래처 중 주문 5회 이상, 누적금액과 주문 횟수가 모두 큰 순서입니다. 더 많은 목록은 영업 → 🔥 영업대상에서 확인하실 수 있습니다.</p>
+  </div>
+`;
+  const bind = root=>{
+  let actSel = null;
+  root.querySelectorAll('[data-act]').forEach(k=> k.onclick = ()=>{
+    actSel = (actSel===k.dataset.act) ? null : k.dataset.act; // 같은 카드를 다시 누르면 접힘
+    root.querySelectorAll('[data-act]').forEach(x=>{ x.style.outline = (x.dataset.act===actSel) ? '2px solid var(--chart-accent)' : ''; });
+    const host = root.querySelector('#actDetail');
+    host.innerHTML = actSel ? actDetailHtml(actSel) : actDefaultHtml;
+    host.querySelectorAll('[data-goto-cust]').forEach(tr=> tr.onclick = ()=> openDrawer(Number(tr.dataset.gotoCust)) );
+  });
+  };
+  return {html, bind};
+}
 async function renderSummaryView(){
   const el = document.getElementById('view-summary');
   el.innerHTML = '<div class="spin">불러오는 중…</div>';
@@ -4231,10 +4322,6 @@ async function renderSummaryView(){
   };
   const amtDelta = momBadge(curMonthRow.amount, prevMonthRow && prevMonthRow.amount);
   const cntDelta = momBadge(curMonthRow.order_count, prevMonthRow && prevMonthRow.order_count);
-  // 이번달 신규 거래처(첫 주문이 이번달) — customer_stats.first_date 기준, CUSTS는 이미 전량 로드돼 있음
-  const newCustomersThisMonth = CUSTS.filter(c=>c.first_date && c.first_date.slice(0,7)===nowYM).length;
-  const actKindCount = {call:0, visit:0, sms:0};
-  monthActs.forEach(a=>{ if(actKindCount[a.kind]!=null) actKindCount[a.kind]++; });
   // 이번달 "주목할 만한 주문" — 사람이 표를 하나하나 훑지 않으면 놓치기 쉬운 신호 3가지를 자동으로 골라냄:
   // 1) 금액 자체가 크거나 그 거래처 평소 평균보다 훨씬 큰 주문, 2) 한동안 뜸했던 거래처가 다시 주문, 3) 꽤 큰 금액으로 시작한 첫 거래.
   const NOTABLE_BIG_ABS = 20000000, NOTABLE_BIG_REL = 2.5, NOTABLE_RETURN_GAP = 120, NOTABLE_FIRST_MIN = 5000000;
@@ -4257,46 +4344,6 @@ async function renderSummaryView(){
     if(!badges.length) return null;
     return {customer_id:o.customer_id, customer_name:o.customer_name, order_date:o.order_date, amount:amt, badges, why: why.join(' · ')};
   }).filter(Boolean).sort((x,y)=>y.amount-x.amount).slice(0,6);
-  // "이번달 영업 활동" 카드(신규 거래처·전화·방문·문자)를 누르면 그 거래처/기록 목록을 아래에 펼쳐서 보여줌
-  const newCustList = CUSTS.filter(c=>c.first_date && c.first_date.slice(0,7)===nowYM)
-    .sort((a,b)=> a.first_date<b.first_date ? 1 : a.first_date>b.first_date ? -1 : (Number(b.total_amount)||0)-(Number(a.total_amount)||0));
-  // 예전엔 자주·많이 주문했는데 지금은 끊긴 "핵심 영업 거래처" 5곳: 이탈의심 중 판매 5회 이상,
-  // 누적금액·판매일수 순위(백분위)를 평균한 값이 높은 순. (5곳이 안 되면 기준을 조금 넓힘)
-  const coreLapsed = (()=>{
-    const pick = (sts, minN)=> CUSTS.filter(c=> sts.includes(c.status) && (Number(c.n_dates)||0) >= minN && !Number(c.umbrella_children) && (Number(c.days_since_last_order)||0) <= CORE_MAX_DAYS); // 마지막 주문이 최근 1년 안인 곳만
-    let pool = pick(['이탈의심'], 5);
-    if(pool.length < 5) pool = pick(['이탈의심','주의'], 3);
-    const pr = key=>{ const a = pool.slice().sort((x,y)=>(Number(x[key])||0)-(Number(y[key])||0)); const m = new Map(); a.forEach((c,i)=> m.set(c.customer_id, a.length>1 ? i/(a.length-1) : 1)); return m; };
-    const pa = pr('total_amount'), pn = pr('n_dates');
-    return pool.map(c=>Object.assign({}, c, {_sc:(pa.get(c.customer_id)+pn.get(c.customer_id))/2})).sort((a,b)=> b._sc-a._sc || (Number(b.total_amount)||0)-(Number(a.total_amount)||0)).slice(0,5);
-  })();
-  const agoLbl = d=>{ d = Number(d)||0; return d<60 ? d+'일 전' : d<365 ? '약 '+Math.round(d/30)+'개월 전' : '약 '+(d/365).toFixed(1)+'년 전'; };
-  const coreHtml = coreLapsed.length ? `<div class="core5">${coreLapsed.map((c,i)=>{
-      const cyc = Math.round(Number(c.typical_cycle_days)||0);
-      return `<div class="c5 click" data-goto-cust="${c.customer_id}" role="button" tabindex="0"><span class="rk">${i+1}</span>
-        <div style="min-width:0"><div class="nm" title="${esc(c.name)}">${esc(c.name)}</div>
-        <div class="sub">${esc(c.ctype||'')} · 주문 ${num(c.n_dates)}회 · <span class="late">마지막 주문 ${agoLbl(c.days_since_last_order)}</span>${cyc?` (평소 ${cyc}일마다 주문)`:''}</div></div>
-        <div class="amt">${amtShort(Number(c.total_amount)||0)}<small>누적 판매금액</small></div></div>`; }).join('')}</div>` : '<p class="small muted">조건에 맞는 거래처가 아직 없습니다.</p>';
-  const actRowsHtml = list => list.map(a=>`<tr class="click" data-goto-cust="${a.customer_id}"><td>${esc((a.customers&&a.customers.name)||'-')}</td><td><span class="tag">${LOG_TYPE[a.kind]||a.kind}</span></td><td class="small muted">${esc((a.note||'').slice(0,40))}${(a.note||'').length>40?'…':''}</td><td class="num small muted">${esc((a.created_at||'').slice(0,10))}</td></tr>`).join('');
-  const actDefaultHtml = monthActs.length ? `
-    <div class="tbl-wrap" style="margin-top:14px"><table><thead><tr><th>거래처</th><th>구분</th><th>내용</th><th class="num">일시</th></tr></thead><tbody>
-      ${actRowsHtml(monthActs.slice(0,8))}
-    </tbody></table></div>
-    ${monthActs.length>8?`<p class="small muted" style="margin-top:6px">이번달 총 ${num(monthActs.length)}건 중 8건만 표시했습니다. 위 카드를 누르면 종류별로 전부 볼 수 있습니다.</p>`:''}
-    ` : `<p class="small muted" style="margin-top:12px">아직 이번달에 기록된 통화·방문·문자가 없습니다. 거래처 상세에서 "기록 남기기"로 남기면 여기서 볼 수 있습니다.</p>`;
-  const actDetailHtml = key => {
-    if(key==='new') return newCustList.length ? `
-      <div class="panel-h" style="margin-top:14px"><h3>이번달 신규 거래처 (${num(newCustList.length)}곳)</h3><span class="note">이번달에 처음 판매가 생긴 곳 · 눌러서 상세 보기</span></div>
-      <div class="tbl-wrap"><table><thead><tr><th>거래처</th><th>유형</th><th class="num">첫 판매일</th><th class="num">판매건수</th><th class="num">금액</th></tr></thead><tbody>
-        ${newCustList.map(c=>`<tr class="click" data-goto-cust="${c.customer_id}"><td>${esc(c.name)}</td><td class="small muted">${esc(c.ctype||'-')}</td><td class="num small">${esc(c.first_date)}</td><td class="num">${num(c.order_count)}</td><td class="num">${won(c.total_amount)}</td></tr>`).join('')}
-      </tbody></table></div>` : `<p class="small muted" style="margin-top:12px">이번달에 처음 판매가 생긴 거래처가 아직 없습니다.</p>`;
-    const list = monthActs.filter(a=>a.kind===key);
-    const nm = LOG_TYPE[key]||key;
-    return list.length ? `
-      <div class="panel-h" style="margin-top:14px"><h3>이번달 ${nm} 기록 (${num(list.length)}건)</h3><span class="note">눌러서 거래처 상세 보기</span></div>
-      <div class="tbl-wrap"><table><thead><tr><th>거래처</th><th>구분</th><th>내용</th><th class="num">일시</th></tr></thead><tbody>${actRowsHtml(list)}</tbody></table></div>`
-      : `<p class="small muted" style="margin-top:12px">이번달에 기록된 ${nm} 기록이 아직 없습니다. 거래처 상세에서 "기록 남기기"로 남기면 여기서 볼 수 있습니다.</p>`;
-  };
   el.innerHTML = `
   ${execBriefHtml()}
   <div class="panel">
@@ -4331,19 +4378,6 @@ async function renderSummaryView(){
       </div>`).join('')}
     </div>` : `<p class="small muted">이번달은 특별히 두드러지는 구매가 없습니다. (평소보다 훨씬 크거나, 오래 뜸했다 돌아왔거나, 큰 금액으로 시작한 첫 거래를 자동으로 찾아 드립니다)</p>`}
   </div>
-  <div class="panel"><div class="panel-h"><h2>📞 이번달 영업 활동</h2><span class="period-tag">${esc(nowYM)} · ${dayOfMonth}일째</span></div>
-    <div class="kpis">
-      <div class="kpi click" data-act="new"><div class="l">신규 거래처</div><div class="v">${num(newCustomersThisMonth)}곳</div><div class="s">이번달 첫 판매 · 눌러서 보기</div></div>
-      <div class="kpi click" data-act="call"><div class="l">전화</div><div class="v">${num(actKindCount.call)}건</div><div class="s">눌러서 보기</div></div>
-      <div class="kpi click" data-act="visit"><div class="l">방문</div><div class="v">${num(actKindCount.visit)}건</div><div class="s">눌러서 보기</div></div>
-      <div class="kpi click" data-act="sms"><div class="l">문자</div><div class="v">${num(actKindCount.sms)}건</div><div class="s">눌러서 보기</div></div>
-    </div>
-    <div id="actDetail">${actDefaultHtml}</div>
-  </div>
-  <div class="panel"><div class="panel-h"><h2>🔥 핵심영업대상</h2><span class="note">예전엔 자주·많이 샀는데 지금은 끊긴 곳 · 눌러서 상세 보기</span></div>
-    ${coreHtml}
-    <p class="small muted" style="margin:10px 0 0;line-height:1.6">기준: 마지막 주문이 최근 1년 이내인 구매 늦어진 거래처 중 주문 5회 이상, 누적금액과 주문 횟수가 모두 큰 순서입니다. 더 많은 목록은 영업 → 🔥 영업대상에서 확인하실 수 있습니다.</p>
-  </div>
   <div class="panel"><div class="panel-h"><h2>${summaryGroupBy==='유형별' ? '🍩 유형별 매출 비중' : '🏅 거래처별 누적매출 상위'}</h2>
     <div class="seg" id="summaryGroupSeg">
       <button data-g="유형별" aria-pressed="${summaryGroupBy==='유형별'}">유형별</button>
@@ -4373,14 +4407,6 @@ async function renderSummaryView(){
   if(gseg) gseg.onclick = (e)=>{ const b=e.target.closest('button[data-g]'); if(!b) return; summaryGroupBy = b.dataset.g; renderSummaryView(); };
   el.querySelectorAll('[data-hb-id]').forEach(b=> b.onclick = ()=> openDrawer(Number(b.dataset.hbId)) );
   el.querySelectorAll('[data-goto-cust]').forEach(tr=> tr.onclick = ()=> openDrawer(Number(tr.dataset.gotoCust)) );
-  let actSel = null;
-  el.querySelectorAll('[data-act]').forEach(k=> k.onclick = ()=>{
-    actSel = (actSel===k.dataset.act) ? null : k.dataset.act; // 같은 카드를 다시 누르면 접힘
-    el.querySelectorAll('[data-act]').forEach(x=>{ x.style.outline = (x.dataset.act===actSel) ? '2px solid var(--chart-accent)' : ''; });
-    const host = el.querySelector('#actDetail');
-    host.innerHTML = actSel ? actDetailHtml(actSel) : actDefaultHtml;
-    host.querySelectorAll('[data-goto-cust]').forEach(tr=> tr.onclick = ()=> openDrawer(Number(tr.dataset.gotoCust)) );
-  });
 }
 function todayStr(){ return new Date().toISOString().slice(0,10); }
 
@@ -10841,7 +10867,7 @@ async function woRenderSettings(){
 
 // ---------- 주문 배송지도 (주문 → 지도에 찍힘 → 판매 업로드 = 배송완료 → 지도에서 빠짐) ----------
 const WD_FROM='2026-12-01'; // 이 날짜 이후 주문만 지도에 올려요
-const WD = {hasSale:[], map:null, pins:new Map(), sel:null, rows:[], done:[], f:'', q:'', trafficOn:false, geoRun:0};
+const WD = {all:[], unc:0, fac:0, hasSale:[], map:null, pins:new Map(), sel:null, rows:[], done:[], f:'', q:'', trafficOn:false, geoRun:0};
 // 납품 주소: 주문의 주소 → 비고(배송지) 안의 주소 → 거래처 주소
 function wdAddr(o, cust){
   if(o.addr && String(o.addr).trim()) return String(o.addr).trim();
@@ -10917,14 +10943,14 @@ async function wdGeoAfterSave(row){
   }catch(e){}
 }
 async function wdLoad(){
-  const q=await sb.from('wo_orders').select('id,doc_no,doc_date,customer_id,customer_name,dept,contact,contact_tel,addr,delivery_note,special_note,due_date,due_period,total,status,lat,lng,geo_addr,channel').eq('status','주문').gte('doc_date',WD_FROM).order('due_date',{ascending:true,nullsFirst:false}).order('doc_date',{ascending:true}).order('id',{ascending:true}).limit(1500);
+  const q=await sb.from('wo_orders').select('id,doc_no,doc_date,customer_id,customer_name,dept,contact,contact_tel,addr,delivery_note,special_note,due_date,due_period,total,status,lat,lng,geo_addr,channel,ship_type').eq('status','주문').gte('doc_date',WD_FROM).order('due_date',{ascending:true,nullsFirst:false}).order('doc_date',{ascending:true}).order('id',{ascending:true}).limit(1500);
   if(q.error) throw q.error;
   const rows=q.data||[]; const cids=[...new Set(rows.map(o=>o.customer_id).filter(Boolean))], cm=new Map();
   for(let i=0;i<cids.length;i+=100){ const r=await sb.from('wo_customers').select('id,addr').in('id',cids.slice(i,i+100)); (r.data||[]).forEach(c=>cm.set(c.id,c)); }
   const ids=rows.map(o=>o.id), cnt=new Map();
   for(let i=0;i<ids.length;i+=150){ const r=await sb.from('wo_order_lines').select('order_id').in('order_id',ids.slice(i,i+150)); (r.data||[]).forEach(l=>cnt.set(l.order_id,(cnt.get(l.order_id)||0)+1)); }
   rows.forEach(o=>{ o.addr_use=wdAddr(o,cm.get(o.customer_id)); o.n=cnt.get(o.id)||0; if(o.geo_addr!==o.addr_use){ o.lat=null; o.lng=null; } });
-  const keep=rows; WD.hasSale=[];
+  const keep=rows.filter(o=>o.ship_type==='우리배송'); WD.hasSale=[]; WD.all=rows; WD.unc=rows.filter(o=>!o.ship_type).length; WD.fac=rows.filter(o=>o.ship_type==='시설직납').length;
   WD.rows=keep;
   const d=await sb.from('wo_orders').select('id,doc_no,customer_name,total,sold_date,sold_no,sold_at').not('sold_date','is',null).order('sold_at',{ascending:false}).limit(15);
   WD.done=d.data||[];
@@ -10970,14 +10996,14 @@ function wdDrawHead(){
   const h=document.getElementById('wd-head'); if(!h) return; const R=WD.rows, t=woToday();
   const sum=R.reduce((s,o)=>s+(Number(o.total)||0),0), due=R.filter(o=>o.due_date&&o.due_date<=t).length, late=R.filter(wdLate).length, nopos=R.filter(o=>o.lat==null).length;
   const chip=(k,l)=>`<button class="chip" type="button" data-wf="${k}" aria-pressed="${WD.f===k}">${l}</button>`;
-  h.innerHTML=`<div class="panel" style="margin:10px 0"><div class="dlv-head" style="display:flex;gap:14px;flex-wrap:wrap;align-items:baseline"><b>배송 대기 ${num(R.length)}곳</b><span class="muted">${won(sum)}</span><span class="small muted">주문이 들어오면 여기 찍히고, 판매 업로드로 확인되면 빠져요</span></div>
+  h.innerHTML=`<div class="panel" style="margin:10px 0"><div class="dlv-head" style="display:flex;gap:14px;flex-wrap:wrap;align-items:baseline"><b>우리배송 대기 ${num(R.length)}곳</b><span class="muted">${won(sum)}</span><span class="small muted">물류 → 주문 분류에서 우리배송으로 나눈 주문만 찍혀요</span>${WD.unc?`<button class="btn" type="button" id="wd-gosort" style="margin-left:auto">🗂️ 분류 안 된 주문 ${WD.unc}건 정리하기</button>`:''}</div>
     <div class="wo-row" style="margin-top:10px;gap:6px 8px;display:flex;flex-wrap:wrap;align-items:center">${chip('','전체')}${chip('today','납품지정일 도래 '+due)}${chip('late','지연 '+late)}${chip('nopos','위치 못 찾음 '+nopos)}<input class="pf-in" id="wd-q" placeholder="거래처 · 주소 · 주문번호 검색" value="${esc(WD.q)}" style="max-width:280px"></div></div>`;
-  h.onclick=e=>{ const b=e.target.closest('[data-wf]'); if(!b) return; WD.f=(WD.f===b.dataset.wf)?'':b.dataset.wf; wdDrawHead(); wdDrawList(); wdDrawPins(false); };
+  h.onclick=e=>{ if(e.target.closest('#wd-gosort')) return grpGo('g-logi','sort'); const b=e.target.closest('[data-wf]'); if(!b) return; WD.f=(WD.f===b.dataset.wf)?'':b.dataset.wf; wdDrawHead(); wdDrawList(); wdDrawPins(false); };
   const qi=h.querySelector('#wd-q'); let tm; qi.oninput=()=>{ WD.q=qi.value; clearTimeout(tm); tm=setTimeout(()=>{ wdDrawList(); wdDrawPins(false); },200); };
 }
 function wdDrawList(){
   const box=document.getElementById('wd-list'); if(!box) return; const P=wdFiltered();
-  if(!P.length){ box.innerHTML=`<div class="panel dlv-empty"><b>${WD.rows.length?'조건에 맞는 배송지가 없어요':'배송 대기 중인 주문이 없어요'}</b><p class="small muted" style="margin:6px 0 0">주문 탭에서 주문을 저장하면 여기에 나타나요.</p></div>`; return; }
+  if(!P.length){ box.innerHTML=`<div class="panel dlv-empty"><b>${WD.rows.length?'조건에 맞는 배송지가 없어요':'우리배송으로 분류된 주문이 없어요'}</b><p class="small muted" style="margin:6px 0 0">물류관리 → 🗂️ 주문 분류에서 우리배송으로 나누면 여기에 나타나요.</p></div>`; return; }
   box.innerHTML=P.slice(0,200).map((o,i)=>{ const miss=!o.addr_use, late=wdLate(o);
     return `<div class="dlv-item${WD.sel===o.id?' on':''}" data-id="${o.id}"><div class="dlv-no${late?' late':''}">${i+1}</div><div class="dlv-bd">
       <div class="dlv-nm">${esc(o.customer_name)}${o.dept?` <span class="muted">· ${esc(o.dept)}</span>`:''}</div>
@@ -11009,8 +11035,8 @@ function wdDrawDone(){
     <div class="wo-tbl" style="margin-top:8px">${D.map(d=>`<div class="wo-tr" style="grid-template-columns:104px 1fr 110px 120px;font-size:13.5px"><span>${esc(d.doc_no)}</span><b>${esc(d.customer_name)}</b><span class="muted">판매 ${esc((d.sold_date||'').slice(5))}-${esc(d.sold_no)}</span><span class="r">${won(d.total)}</span></div>`).join('')}</div></div>` : '');
 }
 async function wdOpenOrder(id){
-  const btn=document.querySelector('nav.tabs button[data-tab="order"]'); if(btn) btn.click();
-  setTimeout(()=>{ try{ WO.sub='orders'; woOpen(id); }catch(e){} },120);
+  try{ grpGo('g-sales','ord'); }catch(e){}
+  setTimeout(()=>{ try{ WO.sub='orders'; woOpen(id).then(()=>renderOrderView()); }catch(e){} },150);
 }
 function wdDrawPins(fit){
   if(!WD.map) return; WD.pins.forEach(o=>o.ov.setMap(null)); WD.pins=new Map();
@@ -11033,6 +11059,84 @@ async function wdGeoMissing(){
   }
 }
 
+// ===== v4.34 물류관리: 주문 분류 (우리배송 / 시설직납) =====
+// 영업관리에서 받은 주문(status '주문')을 물류팀이 '우리배송'과 '시설직납'으로 나눠요.
+// 우리배송으로 나눈 주문만 배송지도에 점으로 찍혀요.
+const WS = { rows:[], f:'new', q:'', sel:new Set(), busy:false };
+const WS_TYPES = ['우리배송','시설직납'];
+const WS_ICON = {'우리배송':'🚚','시설직납':'🏭'};
+async function wsLoad(){
+  const q = await sb.from('wo_orders').select('id,doc_no,doc_date,customer_id,customer_name,dept,addr,due_date,due_period,total,special_note,delivery_note,ship_type,contact,contact_tel')
+    .eq('status','주문').gte('doc_date',WD_FROM).order('due_date',{ascending:true,nullsFirst:false}).order('doc_date',{ascending:true}).order('id',{ascending:true}).limit(1500);
+  if(q.error) throw q.error;
+  WS.rows = q.data||[];
+  const alive = new Set(WS.rows.map(o=>o.id)); WS.sel.forEach(id=>{ if(!alive.has(id)) WS.sel.delete(id); });
+}
+function wsFiltered(){
+  const q = woNorm(WS.q);
+  return WS.rows.filter(o=>{
+    if(WS.f==='new' && o.ship_type) return false;
+    if(WS.f==='our' && o.ship_type!=='우리배송') return false;
+    if(WS.f==='fac' && o.ship_type!=='시설직납') return false;
+    if(q && !woNorm([o.doc_no,o.customer_name,o.dept,o.addr,o.contact].join(' ')).includes(q)) return false;
+    return true; });
+}
+async function wsSet(ids, type){
+  if(!ids.length || WS.busy) return; WS.busy = true;
+  const patch = { ship_type: type||null, ship_set_at: type ? new Date().toISOString() : null };
+  const u = await sb.from('wo_orders').update(patch).in('id',ids).eq('status','주문');
+  WS.busy = false;
+  if(u.error){ toast('분류 저장 실패: '+woMsg(u.error)); return; }
+  WS.rows.forEach(o=>{ if(ids.includes(o.id)) o.ship_type = type||null; });
+  ids.forEach(id=>WS.sel.delete(id));
+  toast(type ? `${ids.length}건을 ${type}로 분류했어요${type==='우리배송'?' · 배송지도에 찍혀요':''}` : `${ids.length}건 분류를 해제했어요`);
+  wsDraw();
+}
+function wsDraw(){
+  const el = document.getElementById('view-wsort'); if(!el) return;
+  const R = WS.rows, n0 = R.filter(o=>!o.ship_type).length, n1 = R.filter(o=>o.ship_type==='우리배송').length, n2 = R.filter(o=>o.ship_type==='시설직납').length;
+  const P = wsFiltered(), allOn = P.length && P.every(o=>WS.sel.has(o.id)), t = woToday();
+  const chip = (k,l)=>`<button class="chip" type="button" data-wf="${k}" aria-pressed="${WS.f===k}">${l}</button>`;
+  el.innerHTML = `<div class="panel">
+    <div class="panel-h"><h2>🗂️ 주문 분류</h2><span class="period-tag">영업관리에서 받은 주문을 나눠요</span></div>
+    <p class="small muted" style="margin:0 0 10px">주문마다 <b>🚚 우리배송</b>(우리가 직접 배송)인지 <b>🏭 시설직납</b>(생산시설이 직접 납품)인지 골라 주세요. 우리배송으로 나누면 <b>배송지도에 점으로 찍혀요.</b> 판매 업로드로 납품이 확인된 주문은 자동으로 빠져요.</p>
+    <div class="ws-chips">${chip('new',`분류 안 됨 ${n0}`)}${chip('our',`🚚 우리배송 ${n1}`)}${chip('fac',`🏭 시설직납 ${n2}`)}${chip('all',`전체 ${R.length}`)}
+      <input class="pf-in" id="ws-q" placeholder="거래처 · 주소 · 주문번호 검색" value="${esc(WS.q)}" style="max-width:260px"></div>
+    <div class="ws-bulk"><label class="ws-all"><input type="checkbox" id="ws-all" ${allOn?'checked':''}> 보이는 주문 전체 선택</label>
+      <span class="small muted">${WS.sel.size?`${WS.sel.size}건 선택 →`:'체크하면 한꺼번에 나눌 수 있어요'}</span>
+      <button class="btn" type="button" data-bulk="우리배송" ${WS.sel.size?'':'disabled'}>🚚 우리배송으로</button>
+      <button class="btn" type="button" data-bulk="시설직납" ${WS.sel.size?'':'disabled'}>🏭 시설직납으로</button>
+      <button class="btn" type="button" data-bulk="" ${WS.sel.size?'':'disabled'}>분류 해제</button></div>
+    ${P.length ? `<div class="ws-list">${P.map(o=>{ const late = o.due_date && o.due_date<t;
+      return `<div class="ws-row${WS.sel.has(o.id)?' on':''}" data-id="${o.id}">
+        <label class="ws-ck"><input type="checkbox" data-ck="${o.id}" ${WS.sel.has(o.id)?'checked':''}></label>
+        <div class="ws-bd"><div class="ws-nm">${esc(o.customer_name)}${o.dept?` <span class="muted">· ${esc(o.dept)}</span>`:''} <span class="small muted">${esc(o.doc_no)}</span></div>
+          <div class="small muted">${esc(o.addr||'주소 없음')}</div>
+          <div class="small muted">주문 ${esc((o.doc_date||'').slice(5))} · ${won(o.total)}${o.due_date?` · <b style="color:${late?'var(--bad)':'inherit'}">납품지정 ${esc(o.due_date.slice(5))}</b>`:(o.due_period?' · 기한 '+esc(o.due_period):'')}</div>
+          ${(o.special_note||o.delivery_note)?`<div class="small" style="margin-top:2px">📝 ${esc(o.special_note||o.delivery_note)}</div>`:''}</div>
+        <div class="ws-act">${WS_TYPES.map(ty=>`<button class="btn ws-ty${o.ship_type===ty?' on':''}" type="button" data-id="${o.id}" data-ty="${ty}" aria-pressed="${o.ship_type===ty}">${WS_ICON[ty]} ${ty}</button>`).join('')}
+          <button class="btn" type="button" data-open="${o.id}" title="주문서 열기">📋</button></div></div>`; }).join('')}</div>`
+      : `<div class="dlv-empty" style="padding:22px 6px"><b>${WS.f==='new'?(R.length?'분류할 주문이 없어요 🎉':'배송 대기 중인 주문이 없어요'):'조건에 맞는 주문이 없어요'}</b></div>`}
+  </div>`;
+  el.onclick = async e=>{
+    const wf = e.target.closest('[data-wf]'); if(wf){ WS.f = wf.dataset.wf; return wsDraw(); }
+    const ty = e.target.closest('.ws-ty'); if(ty){ const id = Number(ty.dataset.id), o = WS.rows.find(x=>x.id===id); if(!o) return; return wsSet([id], o.ship_type===ty.dataset.ty ? null : ty.dataset.ty); }
+    const bk = e.target.closest('[data-bulk]'); if(bk && !bk.disabled){ return wsSet([...WS.sel], bk.dataset.bulk||null); }
+    const op = e.target.closest('[data-open]'); if(op) return wdOpenOrder(Number(op.dataset.open));
+    const ck = e.target.closest('[data-ck]'); if(ck){ const id = Number(ck.dataset.ck); if(ck.checked) WS.sel.add(id); else WS.sel.delete(id); return wsDraw(); }
+    if(e.target.id==='ws-all'){ if(e.target.checked) P.forEach(o=>WS.sel.add(o.id)); else P.forEach(o=>WS.sel.delete(o.id)); return wsDraw(); }
+  };
+  const qi = el.querySelector('#ws-q'); let tm;
+  qi.oninput = ()=>{ WS.q = qi.value; clearTimeout(tm); tm = setTimeout(()=>{ const pos = qi.selectionStart; wsDraw(); const q2 = document.getElementById('ws-q'); if(q2){ q2.focus(); try{ q2.setSelectionRange(pos,pos); }catch(e){} } },250); };
+}
+async function renderWoSort(){
+  const el = document.getElementById('view-wsort'); if(!el) return;
+  el.innerHTML = '<div class="panel"><p class="small muted">불러오는 중…</p></div>';
+  try{ await wsLoad(); }catch(e){ el.innerHTML = `<div class="panel err">불러오기 실패: ${esc(woMsg(e))}</div>`; return; }
+  if(WS.f==='new' && !WS.rows.some(o=>!o.ship_type) && WS.rows.length) WS.f = 'all';
+  wsDraw();
+}
+
 // ===== v4.33 팀별 대시보드: 물류관리 / 전략영업 =====
 // (영업관리 대시보드 = 기존 대시보드 화면)
 const TD_PH = (g,id,ico,title,desc)=>`<button type="button" class="td-ph" data-g="${g}" data-i="${id}"><span class="td-ph-i">${ico}</span><span class="td-ph-t">${title}<em>준비중</em></span><span class="td-ph-d">${desc}</span></button>`;
@@ -11043,26 +11147,26 @@ async function renderLogiDash(){
   const el = document.getElementById('view-ldash'); if(!el) return;
   el.innerHTML = '<div class="panel"><p class="small muted">불러오는 중…</p></div>';
   try{ await wdLoad(); }catch(e){ el.innerHTML = `<div class="panel">불러오기 실패: ${esc(e.message||e)}</div>`; return; }
-  const t = woToday(), rows = WD.rows || [], done = WD.done || [];
-  const due = rows.filter(o=>o.due_date && o.due_date<=t), late = rows.filter(o=>wdLate(o)), nopos = rows.filter(o=>o.lat==null);
+  const t = woToday(), rows = WD.rows || [], all = WD.all || [], done = WD.done || [];
+  const due = rows.filter(o=>o.due_date && o.due_date<=t), late = rows.filter(o=>wdLate(o));
   const sum = rows.reduce((a,o)=>a+(Number(o.total)||0),0);
   const soon = rows.slice().sort((a,b)=>String(a.due_date||'9999').localeCompare(String(b.due_date||'9999'))).slice(0,10);
   el.innerHTML = `
   <div class="td-hero">
-    <div class="td-main"><div class="td-k">📦 배송 대기 주문 <span>${esc(t)} 기준</span></div>
+    <div class="td-main"><div class="td-k">🚚 우리배송 대기 <span>${esc(t)} 기준</span></div>
       <div class="td-v">${num(rows.length)}<small>건</small></div>
-      <div class="td-s">${won(sum)} · 판매현황을 올리면 납품 완료로 자동 정리돼요</div>
-      <button class="btn td-go" id="tdGoMap" type="button">🗺️ 배송지도 열기</button></div>
+      <div class="td-s">${won(sum)} · 전체 배송 대기 주문 ${num(all.length)}건 중 우리가 직접 배송하는 건</div>
+      <div class="td-btns"><button class="btn td-go" id="tdGoSort" type="button">🗂️ 주문 분류하기</button><button class="btn td-go2" id="tdGoMap" type="button">🗺️ 배송지도 열기</button></div></div>
     <div class="td-side">
-      <div class="td-t"><b>${num(due.length)}</b><span>납품 지정일 도래</span></div>
-      <div class="td-t ${late.length?'bad':''}"><b>${num(late.length)}</b><span>지연</span></div>
-      <div class="td-t"><b>${num(nopos.length)}</b><span>위치 못 찾음</span></div>
+      <div class="td-t ${WD.unc?'bad':''}"><b>${num(WD.unc||0)}</b><span>분류 안 된 주문</span></div>
+      <div class="td-t"><b>${num(WD.fac||0)}</b><span>🏭 시설직납</span></div>
+      <div class="td-t ${late.length?'bad':''}"><b>${num(late.length)}</b><span>우리배송 지연<small>납품 지정일 도래 ${num(due.length)}건</small></span></div>
       <div class="td-t"><b>${num(done.length)}</b><span>최근 납품 완료</span></div>
     </div>
   </div>
   <div class="td-cols">
-    <div class="panel"><div class="panel-h"><h2>🚚 곧 납품할 주문</h2><span class="period-tag">납품일 빠른 순 · 상위 10건</span></div>
-      ${soon.length?`<div class="tbl-wrap"><table><thead><tr><th>납품일</th><th>거래처</th><th>주문번호</th><th class="num">금액</th></tr></thead><tbody>${soon.map(o=>`<tr class="click" data-open="${o.id}"><td class="small ${wdLate(o)?'td-late':''}">${esc(o.due_date||o.due_period||'미정')}</td><td>${esc(o.customer_name||'')}${o.dept?` <span class="muted small">${esc(o.dept)}</span>`:''}</td><td class="small muted">${esc(o.doc_no||'')}</td><td class="num">${won(o.total)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small muted">배송 대기 중인 주문이 없어요.</p>'}
+    <div class="panel"><div class="panel-h"><h2>🚚 곧 배송할 주문</h2><span class="period-tag">우리배송 · 납품일 빠른 순 · 상위 10건</span></div>
+      ${soon.length?`<div class="tbl-wrap"><table><thead><tr><th>납품일</th><th>거래처</th><th>주문번호</th><th class="num">금액</th></tr></thead><tbody>${soon.map(o=>`<tr class="click" data-open="${o.id}"><td class="small ${wdLate(o)?'td-late':''}">${esc(o.due_date||o.due_period||'미정')}</td><td>${esc(o.customer_name||'')}${o.dept?` <span class="muted small">${esc(o.dept)}</span>`:''}</td><td class="small muted">${esc(o.doc_no||'')}</td><td class="num">${won(o.total)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small muted">우리배송으로 분류된 주문이 없어요. 주문 분류에서 나눠 주세요.</p>'}
     </div>
     <div class="panel"><div class="panel-h"><h2>✅ 최근 납품 완료</h2><span class="period-tag">판매현황과 맞춘 건</span></div>
       ${done.length?`<div class="tbl-wrap"><table><thead><tr><th>판매일</th><th>거래처</th><th class="num">금액</th></tr></thead><tbody>${done.slice(0,10).map(o=>`<tr><td class="small">${esc(o.sold_date||'')}</td><td>${esc(o.customer_name||'')}</td><td class="num">${won(o.total)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small muted">아직 판매현황과 맞춰진 주문이 없어요.</p>'}
@@ -11071,6 +11175,7 @@ async function renderLogiDash(){
   <div class="panel"><div class="panel-h"><h2>🛠️ 앞으로 만들 물류 업무</h2><span class="period-tag">눌러서 설명 보기</span></div>
     <div class="td-phs">${TD_PH('g-logi','ship','📦','납품 처리','받은 주문에서 우리가 직접 납품할 건 처리')}${TD_PH('g-logi','direct','🏭','직납 요청','생산시설 직접 납품 요청·진행 확인')}${TD_PH('g-logi','stock','🗃️','재고관리','품목별 재고·입고 예정·재고조사')}</div></div>`;
   el.querySelector('#tdGoMap').onclick = ()=> grpGo('g-logi','wmap');
+  el.querySelector('#tdGoSort').onclick = ()=> grpGo('g-logi','sort');
   el.querySelectorAll('tr[data-open]').forEach(tr=> tr.onclick = ()=> grpGo('g-logi','wmap'));
   tdBindPh(el);
 }
@@ -11092,10 +11197,16 @@ async function renderStratDash(){
   const ym = new Date().toISOString().slice(0,7);
   const newThis = list.filter(c=>String(c.first_date||'').slice(0,7)===ym);
   el.innerHTML = '<div class="panel"><p class="small muted">불러오는 중…</p></div>';
-  let acts = [];
-  try{ const r = await sb.from('activities').select('id,kind,created_at').gte('created_at', ym+'-01T00:00:00'); acts = r.data||[]; }catch(e){}
+  let extras = {acts:[]}, SP = null;
+  try{
+    await loadAsOf();
+    const now = new Date(), nowYM2 = now.toISOString().slice(0,7);
+    const ex = summaryExtras;
+    extras = (ex && ex.key===nowYM2+'-01' && Date.now()-ex.t < 30000) ? ex : await fetchSummaryExtras();
+    SP = salesPanelsBuild(nowYM2, now.getDate(), extras.acts||[]);
+  }catch(e){ console.warn('strat dash', e); }
+  const acts = extras.acts||[];
   const actBy = {call:0,visit:0,sms:0}; acts.forEach(a=>{ if(a.kind in actBy) actBy[a.kind]++; });
-  const top = list.filter(c=>['이탈의심','주의'].includes(c.status)).sort((a,b)=>(Number(b.total_amount)||0)-(Number(a.total_amount)||0)).slice(0,8);
   const ents = Object.entries(byStatus).sort((a,b)=>{ const ia=STATUS_ORDER.indexOf(a[0]), ib=STATUS_ORDER.indexOf(b[0]); return (ia<0?999:ia)-(ib<0?999:ib); });
   const tot = ents.reduce((s,e)=>s+e[1],0)||1;
   el.innerHTML = `
@@ -11111,18 +11222,17 @@ async function renderStratDash(){
       <div class="td-t"><b>${num(acts.length)}</b><span>이번달 영업활동<small>전화 ${actBy.call} · 방문 ${actBy.visit} · 문자 ${actBy.sms}</small></span></div>
     </div>
   </div>
+  ${SP?SP.html:''}
   <div class="panel"><div class="panel-h"><h2>🧭 거래처 상태 분포</h2><span class="period-tag">전체 ${num(list.length)}곳</span></div>
     <div class="stbar">${ents.map(([k,v])=>`<i data-sc="${esc(k)}" style="width:${(v/tot*100).toFixed(2)}%" title="${esc(k)} ${v}곳"></i>`).join('')}</div>
     <div class="stcards">${ents.map(([k,v])=>`<button class="stc" type="button" data-sc="${esc(k)}" data-goto-st="${esc(k)}"><span class="stc-k">${statusPill(k)}</span><span class="stc-v">${v}<small>곳</small></span><span class="stc-p">전체의 ${(v/tot*100).toFixed(1)}%</span></button>`).join('')}</div>
-  </div>
-  <div class="panel"><div class="panel-h"><h2>📉 놓치면 아쉬운 거래처</h2><span class="period-tag">이탈의심·주의 중 누적 매출 큰 순</span></div>
-    ${top.length?`<div class="tbl-wrap"><table><thead><tr><th>거래처</th><th>상태</th><th class="num">마지막 판매</th><th class="num">누적 매출</th></tr></thead><tbody>${top.map(c=>`<tr class="click" data-goto-cust="${c.customer_id}"><td>${esc(c.name)}</td><td>${statusPill(c.status)}</td><td class="num small">${isNaN(Number(c.days_since_last_order))?'-':num(c.days_since_last_order)+'일 전'}</td><td class="num">${won(c.total_amount)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small muted">해당 거래처가 없어요.</p>'}
   </div>
   <div class="panel"><div class="panel-h"><h2>🛠️ 앞으로 만들 영업 업무</h2><span class="period-tag">눌러서 설명 보기</span></div>
     <div class="td-phs">${TD_PH('g-strat','newcust','🌱','신규거래처 발굴','매출 데이터로 신규 타깃 선정·영업 기록')}${TD_PH('g-strat','channel','🧭','판로 확대','새 판로 후보와 진행 현황')}</div></div>`;
   el.querySelector('#tsGoCore').onclick = ()=> grpGo('g-strat','coretarget');
   el.querySelectorAll('[data-goto-st]').forEach(b=> b.onclick = ()=> gotoCustomersByStatus(b.dataset.gotoSt));
   el.querySelectorAll('[data-goto-cust]').forEach(tr=> tr.onclick = ()=> openDrawer(Number(tr.dataset.gotoCust)));
+  if(SP) SP.bind(el);
   tdBindPh(el);
 }
 
@@ -11134,7 +11244,6 @@ const GRP_DEFS = {
     {id:'dash',t:'📊 영업관리 대시보드', tab:'summary'},
     {id:'inq', t:'📨 문의/견적',   tab:'order', wo:'inq'},
     {id:'ord', t:'📋 주문',        tab:'order', wo:'orders'},
-    {id:'stmt',t:'🧾 거래명세서',  tab:'delivery', dlv:'stmt'},
     {id:'pay', t:'💰 입금·미수금', tab:'order', wo:'pay', admin:true},
     {id:'txn', t:'🏦 입출금 내역', tab:'order', wo:'txn', admin:true},
     {id:'inv', t:'🧾 계산서',      tab:'order', wo:'invoice', admin:true},
@@ -11145,6 +11254,7 @@ const GRP_DEFS = {
     {id:'rev', t:'📊 총매출 정리', ph:true, d:'입금이 확인된 주문을 월별·거래처별로 모아서 총매출을 정리하는 곳이에요.', need:['입금·미수금과 계산서 데이터 연결','월별·거래처별 합계','대시보드 매출과 맞춰보기']} ]},
   'g-logi': { label:'물류관리', items:[
     {id:'dash',  t:'📊 물류관리 대시보드', tab:'ldash'},
+    {id:'sort',  t:'🗂️ 주문 분류',      tab:'wsort'},
     {id:'wmap',  t:'🗺️ 배송지도',      tab:'delivery', dlv:'wmap'},
     {id:'mine',  t:'✍️ 내 배송·사인', tab:'delivery', dlv:'map'},
     {id:'music', t:'🎵 음악·라디오',  tab:'delivery', dlv:'music'},
@@ -11189,10 +11299,10 @@ function grpOfTab(t){
   if(t==='ph' && GRP.ph) return GRP.ph;
   if(t==='report') return {g:'g-mgmt', id:'report'};
   if(t==='ldash') return {g:'g-logi', id:'dash'};
+  if(t==='wsort') return {g:'g-logi', id:'sort'};
   if(t==='sdash') return {g:'g-strat', id:'dash'};
   if(t==='order') return {g:'g-sales', id: GRP_WO_ID[WO.sub] || 'ord'};
   if(t==='delivery' || t==='stmt'){
-    if(dlvSub==='stmt') return {g:'g-sales', id:'stmt'};
     return {g:'g-logi', id: dlvSub==='map' ? 'mine' : dlvSub==='music' ? 'music' : 'wmap'};
   }
   if(t==='sales') return {g:'g-strat', id: GRP_SALES_SUBS.includes(currentSalesSub) ? currentSalesSub : 'coretarget'};
