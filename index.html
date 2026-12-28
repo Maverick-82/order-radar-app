@@ -2519,6 +2519,20 @@ html[data-theme="dark"] .ws-bulk{background:#232736}html[data-theme="dark"] .ws-
 html[data-theme="dark"] .wf-bar{background:#1c1f2c;border-color:#333848}html[data-theme="dark"] .wf-st{background:#232736;border-color:#333848}
 .wo-st.sold{background:#e8eefc;color:#2750c4}
 
+/* ===== v4.38 새로고침 ===== */
+html,body{overscroll-behavior-y:contain}
+.rfbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:40px;min-width:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line,#e3e5ea);background:var(--surface,#fff);color:var(--ink,#1a1d2e);font-weight:700;justify-content:center;margin-right:8px}
+.rfbtn:hover{border-color:#1a1d2e}
+.rfbtn:focus-visible{outline:2px solid var(--accent,#e5171f);outline-offset:2px}
+.rfbtn .rfi{font-size:19px;line-height:1;display:inline-block}
+.rfbtn .rft{font-size:11.5px;font-weight:600;color:#7b8190}.rfbtn .rft:empty{display:none}
+.rfbtn.spin .rfi{animation:rfspin .8s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.rfbtn .rft{display:none}.rfbtn{padding:0;width:40px;margin-right:6px}}
+#ptr{position:fixed;left:50%;top:0;z-index:9999;width:42px;height:42px;border-radius:50%;background:#1a1d2e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:background .15s}
+#ptr.go{background:#e5171f}
+html[data-theme="dark"] .rfbtn{background:#1c1f2c;border-color:#333848;color:#e6e8ef}
+
 </style>
 </head>
 <body>
@@ -2591,10 +2605,11 @@ html[data-theme="dark"] .wf-bar{background:#1c1f2c;border-color:#333848}html[dat
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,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" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.37</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.38</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
+      <button class="rfbtn" id="rfbtn" type="button" title="새로고침 — 최신 데이터 다시 불러오기" aria-label="새로고침"><span class="rfi">↻</span><span class="rft" id="rfTime"></span></button>
       <button class="uchip" id="uchip" type="button" aria-haspopup="true" aria-expanded="false"><span class="av" id="uav">·</span><span class="un"><b id="uname"></b><i id="urole"></i></span></button>
       <div class="gearwrap">
         <button class="gear" id="btn-gear" type="button" aria-label="설정 · 관리 메뉴" aria-haspopup="true" aria-expanded="false" title="설정 · 관리"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg><span class="gdot hide" id="gdot"></span></button>
@@ -2602,7 +2617,7 @@ html[data-theme="dark"] .wf-bar{background:#1c1f2c;border-color:#333848}html[dat
           <div class="gm-head"><span class="av lg" id="gav">·</span><div><b id="gname"></b><small id="grole"></small></div></div>
           <button class="gm-it" id="gm-admin" role="menuitem" hidden><span class="gi">🛠️</span><span class="gt">가입자 관리 · 권한<small>승인 대기와 메뉴 권한</small></span><span class="gb hide" id="gm-badge"></span></button>
           <button class="gm-it" id="gm-theme" role="menuitem"><span class="gi">🌓</span><span class="gt">화면 테마<small id="gm-theme-s">자동</small></span></button>
-          <button class="gm-it" id="gm-refresh" role="menuitem"><span class="gi">↻</span><span class="gt">새로고침</span></button>
+          <button class="gm-it" id="gm-refresh" role="menuitem"><span class="gi">↻</span><span class="gt">앱 완전 새로고침<small>새 버전 적용 · 화면 전체 다시 열기</small></span></button>
           <button class="gm-it" id="gm-pw" role="menuitem"><span class="gi">🔑</span><span class="gt">비밀번호 변경</span></button>
           <div class="gm-sep"></div>
           <button class="gm-it danger" id="gm-logout" role="menuitem"><span class="gi">⏻</span><span class="gt">로그아웃</span></button>
@@ -11570,6 +11585,57 @@ function grpRenderPh(){
     <p class="muted small">${GRP_DEFS[cur.g].label} 팀 메뉴의 자리만 먼저 잡아둔 칸이에요. 아직 눌러도 기능은 없어요.</p>
   </div>`;
 }
+
+// ===== v4.38 새로고침: 상단 버튼 + 화면 쓸어내려 새로고침 =====
+// 화면 전체를 다시 여는 게 아니라, 지금 보던 화면의 데이터만 최신으로 다시 불러와요.
+const APP_RF = { busy:false, t:0 };
+const APP_RF_LEGACY = ['summary','sales','customers','products','cityhall','report','sdash'];
+function appRfStamp(){
+  const d = new Date(), t = String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); APP_RF.t = Date.now();
+  const el = document.getElementById('rfTime'); if(el) el.textContent = t; const b = document.getElementById('rfbtn'); if(b) b.title = `새로고침 — 마지막 갱신 ${t}`;
+}
+async function appRefresh(){
+  if(APP_RF.busy || !ME) return;
+  if(currentTab==='order' && WO.ed && WO.ed.dirty){ toast('저장 안 한 주문이 있어서 새로고침을 건너뛰었어요'); return; }
+  APP_RF.busy = true; const b = document.getElementById('rfbtn'); if(b) b.classList.add('spin');
+  try{
+    try{ await woSyncOrders(true); }catch(e){}
+    WO.orders = null; WO.pay = null; WO.inv = null; WSD.loaded = false; woFlowCache.t = 0;
+    if(APP_RF_LEGACY.includes(currentTab)){
+      summaryMonths = null; itemTotalsCache = null; custYearTotals = null; summaryExtras = null;
+      try{ await loadCustomers(true); }catch(e){ console.warn('refresh customers', e); }
+    }
+    renderTab();
+    appRfStamp(); toast('새로고침 했어요');
+  }catch(e){ toast('새로고침 실패: '+(e&&e.message||e)); }
+  finally{ APP_RF.busy = false; if(b) b.classList.remove('spin'); }
+}
+function appRfInit(){
+  const b = document.getElementById('rfbtn'); if(b && !b.dataset.b){ b.dataset.b = '1'; b.onclick = ()=>appRefresh(); }
+  if(window.__ptrBound) return; window.__ptrBound = true;
+  const ind = document.createElement('div'); ind.id = 'ptr'; ind.innerHTML = '<span>↻</span>'; document.body.appendChild(ind);
+  let y0 = null, x0 = 0, dy = 0, on = false;
+  const TH = 78, BLOCK = '#wd-map,.dlv-mapbox,.wo-modal,.modal,.drawer,[role="dialog"],canvas,input,textarea,select,.sigpad,.kakao,.gmenu,#auth';
+  const canPull = t=>{
+    if(!t || !t.closest) return false; if(t.closest(BLOCK)) return false;
+    const app = document.getElementById('app'); if(!app || app.classList.contains('hide')) return false;
+    for(let el=t; el && el!==document.body; el=el.parentElement){ if(el.scrollTop>0) return false; }
+    return window.scrollY<=0;
+  };
+  const reset = ()=>{ ind.style.transform = 'translate(-50%,-60px)'; ind.classList.remove('on','go'); y0 = null; dy = 0; on = false; };
+  reset();
+  document.addEventListener('touchstart', e=>{ if(e.touches.length!==1 || APP_RF.busy){ y0 = null; return; } if(!canPull(e.target)){ y0 = null; return; } y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; dy = 0; on = false; }, {passive:true});
+  document.addEventListener('touchmove', e=>{
+    if(y0==null) return; const t = e.touches[0]; const ddy = t.clientY - y0, ddx = Math.abs(t.clientX - x0);
+    if(!on){ if(ddy>10 && ddy>ddx*1.5 && window.scrollY<=0) on = true; else if(ddy<-6 || ddx>ddy) { if(ddy<-6) y0 = null; return; } else return; }
+    dy = Math.max(0, ddy); const p = Math.min(dy/TH,1.4);
+    ind.classList.add('on'); ind.classList.toggle('go', dy>=TH);
+    ind.style.transform = `translate(-50%,${Math.min(dy*0.55,70)-40}px) rotate(${Math.round(dy*4)}deg)`; ind.style.opacity = String(Math.min(1,p+0.15));
+  }, {passive:true});
+  const end = ()=>{ if(y0==null) return; const go = on && dy>=TH; reset(); if(go) appRefresh(); };
+  document.addEventListener('touchend', end, {passive:true}); document.addEventListener('touchcancel', ()=>reset(), {passive:true});
+}
+try{ appRfInit(); }catch(e){}
 
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script>
