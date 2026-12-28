@@ -2491,6 +2491,16 @@ html[data-theme="dark"] .grp-sub button[aria-selected="true"]{background:var(--a
 @media(max-width:760px){.ws-row{grid-template-columns:auto minmax(0,1fr)}.ws-act{grid-column:1/-1;justify-content:flex-start}.ws-ty{flex:1}}
 html[data-theme="dark"] .ws-bulk{background:#232736}html[data-theme="dark"] .ws-row{background:#1c1f2c;border-color:#333848}
 
+/* ===== v4.35 판매완료 ===== */
+.wsd-flow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;margin:2px 0 12px;color:#7b8190}
+.wsd-flow .on{font-weight:700;color:#1a1d2e}
+.wsd-go{all:unset;cursor:pointer;padding:4px 10px;border-radius:14px;background:#1a1d2e;color:#fff;font-weight:700;font-size:12.5px}
+.wsd-go:hover{background:#e5171f}
+.wsd-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.wsd-kv{margin-bottom:12px}
+.wo-st.inv{background:#eef0f4;color:#555}.wo-st.inv.done{background:#e6f5ec;color:#117a3e}
+.wo-st.pay.done{background:#e6f5ec;color:#117a3e}
+
 </style>
 </head>
 <body>
@@ -2563,7 +2573,7 @@ html[data-theme="dark"] .ws-bulk{background:#232736}html[data-theme="dark"] .ws-
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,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" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.34</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.35</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
@@ -2603,6 +2613,7 @@ html[data-theme="dark"] .ws-bulk{background:#232736}html[data-theme="dark"] .ws-
 <section class="view hide" id="view-ldash"></section>
 <section class="view hide" id="view-sdash"></section>
 <section class="view hide" id="view-wsort"></section>
+<section class="view hide" id="view-wsold"></section>
 <section class="view hide" id="view-delivery"></section>
 <section class="view hide" id="view-stmt"></section>
 <section class="view hide" id="view-recon"></section>
@@ -2785,7 +2796,7 @@ let CUSTS = []; // customer_stats rows, loaded once per session
 let custById = new Map();
 let currentTab = 'summary';
 let currentSalesSub = 'coretarget';
-const VIEW_IDS = ['summary','customers','delivery','sales','products','cityhall','report','dailyreport','order','ph','ldash','sdash','wsort','stmt','recon','admin'];
+const VIEW_IDS = ['summary','customers','delivery','sales','products','cityhall','report','dailyreport','order','ph','ldash','sdash','wsort','wsold','stmt','recon','admin'];
 // Supabase는 한 번에 1000줄까지만 주므로, 판매 줄이 많은 거래처는 나눠서 끝까지 가져옴
 async function sbAll(build){
   const all=[]; for(let from=0;;from+=1000){ const {data,error}=await build().range(from,from+999); if(error) return {data:all,error}; all.push(...(data||[])); if(!data||data.length<1000) break; }
@@ -2795,7 +2806,7 @@ const ALL_TABS = [['summary','Dashboard'],['cityhall','시청'],['delivery','배
 const ID_DOMAIN = 'example.com'; // 아이디(able1 등)로 가입·로그인할 때 내부적으로 붙이는 주소 (실제 메일은 안 감)
 function loginEmail(v){ v = String(v||'').trim(); return v.includes('@') ? v : v.toLowerCase()+'@'+ID_DOMAIN; }
 function loginIdOnly(v){ v = String(v||'').trim(); return v.includes('@') ? v : v.toLowerCase(); }
-function canTab(t){ if(!ME) return false; if(t==='ph') return true; if(t==='ldash' || t==='wsort') return canTab('delivery'); if(t==='sdash') return canTab('sales'); if(t==='stmt') return canTab('delivery'); /* 거래명세서는 배송 화면 안에 있음 */ if(t==='admin') return ME.role==='admin'; if(t==='order') return ME.role==='admin' || (Array.isArray(ME.tabs) && ME.tabs.includes('order')); if(ME.role==='admin') return true; if(t==='dailyreport' && ME.team) return true; /* 소속 팀이 지정된 사람은 업무보고 화면은 항상 볼 수 있음 */ return !Array.isArray(ME.tabs) || ME.tabs.includes(t); }
+function canTab(t){ if(!ME) return false; if(t==='ph') return true; if(t==='wsold') return canTab('order'); if(t==='ldash' || t==='wsort') return canTab('delivery'); if(t==='sdash') return canTab('sales'); if(t==='stmt') return canTab('delivery'); /* 거래명세서는 배송 화면 안에 있음 */ if(t==='admin') return ME.role==='admin'; if(t==='order') return ME.role==='admin' || (Array.isArray(ME.tabs) && ME.tabs.includes('order')); if(ME.role==='admin') return true; if(t==='dailyreport' && ME.team) return true; /* 소속 팀이 지정된 사람은 업무보고 화면은 항상 볼 수 있음 */ return !Array.isArray(ME.tabs) || ME.tabs.includes(t); }
 
 // ---------------- Auth ----------------
 const authBoxes = ['loginBox','signupBox','forgotBox','resetBox','pendingBox'];
@@ -3150,6 +3161,7 @@ function renderTab(){
   else if(currentTab==='ph') grpRenderPh();
   else if(currentTab==='ldash') renderLogiDash();
   else if(currentTab==='wsort') renderWoSort();
+  else if(currentTab==='wsold') renderWoSold();
   else if(currentTab==='sdash') renderStratDash();
   else if(currentTab==='stmt') renderStmtView();
   else if(currentTab==='admin') renderAdminView();
@@ -10878,7 +10890,11 @@ function wdAddr(o, cust){
 async function woSyncSold(silent){
   try{
     const pq=await sb.from('wo_orders').select('id,doc_no,doc_date,customer_id,total').eq('status','주문').not('customer_id','is',null).limit(2000);
-    const pend=pq.data||[]; if(!pend.length) return {done:0};
+    let pend=pq.data||[];
+    // 이미 납품·청구·입금 처리된 주문 중 판매현황과 아직 안 이어진 것도 같이 찾아서 '판매완료'로 표시만 해요 (상태는 그대로)
+    const bq=await sb.from('wo_orders').select('id,doc_no,doc_date,customer_id,total').in('status',['납품','청구','입금완료']).is('sold_date',null).not('customer_id','is',null).limit(2000);
+    const backIds=new Set((bq.data||[]).map(o=>o.id)); pend=pend.concat(bq.data||[]);
+    if(!pend.length) return {done:0};
     const cids=[...new Set(pend.map(o=>o.customer_id))], leg=new Map();
     for(let i=0;i<cids.length;i+=100){ const r=await sb.from('wo_customers').select('id,legacy_customer_id').in('id',cids.slice(i,i+100)); (r.data||[]).forEach(c=>{ if(c.legacy_customer_id) leg.set(c.id,c.legacy_customer_id); }); }
     const lids=[...new Set([...leg.values()])]; if(!lids.length) return {done:0};
@@ -10894,6 +10910,7 @@ async function woSyncSold(silent){
         if(d.length<1000) break; }
     }
     const used=new Set(); let done=0; const picked=new Map();
+    try{ const ps=await sb.from('wo_orders').select('sold_date,sold_no').not('sold_date','is',null).gte('sold_date',minD).limit(5000); (ps.data||[]).forEach(x=>used.add(x.sold_date+'|'+x.sold_no)); }catch(e){}
     pend.sort((a,b)=> a.doc_date<b.doc_date?-1:a.doc_date>b.doc_date?1:a.id-b.id);
     for(const o of pend){
       const m=sales.get(leg.get(o.customer_id)); if(!m) continue;
@@ -10909,13 +10926,16 @@ async function woSyncSold(silent){
     }
     // 2차: 정확히 안 맞아도 같은 거래처의 판매가 주문일 이후에 있으면 그 판매로 잡아요 (판매 1건당 주문 1건)
     for(const o of pend){
-      if(picked.has(o.id)) continue; const m=sales.get(leg.get(o.customer_id)); if(!m) continue;
+      if(picked.has(o.id) || backIds.has(o.id)) continue; const m=sales.get(leg.get(o.customer_id)); if(!m) continue;
       const hit=[...m.values()].filter(g=>g.date>=o.doc_date && !used.has(g.date+'|'+g.no)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.no-b.no)[0];
       if(hit){ used.add(hit.date+'|'+hit.no); picked.set(o.id,{hit,how:'같은 거래처 판매'}); }
     }
     for(const o of pend){
       const pk=picked.get(o.id); if(!pk) continue; const hit=pk.hit;
-      const u=await sb.from('wo_orders').update({status:'납품',delivered_at:hit.date+'T12:00:00+09:00',sold_date:hit.date,sold_no:hit.no,sold_at:new Date().toISOString(),sold_snapshot:{match:pk.how,sale_date:hit.date,sale_no:hit.no,amount:Math.round(hit.amt),lines:hit.rows}}).eq('id',o.id).eq('status','주문');
+      const snap={match:pk.how,sale_date:hit.date,sale_no:hit.no,amount:Math.round(hit.amt),lines:hit.rows};
+      const u = backIds.has(o.id)
+        ? await sb.from('wo_orders').update({sold_date:hit.date,sold_no:hit.no,sold_at:new Date().toISOString(),sold_snapshot:snap}).eq('id',o.id).is('sold_date',null)
+        : await sb.from('wo_orders').update({status:'납품',delivered_at:hit.date+'T12:00:00+09:00',sold_date:hit.date,sold_no:hit.no,sold_at:new Date().toISOString(),sold_snapshot:snap}).eq('id',o.id).eq('status','주문');
       if(!u.error) done++;
     }
     if(done){ WO.orders=null; if(!silent) toast(`판매 업로드와 맞는 주문 ${done}건을 배송완료로 처리했어요`); }
@@ -11099,7 +11119,7 @@ function wsDraw(){
   const chip = (k,l)=>`<button class="chip" type="button" data-wf="${k}" aria-pressed="${WS.f===k}">${l}</button>`;
   el.innerHTML = `<div class="panel">
     <div class="panel-h"><h2>🗂️ 주문 분류</h2><span class="period-tag">영업관리에서 받은 주문을 나눠요</span></div>
-    <p class="small muted" style="margin:0 0 10px">주문마다 <b>🚚 우리배송</b>(우리가 직접 배송)인지 <b>🏭 시설직납</b>(생산시설이 직접 납품)인지 골라 주세요. 우리배송으로 나누면 <b>배송지도에 점으로 찍혀요.</b> 판매 업로드로 납품이 확인된 주문은 자동으로 빠져요.</p>
+    <p class="small muted" style="margin:0 0 10px">주문마다 <b>🚚 우리배송</b>(우리가 직접 배송)인지 <b>🏭 시설직납</b>(생산시설이 직접 납품)인지 골라 주세요. 우리배송으로 나누면 <b>배송지도에 점으로 찍혀요.</b> 판매현황에 올라온 주문은 <b>판매완료</b>로 넘어가서 여기서 빠져요${WS.synced?` <b>(방금 ${WS.synced}건이 판매완료로 넘어갔어요)</b>`:''}.</p>
     <div class="ws-chips">${chip('new',`분류 안 됨 ${n0}`)}${chip('our',`🚚 우리배송 ${n1}`)}${chip('fac',`🏭 시설직납 ${n2}`)}${chip('all',`전체 ${R.length}`)}
       <input class="pf-in" id="ws-q" placeholder="거래처 · 주소 · 주문번호 검색" value="${esc(WS.q)}" style="max-width:260px"></div>
     <div class="ws-bulk"><label class="ws-all"><input type="checkbox" id="ws-all" ${allOn?'checked':''}> 보이는 주문 전체 선택</label>
@@ -11132,9 +11152,102 @@ function wsDraw(){
 async function renderWoSort(){
   const el = document.getElementById('view-wsort'); if(!el) return;
   el.innerHTML = '<div class="panel"><p class="small muted">불러오는 중…</p></div>';
+  let sync=null; try{ sync = await woSyncSold(true); }catch(e){}
+  WS.synced = sync && sync.done || 0;
   try{ await wsLoad(); }catch(e){ el.innerHTML = `<div class="panel err">불러오기 실패: ${esc(woMsg(e))}</div>`; return; }
   if(WS.f==='new' && !WS.rows.some(o=>!o.ship_type) && WS.rows.length) WS.f = 'all';
   wsDraw();
+}
+
+// ===== v4.35 영업관리: 판매완료 =====
+// 주문을 받고 판매현황(판매 업로드)에 올라온 주문 = 판매완료. 여기서 입금 확인(입출금)과 계산서 확인으로 넘겨요.
+const WSD = { rows:[], inv:new Map(), f:'need', q:'', sel:new Set(), loaded:false };
+const WSD_INV_ORDER = {발행완료:4, 발행요청:3, 발행대기:2};
+async function wsdLoad(){
+  try{ await woSyncSold(true); }catch(e){}
+  const q = await sb.from('wo_orders').select('*').not('sold_date','is',null).neq('status','취소').order('sold_date',{ascending:false}).order('id',{ascending:false}).limit(800);
+  if(q.error) throw q.error;
+  WSD.rows = q.data||[];
+  // 판매 전: 납품까지 했지만 판매현황에 아직 안 올라온 주문
+  const w = await sb.from('wo_orders').select('id,doc_no,doc_date,customer_name,dept,total,status,delivered_at').in('status',['납품','청구','입금완료']).is('sold_date',null).order('doc_date',{ascending:false}).limit(500);
+  WSD.wait = w.data||[];
+  const ids = WSD.rows.map(o=>o.id); WSD.inv = new Map();
+  for(let i=0;i<ids.length;i+=100){
+    const r = await sb.from('wo_invoice_orders').select('order_id, wo_invoices(id,status)').in('order_id',ids.slice(i,i+100));
+    (r.data||[]).forEach(x=>{ const st = x.wo_invoices && x.wo_invoices.status; if(!st || st==='취소') return; const cur = WSD.inv.get(x.order_id); if(!cur || (WSD_INV_ORDER[st]||0) > (WSD_INV_ORDER[cur]||0)) WSD.inv.set(x.order_id, st); });
+  }
+  const alive = new Set(ids); WSD.sel.forEach(id=>{ if(!alive.has(id)) WSD.sel.delete(id); });
+  WSD.loaded = true;
+}
+// 입금 상태 / 계산서 상태 (판매완료 주문 기준)
+const wsdPay = o => o.status==='입금완료' || woBal(o)<=0 ? 'done' : ((Number(o.paid_total)||0)>0 ? 'part' : 'none');
+const wsdInv = o => WSD.inv.get(o.id) || (o.status==='청구'||o.status==='입금완료' ? '발행완료' : '미발행');
+function wsdFiltered(){
+  const q = woNorm(WSD.q);
+  return WSD.rows.filter(o=>{
+    const p = wsdPay(o), iv = wsdInv(o);
+    if(WSD.f==='need' && !(p!=='done' || iv==='미발행' || iv==='발행대기' || iv==='발행요청')) return false;
+    if(WSD.f==='pay' && p==='done') return false;
+    if(WSD.f==='inv' && !(iv==='미발행')) return false;
+    if(WSD.f==='done' && !(p==='done' && iv==='발행완료')) return false;
+    if(q && !woNorm([o.doc_no,o.customer_name,o.dept,o.sold_no].join(' ')).includes(q)) return false;
+    return true; });
+}
+const wsdPayTag = o => { const p = wsdPay(o); return p==='done' ? '<span class="wo-st pay done">입금완료</span>' : p==='part' ? `<span class="wo-st pay part">일부입금 · 미수 ${woWon(woBal(o))}원</span>` : '<span class="wo-st pay">미입금</span>'; };
+const wsdInvTag = o => { const v = wsdInv(o); return `<span class="wo-st ${v==='발행완료'?'inv done':'inv'}">${v==='미발행'?'계산서 미발행':'계산서 '+v}</span>`; };
+function wsdDraw(){
+  const el = document.getElementById('view-wsold'); if(!el) return;
+  const R = WSD.rows;
+  const nPay = R.filter(o=>wsdPay(o)!=='done'), nInv = R.filter(o=>wsdInv(o)==='미발행'), nDone = R.filter(o=>wsdPay(o)==='done' && wsdInv(o)==='발행완료');
+  const sum = (a,f)=>a.reduce((s,o)=>s+(f?f(o):Number(o.total)||0),0);
+  const P = wsdFiltered(), isAdm = woIsAdmin();
+  const chip = (k,l)=>`<button class="chip" type="button" data-wf="${k}" aria-pressed="${WSD.f===k}">${l}</button>`;
+  const canMake = P.filter(o=>WSD.sel.has(o.id) && o.status==='납품' && wsdInv(o)==='미발행');
+  el.innerHTML = `
+  <div class="wo-kv wsd-kv">
+    <div><div class="k">판매완료 (판매현황 반영)</div><div class="v">${num(R.length)}건</div><div class="small muted">${woWon(sum(R))}원</div></div>
+    <div><div class="k">입금 확인 필요</div><div class="v ${nPay.length?'bad':'good'}">${num(nPay.length)}건</div><div class="small muted">미수 ${woWon(sum(nPay,woBal))}원</div></div>
+    <div><div class="k">계산서 미발행</div><div class="v ${nInv.length?'bad':'good'}">${num(nInv.length)}건</div><div class="small muted">${woWon(sum(nInv))}원</div></div>
+    <div><div class="k">모두 끝난 주문</div><div class="v good">${num(nDone.length)}건</div><div class="small muted">입금·계산서 완료</div></div></div>
+  <div class="wo-card">
+    <h2>✅ 판매완료 주문 <small>판매 업로드로 판매가 확인된 주문 · 여기서 입금·계산서로 넘겨요</small></h2>
+    <div class="wsd-flow"><span class="on">주문 받음</span> → <span class="on">배송</span> → <span class="on">판매완료</span> → <button type="button" class="wsd-go" data-go="txn">💰 입출금 확인</button> → <button type="button" class="wsd-go" data-go="inv">🧾 계산서 확인</button></div>
+    <div class="ws-chips">${chip('need',`처리 필요 ${num(R.filter(o=>wsdPay(o)!=='done'||wsdInv(o)!=='발행완료').length)}`)}${chip('pay',`입금 확인 ${nPay.length}`)}${chip('inv',`계산서 미발행 ${nInv.length}`)}${chip('done',`모두 끝남 ${nDone.length}`)}${chip('all',`전체 ${R.length}`)}${chip('wait',`⏳ 판매 입력 대기 ${(WSD.wait||[]).length}`)}
+      <input class="pf-in" id="wsd-q" placeholder="거래처 · 주문번호 · 판매번호 검색" value="${esc(WSD.q)}" style="max-width:260px"></div>
+    ${WSD.f==='wait' ? wsdWaitHtml() : `
+    ${isAdm?`<div class="ws-bulk"><label class="ws-all"><input type="checkbox" id="wsd-all"> 보이는 주문 전체 선택</label>
+      <span class="small muted">${WSD.sel.size?`${WSD.sel.size}건 선택`:'계산서를 안 만든 주문을 체크하면 한 번에 발행대기로 보낼 수 있어요'}</span>
+      <button class="btn" type="button" id="wsd-make" ${canMake.length?'':'disabled'}>🧾 계산서 발행대기로 보내기 (${canMake.length})</button></div>`:''}
+    ${P.length ? `<div class="ws-list">${P.slice(0,300).map(o=>`<div class="ws-row wsd-row${WSD.sel.has(o.id)?' on':''}" data-id="${o.id}">
+      <label class="ws-ck">${isAdm?`<input type="checkbox" data-ck="${o.id}" ${WSD.sel.has(o.id)?'checked':''}>`:''}</label>
+      <div class="ws-bd"><div class="ws-nm">${esc(o.customer_name)}${o.dept?` <span class="muted">· ${esc(o.dept)}</span>`:''} <span class="small muted">${esc(o.doc_no)}</span></div>
+        <div class="small muted">판매 ${esc(woMd(o.sold_date))}${o.sold_no?'-'+esc(o.sold_no):''} · 주문 ${esc(woMd(o.doc_date))} · <b>${woWon(o.total)}원</b>${o.ship_type?` · ${o.ship_type==='우리배송'?'🚚':'🏭'} ${esc(o.ship_type)}`:''}</div>
+        <div class="wsd-tags">${wsdPayTag(o)}${wsdInvTag(o)}</div></div>
+      <div class="ws-act"><button class="btn" type="button" data-go="${wsdPay(o)==='done'?'txn':'pay'}" title="입금 확인">💰</button><button class="btn" type="button" data-go="inv" title="계산서">🧾</button><button class="btn" type="button" data-open="${o.id}" title="주문서 열기">📋</button></div></div>`).join('')}</div>${P.length>300?`<div class="small muted" style="padding:8px">앞 300건만 보여요 (전체 ${P.length}건)</div>`:''}`
+      : `<div class="dlv-empty" style="padding:22px 6px"><b>${WSD.f==='need'?'처리할 주문이 없어요 🎉':'조건에 맞는 주문이 없어요'}</b></div>`}`}
+  </div>`;
+  el.onclick = async e=>{
+    const wf = e.target.closest('[data-wf]'); if(wf){ WSD.f = wf.dataset.wf; return wsdDraw(); }
+    const go = e.target.closest('[data-go]'); if(go) return grpGo('g-sales', go.dataset.go);
+    const op = e.target.closest('[data-open]'); if(op) return wdOpenOrder(Number(op.dataset.open));
+    const ck = e.target.closest('[data-ck]'); if(ck){ const id = Number(ck.dataset.ck); if(ck.checked) WSD.sel.add(id); else WSD.sel.delete(id); return wsdDraw(); }
+    if(e.target.id==='wsd-all'){ if(e.target.checked) P.forEach(o=>WSD.sel.add(o.id)); else P.forEach(o=>WSD.sel.delete(o.id)); return wsdDraw(); }
+    if(e.target.id==='wsd-make' && !e.target.disabled){
+      if(!confirm(`${canMake.length}건을 계산서 발행대기로 보낼까요?\n같은 거래처는 한 장으로 묶여요.`)) return;
+      if(await woCreateInvoices(canMake,'group')){ WSD.sel.clear(); await renderWoSold(true); } }
+  };
+  const qi = el.querySelector('#wsd-q'); let tm;
+  if(qi) qi.oninput = ()=>{ WSD.q = qi.value; clearTimeout(tm); tm = setTimeout(()=>{ const pos = qi.selectionStart; wsdDraw(); const q2 = document.getElementById('wsd-q'); if(q2){ q2.focus(); try{ q2.setSelectionRange(pos,pos); }catch(e){} } },250); };
+}
+function wsdWaitHtml(){
+  const q = woNorm(WSD.q), W = (WSD.wait||[]).filter(o=>!q || woNorm([o.doc_no,o.customer_name,o.dept].join(' ')).includes(q));
+  return `<p class="small muted" style="margin:6px 0 10px">배송(납품)은 처리됐지만 판매현황에 아직 안 올라온 주문이에요. 판매 업로드가 되면 자동으로 판매완료로 넘어와요.</p>`
+    + (W.length ? `<div class="ws-list">${W.slice(0,200).map(o=>`<div class="ws-row" style="grid-template-columns:minmax(0,1fr) auto"><div class="ws-bd"><div class="ws-nm">${esc(o.customer_name)}${o.dept?` <span class="muted">· ${esc(o.dept)}</span>`:''} <span class="small muted">${esc(o.doc_no)}</span></div><div class="small muted">주문 ${esc(woMd(o.doc_date))} · ${woWon(o.total)}원 · ${esc(o.status)}</div></div><div class="ws-act"><button class="btn" type="button" data-open="${o.id}">📋</button></div></div>`).join('')}</div>` : '<div class="dlv-empty" style="padding:18px 6px"><b>판매 입력을 기다리는 주문이 없어요</b></div>');
+}
+async function renderWoSold(force){
+  const el = document.getElementById('view-wsold'); if(!el) return;
+  if(!WSD.loaded || force){ el.innerHTML = '<div class="panel"><p class="small muted">판매 업로드와 맞춰 보는 중…</p></div>'; try{ await wsdLoad(); }catch(e){ el.innerHTML = `<div class="panel err">불러오기 실패: ${esc(woMsg(e))}</div>`; return; } }
+  wsdDraw();
 }
 
 // ===== v4.33 팀별 대시보드: 물류관리 / 전략영업 =====
@@ -11146,6 +11259,7 @@ function tdBindPh(el){ el.querySelectorAll('.td-ph').forEach(b=> b.onclick = ()=
 async function renderLogiDash(){
   const el = document.getElementById('view-ldash'); if(!el) return;
   el.innerHTML = '<div class="panel"><p class="small muted">불러오는 중…</p></div>';
+  try{ await woSyncSold(true); }catch(e){}
   try{ await wdLoad(); }catch(e){ el.innerHTML = `<div class="panel">불러오기 실패: ${esc(e.message||e)}</div>`; return; }
   const t = woToday(), rows = WD.rows || [], all = WD.all || [], done = WD.done || [];
   const due = rows.filter(o=>o.due_date && o.due_date<=t), late = rows.filter(o=>wdLate(o));
@@ -11161,14 +11275,14 @@ async function renderLogiDash(){
       <div class="td-t ${WD.unc?'bad':''}"><b>${num(WD.unc||0)}</b><span>분류 안 된 주문</span></div>
       <div class="td-t"><b>${num(WD.fac||0)}</b><span>🏭 시설직납</span></div>
       <div class="td-t ${late.length?'bad':''}"><b>${num(late.length)}</b><span>우리배송 지연<small>납품 지정일 도래 ${num(due.length)}건</small></span></div>
-      <div class="td-t"><b>${num(done.length)}</b><span>최근 납품 완료</span></div>
+      <div class="td-t"><b>${num(done.length)}</b><span>최근 판매완료</span></div>
     </div>
   </div>
   <div class="td-cols">
     <div class="panel"><div class="panel-h"><h2>🚚 곧 배송할 주문</h2><span class="period-tag">우리배송 · 납품일 빠른 순 · 상위 10건</span></div>
       ${soon.length?`<div class="tbl-wrap"><table><thead><tr><th>납품일</th><th>거래처</th><th>주문번호</th><th class="num">금액</th></tr></thead><tbody>${soon.map(o=>`<tr class="click" data-open="${o.id}"><td class="small ${wdLate(o)?'td-late':''}">${esc(o.due_date||o.due_period||'미정')}</td><td>${esc(o.customer_name||'')}${o.dept?` <span class="muted small">${esc(o.dept)}</span>`:''}</td><td class="small muted">${esc(o.doc_no||'')}</td><td class="num">${won(o.total)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small muted">우리배송으로 분류된 주문이 없어요. 주문 분류에서 나눠 주세요.</p>'}
     </div>
-    <div class="panel"><div class="panel-h"><h2>✅ 최근 납품 완료</h2><span class="period-tag">판매현황과 맞춘 건</span></div>
+    <div class="panel"><div class="panel-h"><h2>✅ 최근 판매완료</h2><span class="period-tag">판매현황에 올라온 주문 · 영업관리에서 이어서 처리</span></div>
       ${done.length?`<div class="tbl-wrap"><table><thead><tr><th>판매일</th><th>거래처</th><th class="num">금액</th></tr></thead><tbody>${done.slice(0,10).map(o=>`<tr><td class="small">${esc(o.sold_date||'')}</td><td>${esc(o.customer_name||'')}</td><td class="num">${won(o.total)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small muted">아직 판매현황과 맞춰진 주문이 없어요.</p>'}
     </div>
   </div>
@@ -11244,6 +11358,7 @@ const GRP_DEFS = {
     {id:'dash',t:'📊 영업관리 대시보드', tab:'summary'},
     {id:'inq', t:'📨 문의/견적',   tab:'order', wo:'inq'},
     {id:'ord', t:'📋 주문',        tab:'order', wo:'orders'},
+    {id:'sold',t:'✅ 판매완료',     tab:'wsold'},
     {id:'pay', t:'💰 입금·미수금', tab:'order', wo:'pay', admin:true},
     {id:'txn', t:'🏦 입출금 내역', tab:'order', wo:'txn', admin:true},
     {id:'inv', t:'🧾 계산서',      tab:'order', wo:'invoice', admin:true},
@@ -11300,6 +11415,7 @@ function grpOfTab(t){
   if(t==='report') return {g:'g-mgmt', id:'report'};
   if(t==='ldash') return {g:'g-logi', id:'dash'};
   if(t==='wsort') return {g:'g-logi', id:'sort'};
+  if(t==='wsold') return {g:'g-sales', id:'sold'};
   if(t==='sdash') return {g:'g-strat', id:'dash'};
   if(t==='order') return {g:'g-sales', id: GRP_WO_ID[WO.sub] || 'ord'};
   if(t==='delivery' || t==='stmt'){
