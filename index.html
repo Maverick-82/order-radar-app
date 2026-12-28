@@ -2517,6 +2517,7 @@ html[data-theme="dark"] .ws-bulk{background:#232736}html[data-theme="dark"] .ws-
 .wf-st small{grid-area:s;font-size:10.5px;opacity:.7;white-space:nowrap}
 @media(max-width:760px){.wf-ar{display:none}.wf-grp{width:100%}.wf-st{flex:1;min-width:0}}
 html[data-theme="dark"] .wf-bar{background:#1c1f2c;border-color:#333848}html[data-theme="dark"] .wf-st{background:#232736;border-color:#333848}
+.wo-st.sold{background:#e8eefc;color:#2750c4}
 
 </style>
 </head>
@@ -2590,7 +2591,7 @@ html[data-theme="dark"] .wf-bar{background:#1c1f2c;border-color:#333848}html[dat
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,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" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.36</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.37</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
@@ -8979,6 +8980,20 @@ const WO_CHANNELS = ['쇼핑몰주문','전화주문','수의계약','수의계�
 const WO = {sub:'orders', stage:'', q:'', orders:null, err:'', loading:false, openId:undefined, ed:null, company:null,
   custQ:'', custF:'', itemQ:'', pay:null, inv:null, integ:null, cache:{prices:new Map(), depts:new Map()}};
 const woToday = ()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+// 한 번에 1000건까지만 오는 제한을 넘겨서 전부 불러와요 (make: 새 쿼리를 돌려주는 함수)
+async function woAll(make){
+  let out=[], from=0;
+  for(;;){ const r = await make().range(from, from+999); if(r.error) return {data:out, error:r.error}; const d=r.data||[]; out=out.concat(d); if(d.length<1000 || from>=30000) break; from+=1000; }
+  return {data:out, error:null};
+}
+// 업로드한 주문현황(주문서)을 앱 주문으로 가져오고, 주문현황에서 '완료'된 주문은 판매완료로 표시해요 (DB 함수 wo_sync_orders)
+const woSyncOrd = { t:0, busy:null };
+async function woSyncOrders(force){
+  if(!force && Date.now()-woSyncOrd.t < 60000) return null;
+  if(woSyncOrd.busy) return woSyncOrd.busy;
+  woSyncOrd.busy = (async()=>{ try{ const r = await sb.rpc('wo_sync_orders',{p_from:'2026-12-01'}); woSyncOrd.t = Date.now(); if(r.error) return {error:r.error}; const d=r.data||{}; if((d.new_orders||0)>0 || (d.marked_sold||0)>0){ WO.orders=null; WO.pay=null; WO.inv=null; try{ woFlowCache.t=0; }catch(e){} } return d; }catch(e){ return {error:e}; } finally{ woSyncOrd.busy=null; } })();
+  return woSyncOrd.busy;
+}
 const woIsAdmin = ()=> !!(ME && ME.role==='admin');
 const woBal = o => Math.max(0, (Number(o.total)||0) - (Number(o.paid_total)||0));
 const woMsg = e => { const m = (e && e.message) ? e.message : String(e||''); if(/relation .*wo_.* does not exist|schema cache/i.test(m)) return '주문 시스템 DB가 아직 준비되지 않았습니다'; if(/wo_orders_mall_uq|duplicate key.*mall/i.test(m)) return '이미 입력된 쇼핑몰 주문번호입니다'; if(/duplicate key.*code/i.test(m)) return '이미 사용 중인 코드입니다'; if(/row-level security/i.test(m)) return '이 작업을 할 권한이 없습니다'; return m; };
@@ -9436,7 +9451,8 @@ async function woLoadCompany(force){
   WO.company = data || {}; return WO.company;
 }
 async function woLoadOrders(){
-  const {data,error} = await sb.from('wo_orders').select('*').order('doc_date',{ascending:false}).order('id',{ascending:false}).limit(800);
+  try{ const sy = await woSyncOrders(); if(sy && sy.new_orders) toast(`주문현황에서 ${sy.new_orders}건을 새로 가져왔어요`); }catch(e){}
+  const {data,error} = await woAll(()=>sb.from('wo_orders').select('*').order('doc_date',{ascending:false}).order('id',{ascending:false}));
   if(error){ WO.err = woMsg(error); WO.orders=[]; return; }
   WO.err=''; WO.orders = data||[];
   try{ // 데이터 점검: 거래처 연결 · 분류 · 임시코드 · 품목 연결
@@ -9455,7 +9471,7 @@ function woOrderRow(o){
     <div><div class="no">${esc(o.doc_no)}</div><div class="dt">${esc(o.doc_date||'')}</div></div>
     <div class="nm">${esc(o.customer_name)}${o.dept?` <span class="muted" style="font-weight:700">· ${esc(o.dept)}</span>`:''}<small>${esc(o.channel)}${o.mall_order_no?' · 쇼핑몰 '+esc(o.mall_order_no):''}${o.contact?' · '+esc(o.contact):''}</small><small class="muted">🕘 ${esc(woWho(o.updated_by_name||o.created_by_name, o.updated_at||o.created_at))}</small>${(o._dq&&o._dq.length)?`<small class="wo-dq">⚠ 정리 필요 · ${o._dq.map(esc).join(' · ')}</small>`:''}</div>
     <div class="am">${woWon(o.total)}원${ps==='part'||ps==='none'?`<small>미수금 ${woWon(woBal(o))}원</small>`:''}</div>
-    <div class="st"><span class="wo-st">${esc(o.status)}</span>${ps==='part'?'<span class="wo-st pay part">일부입금</span>':ps==='none'?'<span class="wo-st pay">미입금</span>':''}<small class="nh">${esc(woNextHint(o))}</small></div></div>`;
+    <div class="st"><span class="wo-st">${esc(o.status)}</span>${o.sold_date?'<span class="wo-st sold">판매완료</span>':''}${ps==='part'?'<span class="wo-st pay part">일부입금</span>':ps==='none'?'<span class="wo-st pay">미입금</span>':''}<small class="nh">${esc(woNextHint(o))}</small></div></div>`;
 }
 async function woRenderList(){
   const body = document.getElementById('woBody');
@@ -9466,6 +9482,7 @@ async function woRenderList(){
   const unpaid = all.filter(o=>(o.status==='납품'||o.status==='청구') && woBal(o)>0);
   const sum = (a,f)=>a.reduce((s,o)=>s+(f?f(o):Number(o.total)||0),0);
   const cards = WO_STAGES.map(st=>{ const a=by(st); return `<button class="wo-stage" type="button" data-st="${st}" data-f="${st}" aria-pressed="${WO.stage===st}"><span>${st}</span><b>${a.length}</b><small>${woWon(sum(a))}원</small></button>`; }).join('')
+    + `<button class="wo-stage" type="button" data-st="납품" data-f="sold" aria-pressed="${WO.stage==='sold'}"><span>판매완료</span><b>${all.filter(o=>o.sold_date&&o.status!=='취소').length}</b><small>${woWon(sum(all.filter(o=>o.sold_date&&o.status!=='취소')))}원</small></button>`
     + `<button class="wo-stage" type="button" data-st="미수" data-f="unpaid" aria-pressed="${WO.stage==='unpaid'}"><span>미수금</span><b>${unpaid.length}</b><small>${woWon(sum(unpaid,woBal))}원</small></button>`;
   body.innerHTML = `<div class="wo-stages wo-pipe">${cards}</div>
     <div class="wo-row" style="margin-bottom:12px"><input class="wo-in" id="woQ" style="max-width:420px" placeholder="거래처 · 부서 · 일련번호 · 쇼핑몰 주문번호 검색" value="${esc(WO.q)}">
@@ -9478,6 +9495,7 @@ async function woRenderList(){
     const q=woNorm(WO.q);
     let rows = all.filter(o=>{
       if(WO.stage==='dq') { if(!(o._dq&&o._dq.length)) return false; }
+      else if(WO.stage==='sold') { if(!(o.sold_date && o.status!=='취소')) return false; }
       else if(WO.stage==='unpaid') { if(!((o.status==='납품'||o.status==='청구') && woBal(o)>0)) return false; }
       else if(WO.stage) { if(o.status!==WO.stage) return false; }
       else if(o.status==='취소') return false;
@@ -10422,7 +10440,7 @@ async function woLoadPay(){
   const [b,c,u] = await Promise.all([
     sb.from('wo_bank_tx').select('*').order('tx_date',{ascending:false}).order('id',{ascending:false}).limit(1500),
     sb.from('wo_card_tx').select('*').order('approved_date',{ascending:false}).order('id',{ascending:false}).limit(1500),
-    sb.from('wo_orders').select('*').in('status',['주문','납품','청구']).order('doc_date') ]);
+    woAll(()=>sb.from('wo_orders').select('*').in('status',['주문','납품','청구']).order('doc_date').order('id')) ]);
   const err=b.error||c.error||u.error; if(err) throw err;
   const bank=b.data||[], card=c.data||[], open=u.data||[];
   const bIds=bank.map(x=>x.id), cIds=card.map(x=>x.id);
@@ -10745,7 +10763,7 @@ async function woCreateInvoices(orders, mode){
 }
 async function woLoadInvoice(){
   const [a,b]=await Promise.all([
-    sb.from('wo_orders').select('*').eq('status','납품').order('doc_date'),
+    woAll(()=>sb.from('wo_orders').select('*').eq('status','납품').order('doc_date').order('id')),
     sb.from('wo_invoices').select('*, wo_invoice_orders(order_id,amount)').order('write_date',{ascending:false}).order('id',{ascending:false}).limit(300) ]);
   if(a.error||b.error) throw (a.error||b.error);
   const ids=[...new Set((b.data||[]).map(i=>i.customer_id).filter(Boolean).concat((a.data||[]).map(o=>o.customer_id).filter(Boolean)))];
@@ -11014,6 +11032,7 @@ async function wdInit(){
   const q=s=>wrap.querySelector(s);
   q('#wd-traffic').onclick=()=>{ WD.trafficOn=!WD.trafficOn; wdTraffic(); const b=q('#wd-traffic'); b.setAttribute('aria-pressed',String(WD.trafficOn)); b.textContent='🚦 교통 '+(WD.trafficOn?'켜짐':'꺼짐'); };
   q('#wd-refresh').onclick=()=>wdInit();
+  try{ await woSyncOrders(); }catch(e){}
   let sync; try{ sync=await woSyncSold(true); }catch(e){ sync={done:0}; }
   try{ await wdLoad(); }catch(e){ q('#wd-mapmsg').innerHTML=`<span class="err">불러오기 실패: ${esc(woMsg(e))}</span>`; return; }
   if(!wrap.isConnected) return;
@@ -11104,7 +11123,8 @@ const woFlowCache = { t:0, c:null };
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-flow]'); if(!b) return; const [g,i]=b.dataset.flow.split('|'); try{ grpGo(g,i); }catch(err){} });
 async function woFlowLoad(force){
   if(!force && woFlowCache.c && Date.now()-woFlowCache.t<15000) return woFlowCache.c;
-  const q = await sb.from('wo_orders').select('id,status,sold_date,ship_type,total,paid_total').neq('status','견적').neq('status','취소').gte('doc_date',WD_FROM).limit(3000);
+  try{ await woSyncOrders(); }catch(e){}
+  const q = await woAll(()=>sb.from('wo_orders').select('id,status,sold_date,ship_type,total,paid_total').neq('status','견적').neq('status','취소').gte('doc_date',WD_FROM).order('id'));
   const R = q.data||[], sold = R.filter(o=>o.sold_date), unsold = R.filter(o=>!o.sold_date);
   const inv = new Map(); const ids = sold.map(o=>o.id);
   for(let i=0;i<ids.length;i+=100){ try{ const r = await sb.from('wo_invoice_orders').select('order_id, wo_invoices(status)').in('order_id',ids.slice(i,i+100)); (r.data||[]).forEach(x=>{ const st=x.wo_invoices&&x.wo_invoices.status; if(st && st!=='취소'){ const cur=inv.get(x.order_id); if(!cur||st==='발행완료') inv.set(x.order_id,st); } }); }catch(e){} }
@@ -11209,6 +11229,7 @@ function wsDraw(){
 async function renderWoSort(){
   const el = document.getElementById('view-wsort'); if(!el) return;
   el.innerHTML = '<div class="panel"><p class="small muted">불러오는 중…</p></div>';
+  try{ await woSyncOrders(); }catch(e){}
   let sync=null; try{ sync = await woSyncSold(true); }catch(e){}
   WS.synced = sync && sync.done || 0;
   try{ WS.flow = await woFlowLoad(true); }catch(e){ WS.flow = null; }
@@ -11219,16 +11240,17 @@ async function renderWoSort(){
 
 // ===== v4.35 영업관리: 판매완료 =====
 // 주문을 받고 판매현황(판매 업로드)에 올라온 주문 = 판매완료. 여기서 입금 확인(입출금)과 계산서 확인으로 넘겨요.
-const WSD = { rows:[], inv:new Map(), f:'need', q:'', sel:new Set(), loaded:false };
+const WSD = { rows:[], inv:new Map(), f:'need', q:'', sel:new Set(), loaded:false, lim:200 };
 const WSD_INV_ORDER = {발행완료:4, 발행요청:3, 발행대기:2};
 async function wsdLoad(){
+  try{ await woSyncOrders(); }catch(e){}
   try{ await woSyncSold(true); }catch(e){}
   try{ WSD.flow = await woFlowLoad(true); }catch(e){ WSD.flow = null; }
-  const q = await sb.from('wo_orders').select('*').not('sold_date','is',null).neq('status','취소').order('sold_date',{ascending:false}).order('id',{ascending:false}).limit(800);
+  const q = await woAll(()=>sb.from('wo_orders').select('*').not('sold_date','is',null).neq('status','취소').order('sold_date',{ascending:false}).order('id',{ascending:false}));
   if(q.error) throw q.error;
   WSD.rows = q.data||[];
   // 판매 전: 납품까지 했지만 판매현황에 아직 안 올라온 주문
-  const w = await sb.from('wo_orders').select('id,doc_no,doc_date,customer_name,dept,total,status,delivered_at').in('status',['납품','청구','입금완료']).is('sold_date',null).order('doc_date',{ascending:false}).limit(500);
+  const w = await woAll(()=>sb.from('wo_orders').select('id,doc_no,doc_date,customer_name,dept,total,status,delivered_at').in('status',['납품','청구','입금완료']).is('sold_date',null).order('doc_date',{ascending:false}).order('id'));
   WSD.wait = w.data||[];
   const ids = WSD.rows.map(o=>o.id); WSD.inv = new Map();
   for(let i=0;i<ids.length;i+=100){
@@ -11276,16 +11298,17 @@ function wsdDraw(){
     ${isAdm?`<div class="ws-bulk"><label class="ws-all"><input type="checkbox" id="wsd-all"> 보이는 주문 전체 선택</label>
       <span class="small muted">${WSD.sel.size?`${WSD.sel.size}건 선택`:'계산서를 안 만든 주문을 체크하면 한 번에 발행대기로 보낼 수 있어요'}</span>
       <button class="btn" type="button" id="wsd-make" ${canMake.length?'':'disabled'}>🧾 계산서 발행대기로 보내기 (${canMake.length})</button></div>`:''}
-    ${P.length ? `<div class="ws-list">${P.slice(0,300).map(o=>`<div class="ws-row wsd-row${WSD.sel.has(o.id)?' on':''}" data-id="${o.id}">
+    ${P.length ? `<div class="ws-list">${P.slice(0,WSD.lim).map(o=>`<div class="ws-row wsd-row${WSD.sel.has(o.id)?' on':''}" data-id="${o.id}">
       <label class="ws-ck">${isAdm?`<input type="checkbox" data-ck="${o.id}" ${WSD.sel.has(o.id)?'checked':''}>`:''}</label>
       <div class="ws-bd"><div class="ws-nm">${esc(o.customer_name)}${o.dept?` <span class="muted">· ${esc(o.dept)}</span>`:''} <span class="small muted">${esc(o.doc_no)}</span></div>
         <div class="small muted">판매 ${esc(woMd(o.sold_date))}${o.sold_no?'-'+esc(o.sold_no):''} · 주문 ${esc(woMd(o.doc_date))} · <b>${woWon(o.total)}원</b>${o.ship_type?` · ${o.ship_type==='우리배송'?'🚚':'🏭'} ${esc(o.ship_type)}`:''}</div>
         <div class="wsd-tags">${wsdPayTag(o)}${wsdInvTag(o)}</div></div>
-      <div class="ws-act"><button class="btn" type="button" data-go="${wsdPay(o)==='done'?'txn':'pay'}" title="입금 확인">💰</button><button class="btn" type="button" data-go="inv" title="계산서">🧾</button><button class="btn" type="button" data-open="${o.id}" title="주문서 열기">📋</button></div></div>`).join('')}</div>${P.length>300?`<div class="small muted" style="padding:8px">앞 300건만 보여요 (전체 ${P.length}건)</div>`:''}`
+      <div class="ws-act"><button class="btn" type="button" data-go="${wsdPay(o)==='done'?'txn':'pay'}" title="입금 확인">💰</button><button class="btn" type="button" data-go="inv" title="계산서">🧾</button><button class="btn" type="button" data-open="${o.id}" title="주문서 열기">📋</button></div></div>`).join('')}</div>${P.length>WSD.lim?`<div style="padding:10px;text-align:center"><button class="btn" type="button" id="wsd-more">더 보기 (${WSD.lim}/${P.length})</button></div>`:''}`
       : `<div class="dlv-empty" style="padding:22px 6px"><b>${WSD.f==='need'?'처리할 주문이 없어요 🎉':'조건에 맞는 주문이 없어요'}</b></div>`}`}
   </div>`;
   el.onclick = async e=>{
-    const wf = e.target.closest('[data-wf]'); if(wf){ WSD.f = wf.dataset.wf; return wsdDraw(); }
+    const wf = e.target.closest('[data-wf]'); if(wf){ WSD.f = wf.dataset.wf; WSD.lim = 200; return wsdDraw(); }
+    if(e.target.id==='wsd-more'){ WSD.lim += 300; return wsdDraw(); }
     const go = e.target.closest('[data-go]'); if(go) return grpGo('g-sales', go.dataset.go);
     const op = e.target.closest('[data-open]'); if(op) return wdOpenOrder(Number(op.dataset.open));
     const ck = e.target.closest('[data-ck]'); if(ck){ const id = Number(ck.dataset.ck); if(ck.checked) WSD.sel.add(id); else WSD.sel.delete(id); return wsdDraw(); }
@@ -11317,6 +11340,7 @@ function tdBindPh(el){ el.querySelectorAll('.td-ph').forEach(b=> b.onclick = ()=
 async function renderLogiDash(){
   const el = document.getElementById('view-ldash'); if(!el) return;
   el.innerHTML = '<div class="panel"><p class="small muted">불러오는 중…</p></div>';
+  try{ await woSyncOrders(); }catch(e){}
   try{ await woSyncSold(true); }catch(e){}
   let FL=null; try{ FL = await woFlowLoad(true); }catch(e){}
   try{ await wdLoad(); }catch(e){ el.innerHTML = `<div class="panel">불러오기 실패: ${esc(e.message||e)}</div>`; return; }
