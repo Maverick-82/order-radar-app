@@ -2422,6 +2422,58 @@ html[data-theme="dark"] .wo-stage[aria-pressed="true"]{outline-color:var(--accen
 .ct-head .btn:hover{background:rgba(255,255,255,.12)!important}
 .ct-cats .chip .today-dot{background:var(--accent);color:#fff}
 
+/* ================= v4.32 팀별 메뉴 (세부 메뉴 줄) ================= */
+.grp-sub[hidden]{display:none!important}
+.grp-sub{max-width:1280px;margin:0 auto}
+.grp-sub .gs-in{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:9px 0 11px;scrollbar-width:none}
+.grp-sub .gs-in::-webkit-scrollbar{display:none}
+.grp-sub .gs-name{flex:none;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin-right:6px;padding-right:12px;border-right:1px solid var(--line-2)}
+.grp-sub button{flex:none;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:6px 13px;cursor:pointer;transition:background-color .12s,color .12s,border-color .12s}
+.grp-sub button:hover{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
+.grp-sub button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grp-sub button.ph{border-style:dashed;background:transparent;color:var(--muted)}
+.grp-sub button.ph em{font-style:normal;font-size:10.5px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.grp-sub button.ph[aria-selected="true"]{background:var(--navy);color:#fff;border-style:solid}
+.grp-sub button.ph[aria-selected="true"] em{background:rgba(255,255,255,.18);color:#fff}
+html[data-theme="dark"] .grp-sub button[aria-selected="true"]{background:var(--accent);border-color:var(--accent)}
+@media (prefers-color-scheme:dark){ html:not([data-theme="light"]) .grp-sub button[aria-selected="true"]{background:var(--accent);border-color:var(--accent)} }
+/* 예전 화면 안쪽의 세부 메뉴는 위쪽 팀 메뉴로 옮겼으니 숨김 */
+#woSeg,.salesSeg,#view-delivery #dlvSeg,#view-delivery #dlvSeg.seg{display:none!important}
+.subnav:has(> .salesSeg),#view-delivery .subnav:has(> #dlvSeg){display:none!important}
+.wo-nav{justify-content:flex-end}
+/* 준비중 화면 */
+.gph{text-align:center;max-width:560px;margin:28px auto;padding:36px 28px}
+.gph-ic{font-size:40px;line-height:1}
+.gph-t{font-size:22px;font-weight:800;margin:14px 0 8px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.gph-b{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink)}
+.gph-d{font-size:14.5px;color:var(--ink-2);line-height:1.65;margin:0 0 18px}
+.gph-n{text-align:left;background:var(--surface-2);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+.gph-n b{font-size:13px}
+.gph-n ul{margin:8px 0 0;padding-left:20px;color:var(--ink-2);font-size:13.5px;line-height:1.7}
+
+/* ===== v4.33 팀 대시보드 (물류관리 / 전략영업) ===== */
+.td-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;background:var(--navy,#1a1d2e);color:#fff;border-radius:12px;overflow:hidden;margin-bottom:14px}
+.td-main{padding:22px 24px}
+.td-k{font-size:13px;font-weight:700;opacity:.9}.td-k span{font-weight:400;opacity:.6;margin-left:8px;font-size:12px}
+.td-v{font-size:44px;font-weight:800;line-height:1.15;margin-top:6px;letter-spacing:-.5px}.td-v small{font-size:18px;font-weight:600;margin-left:4px;opacity:.8}
+.td-s{font-size:12.5px;opacity:.7;margin-top:4px}
+.td-go{margin-top:14px;background:#e5171f!important;color:#fff!important;border:0!important;font-weight:700}
+.td-side{display:grid;grid-template-columns:1fr 1fr;border-left:1px solid rgba(255,255,255,.12)}
+.td-t{padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.12);border-right:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.td-t:nth-child(2n){border-right:0}.td-t:nth-last-child(-n+2){border-bottom:0}
+.td-t b{font-size:26px;font-weight:800}.td-t span{font-size:12px;opacity:.75}.td-t span small{display:block;font-size:11px;opacity:.8;margin-top:2px}
+.td-t.bad b{color:#ff6b70}
+.td-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.td-cols .panel{min-width:0}
+.td-late{color:#e5171f;font-weight:700}
+.td-phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.td-ph{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:14px;border:1.5px dashed #c9cdd6;border-radius:10px;background:transparent}
+.td-ph:hover{border-color:#1a1d2e;background:rgba(26,29,46,.04)}
+.td-ph-i{font-size:20px}.td-ph-t{font-weight:700;font-size:14px}.td-ph-t em{font-style:normal;font-size:10.5px;margin-left:6px;padding:1px 6px;border-radius:8px;background:#eceef2;color:#666}
+.td-ph-d{font-size:12px;color:#7b8190}
+@media(max-width:760px){.td-hero,.td-cols{grid-template-columns:1fr}.td-side{border-left:0;border-top:1px solid rgba(255,255,255,.12)}.td-v{font-size:36px}}
+@media(max-width:760px){.td-cols tbody tr:nth-child(n+6){display:none!important}}
+
 </style>
 </head>
 <body>
@@ -2494,7 +2546,7 @@ html[data-theme="dark"] .wo-stage[aria-pressed="true"]{outline-color:var(--accen
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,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" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.31</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.33</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
@@ -2514,13 +2566,12 @@ html[data-theme="dark"] .wo-stage[aria-pressed="true"]{outline-color:var(--accen
     </div>
   </div>
   <nav class="tabs" id="tabs" aria-label="주 메뉴">
-    <button data-tab="summary" aria-selected="true"><span class="ti">📊</span><span class="tl">Dashboard</span></button>
-    <button data-tab="cityhall" aria-selected="false"><span class="ti">🏛️</span><span class="tl">시청</span></button>
-    <button data-tab="sales" aria-selected="false"><span class="ti">💼</span><span class="tl">영업</span></button>
-    <button data-tab="report" aria-selected="false"><span class="ti">📑</span><span class="tl">리포트</span></button>
-    <button data-tab="order" aria-selected="false"><span class="ti">🧾</span><span class="tl">주문</span></button>
-    <button data-tab="delivery" aria-selected="false"><span class="ti">🚚</span><span class="tl">배송</span></button>
+    <button data-tab="g-sales" aria-selected="true"><span class="ti">🧾</span><span class="tl">영업관리</span></button>
+    <button data-tab="g-logi" aria-selected="false"><span class="ti">🚚</span><span class="tl">물류관리</span></button>
+    <button data-tab="g-strat" aria-selected="false"><span class="ti">🎯</span><span class="tl">전략영업</span></button>
+    <button data-tab="g-mgmt" aria-selected="false"><span class="ti">🏢</span><span class="tl">경영</span></button>
   </nav>
+  <div id="grpSub" class="grp-sub" hidden></div>
 </header>
 
 <section class="view" id="view-summary"></section>
@@ -2531,6 +2582,9 @@ html[data-theme="dark"] .wo-stage[aria-pressed="true"]{outline-color:var(--accen
 <section class="view hide" id="view-report"></section>
 <section class="view hide" id="view-dailyreport"></section>
 <section class="view hide" id="view-order"></section>
+<section class="view hide" id="view-ph"></section>
+<section class="view hide" id="view-ldash"></section>
+<section class="view hide" id="view-sdash"></section>
 <section class="view hide" id="view-delivery"></section>
 <section class="view hide" id="view-stmt"></section>
 <section class="view hide" id="view-recon"></section>
@@ -2713,7 +2767,7 @@ let CUSTS = []; // customer_stats rows, loaded once per session
 let custById = new Map();
 let currentTab = 'summary';
 let currentSalesSub = 'coretarget';
-const VIEW_IDS = ['summary','customers','delivery','sales','products','cityhall','report','dailyreport','order','stmt','recon','admin'];
+const VIEW_IDS = ['summary','customers','delivery','sales','products','cityhall','report','dailyreport','order','ph','ldash','sdash','stmt','recon','admin'];
 // Supabase는 한 번에 1000줄까지만 주므로, 판매 줄이 많은 거래처는 나눠서 끝까지 가져옴
 async function sbAll(build){
   const all=[]; for(let from=0;;from+=1000){ const {data,error}=await build().range(from,from+999); if(error) return {data:all,error}; all.push(...(data||[])); if(!data||data.length<1000) break; }
@@ -2723,7 +2777,7 @@ const ALL_TABS = [['summary','Dashboard'],['cityhall','시청'],['delivery','배
 const ID_DOMAIN = 'example.com'; // 아이디(able1 등)로 가입·로그인할 때 내부적으로 붙이는 주소 (실제 메일은 안 감)
 function loginEmail(v){ v = String(v||'').trim(); return v.includes('@') ? v : v.toLowerCase()+'@'+ID_DOMAIN; }
 function loginIdOnly(v){ v = String(v||'').trim(); return v.includes('@') ? v : v.toLowerCase(); }
-function canTab(t){ if(!ME) return false; if(t==='stmt') return canTab('delivery'); /* 거래명세서는 배송 화면 안에 있음 */ if(t==='admin') return ME.role==='admin'; if(t==='order') return ME.role==='admin' || (Array.isArray(ME.tabs) && ME.tabs.includes('order')); if(ME.role==='admin') return true; if(t==='dailyreport' && ME.team) return true; /* 소속 팀이 지정된 사람은 업무보고 화면은 항상 볼 수 있음 */ return !Array.isArray(ME.tabs) || ME.tabs.includes(t); }
+function canTab(t){ if(!ME) return false; if(t==='ph') return true; if(t==='ldash') return canTab('delivery'); if(t==='sdash') return canTab('sales'); if(t==='stmt') return canTab('delivery'); /* 거래명세서는 배송 화면 안에 있음 */ if(t==='admin') return ME.role==='admin'; if(t==='order') return ME.role==='admin' || (Array.isArray(ME.tabs) && ME.tabs.includes('order')); if(ME.role==='admin') return true; if(t==='dailyreport' && ME.team) return true; /* 소속 팀이 지정된 사람은 업무보고 화면은 항상 볼 수 있음 */ return !Array.isArray(ME.tabs) || ME.tabs.includes(t); }
 
 // ---------------- Auth ----------------
 const authBoxes = ['loginBox','signupBox','forgotBox','resetBox','pendingBox'];
@@ -2938,12 +2992,12 @@ async function boot(uid){
 
 // ---------------- Tabs ----------------
 // 거래처·생산품 화면은 상단 탭이 아니라 '영업' 탭 안의 하위 메뉴로 들어 있음 (영업 탭이 켜진 상태로 표시)
-function navTabOf(t){ return (t==='customers' || t==='products') ? 'sales' : t; }
-function tabBtnVisible(t){ return t==='sales' ? (canTab('sales') || canTab('customers') || canTab('products')) : canTab(t); }
+function navTabOf(t){ return grpOfTab(t).g; }
+function tabBtnVisible(t){ if(GRP_DEFS[t]) return grpVisibleItems(t).length>0; return t==='sales' ? (canTab('sales') || canTab('customers') || canTab('products')) : canTab(t); }
 const TAB_TH = {summary:'indigo',cityhall:'pink',delivery:'orange',report:'purple',dailyreport:'teal',order:'blue',stmt:'blue',recon:'cyan',admin:'indigo',customers:'blue',products:'pink'};
 const SUB_TH = {churn:'rose',coretarget:'orange',schools:'emerald',dong:'teal',assembly:'indigo',mofa:'cyan',contact:'violet'};
 function applyTheme(){ try{ const th = currentTab==='sales' ? (SUB_TH[currentSalesSub]||'orange') : (TAB_TH[currentTab]||'indigo'); document.body.dataset.th = th; }catch(e){} }
-function setNavSelected(){ const n = navTabOf(currentTab); document.querySelectorAll('#tabs button[data-tab]').forEach(x=> x.setAttribute('aria-selected', String(x.dataset.tab===n))); applyTheme(); }
+function setNavSelected(){ const n = navTabOf(currentTab); document.querySelectorAll('#tabs button[data-tab]').forEach(x=> x.setAttribute('aria-selected', String(x.dataset.tab===n))); applyTheme(); try{ grpRenderSub(); }catch(e){} }
 function goSection(t){
   if(!canTab(t)){ toast('이 화면을 볼 권한이 없습니다'); return; }
   currentTab = t;
@@ -2970,11 +3024,12 @@ function bindSalesSeg(el){
   };
 }
 function applyTabAccess(){
+  try{ grpBind(); }catch(e){}
   const btns = [...document.querySelectorAll('#tabs button[data-tab]')];
   btns.forEach(b=> b.classList.toggle('hide', !tabBtnVisible(b.dataset.tab)));
   const first = btns.find(b=>!b.classList.contains('hide'));
   if(!canTab(currentTab) || currentTab==='admin' && ME.role!=='admin'){
-    currentTab = first ? first.dataset.tab : 'summary';
+    currentTab = first ? (GRP_DEFS[first.dataset.tab] ? grpEntryTab(first.dataset.tab) : first.dataset.tab) : 'summary';
     if(currentTab==='sales' && !canTab('sales')) currentTab = canTab('customers') ? 'customers' : 'products';
     setNavSelected();
     VIEW_IDS.forEach(id=> document.getElementById('view-'+id).classList.toggle('hide', currentTab!==id));
@@ -3063,6 +3118,7 @@ document.getElementById('tabs').addEventListener('click', (e)=>{
 });
 
 function renderTab(){
+  try{ setNavSelected(); }catch(e){}
   if(ME && !canTab(currentTab)) return;
   if(currentTab==='summary') renderSummaryView();
   else if(currentTab==='customers') renderCustomersView();
@@ -3073,6 +3129,9 @@ function renderTab(){
   else if(currentTab==='report') renderReportView();
   else if(currentTab==='dailyreport') renderDailyReportView();
   else if(currentTab==='order') renderOrderView();
+  else if(currentTab==='ph') grpRenderPh();
+  else if(currentTab==='ldash') renderLogiDash();
+  else if(currentTab==='sdash') renderStratDash();
   else if(currentTab==='stmt') renderStmtView();
   else if(currentTab==='admin') renderAdminView();
 }
@@ -5719,6 +5778,7 @@ function dlvDrawWeather(){
 }
 function dlvStop(){ if(DLV.timer){ clearInterval(DLV.timer); DLV.timer = null; } DLV.map = null; DLV.pins = new Map(); DLV.geoRun++; try{ WD.geoRun++; WD.map = null; WD.pins = new Map(); }catch(e){} }
 function renderDeliveryView(){
+  try{ grpRenderSub(); }catch(e){}
   const el = document.getElementById('view-delivery'); if(!el) return;
   el.innerHTML = `<div class="subnav"><div class="seg" id="dlvSeg">
       <button data-d="stmt" aria-pressed="${dlvSub==='stmt'}">🧾 거래명세서</button>
@@ -6428,6 +6488,7 @@ function cityDeptsHtml(){
   </div>`;
 }
 async function renderCityHallView(){
+  try{ grpRenderSub(); }catch(e){}
   const el = document.getElementById('view-cityhall');
   const btn = (k,l)=>`<button data-c="${k}" aria-pressed="${chSub===k}">${l}</button>`;
   el.innerHTML = `<div class="subnav"><div class="seg" id="chSeg">${btn('main','📋 영업현황')}${btn('years','📈 연도·예상매출')}${btn('depts','🏢 부서별 매출')}</div></div><div id="chBody"></div>`;
@@ -6724,6 +6785,7 @@ function renderCustomersView(){
 
 // ---------------- Sales view ----------------
 function renderSalesView(){
+  try{ grpRenderSub(); }catch(e){}
   applyTheme();
   const el = document.getElementById('view-sales');
   el.innerHTML = salesSegHtml() + `<div id="salesBody"></div>`;
@@ -9289,6 +9351,7 @@ function stmFormPick(){
 // ---------- 화면 뼈대 ----------
 const WO_SUBS = [['inq','📨 문의/견적'],['orders','📋 주문'],['pay','💰 입금·미수금','admin'],['txn','🏦 입출금 내역','admin'],['invoice','🧾 계산서','admin'],['customers','🏢 거래처'],['items','📦 품목'],['settings','⚙️ 설정·연동','admin']];
 async function renderOrderView(){
+  try{ grpRenderSub(); }catch(e){}
   const el = document.getElementById('view-order'); if(!el) return;
   if(!WO.sub || (!woIsAdmin() && ['pay','txn','invoice','settings'].includes(WO.sub))) WO.sub='orders';
   const subs = WO_SUBS.filter(s=>!s[2] || woIsAdmin());
@@ -10968,6 +11031,235 @@ async function wdGeoMissing(){
     wdDrawPins(false); wdDrawList(); wdDrawHead();
     await new Promise(r=>setTimeout(r,120));
   }
+}
+
+// ===== v4.33 팀별 대시보드: 물류관리 / 전략영업 =====
+// (영업관리 대시보드 = 기존 대시보드 화면)
+const TD_PH = (g,id,ico,title,desc)=>`<button type="button" class="td-ph" data-g="${g}" data-i="${id}"><span class="td-ph-i">${ico}</span><span class="td-ph-t">${title}<em>준비중</em></span><span class="td-ph-d">${desc}</span></button>`;
+function tdBindPh(el){ el.querySelectorAll('.td-ph').forEach(b=> b.onclick = ()=> grpGo(b.dataset.g, b.dataset.i)); }
+
+// ---------- 물류관리 대시보드 ----------
+async function renderLogiDash(){
+  const el = document.getElementById('view-ldash'); if(!el) return;
+  el.innerHTML = '<div class="panel"><p class="small muted">불러오는 중…</p></div>';
+  try{ await wdLoad(); }catch(e){ el.innerHTML = `<div class="panel">불러오기 실패: ${esc(e.message||e)}</div>`; return; }
+  const t = woToday(), rows = WD.rows || [], done = WD.done || [];
+  const due = rows.filter(o=>o.due_date && o.due_date<=t), late = rows.filter(o=>wdLate(o)), nopos = rows.filter(o=>o.lat==null);
+  const sum = rows.reduce((a,o)=>a+(Number(o.total)||0),0);
+  const soon = rows.slice().sort((a,b)=>String(a.due_date||'9999').localeCompare(String(b.due_date||'9999'))).slice(0,10);
+  el.innerHTML = `
+  <div class="td-hero">
+    <div class="td-main"><div class="td-k">📦 배송 대기 주문 <span>${esc(t)} 기준</span></div>
+      <div class="td-v">${num(rows.length)}<small>건</small></div>
+      <div class="td-s">${won(sum)} · 판매현황을 올리면 납품 완료로 자동 정리돼요</div>
+      <button class="btn td-go" id="tdGoMap" type="button">🗺️ 배송지도 열기</button></div>
+    <div class="td-side">
+      <div class="td-t"><b>${num(due.length)}</b><span>납품 지정일 도래</span></div>
+      <div class="td-t ${late.length?'bad':''}"><b>${num(late.length)}</b><span>지연</span></div>
+      <div class="td-t"><b>${num(nopos.length)}</b><span>위치 못 찾음</span></div>
+      <div class="td-t"><b>${num(done.length)}</b><span>최근 납품 완료</span></div>
+    </div>
+  </div>
+  <div class="td-cols">
+    <div class="panel"><div class="panel-h"><h2>🚚 곧 납품할 주문</h2><span class="period-tag">납품일 빠른 순 · 상위 10건</span></div>
+      ${soon.length?`<div class="tbl-wrap"><table><thead><tr><th>납품일</th><th>거래처</th><th>주문번호</th><th class="num">금액</th></tr></thead><tbody>${soon.map(o=>`<tr class="click" data-open="${o.id}"><td class="small ${wdLate(o)?'td-late':''}">${esc(o.due_date||o.due_period||'미정')}</td><td>${esc(o.customer_name||'')}${o.dept?` <span class="muted small">${esc(o.dept)}</span>`:''}</td><td class="small muted">${esc(o.doc_no||'')}</td><td class="num">${won(o.total)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small muted">배송 대기 중인 주문이 없어요.</p>'}
+    </div>
+    <div class="panel"><div class="panel-h"><h2>✅ 최근 납품 완료</h2><span class="period-tag">판매현황과 맞춘 건</span></div>
+      ${done.length?`<div class="tbl-wrap"><table><thead><tr><th>판매일</th><th>거래처</th><th class="num">금액</th></tr></thead><tbody>${done.slice(0,10).map(o=>`<tr><td class="small">${esc(o.sold_date||'')}</td><td>${esc(o.customer_name||'')}</td><td class="num">${won(o.total)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small muted">아직 판매현황과 맞춰진 주문이 없어요.</p>'}
+    </div>
+  </div>
+  <div class="panel"><div class="panel-h"><h2>🛠️ 앞으로 만들 물류 업무</h2><span class="period-tag">눌러서 설명 보기</span></div>
+    <div class="td-phs">${TD_PH('g-logi','ship','📦','납품 처리','받은 주문에서 우리가 직접 납품할 건 처리')}${TD_PH('g-logi','direct','🏭','직납 요청','생산시설 직접 납품 요청·진행 확인')}${TD_PH('g-logi','stock','🗃️','재고관리','품목별 재고·입고 예정·재고조사')}</div></div>`;
+  el.querySelector('#tdGoMap').onclick = ()=> grpGo('g-logi','wmap');
+  el.querySelectorAll('tr[data-open]').forEach(tr=> tr.onclick = ()=> grpGo('g-logi','wmap'));
+  tdBindPh(el);
+}
+
+// ---------- 전략영업 대시보드 ----------
+async function renderStratDash(){
+  const el = document.getElementById('view-sdash'); if(!el) return;
+  const list = (typeof CUSTS!=='undefined' && Array.isArray(CUSTS)) ? CUSTS : [];
+  const byStatus = {}; list.forEach(c=>{ const k=c.status||'기타'; byStatus[k]=(byStatus[k]||0)+1; });
+  let CFG = null; try{ CFG = coreLoadCfg(); }catch(e){}
+  const pool = CFG ? list.filter(c=>{
+    if(!CFG.statuses.includes(c.status)) return false;
+    if((Number(c.order_count)||0) < CFG.minOrders) return false;
+    if((Number(c.total_amount)||0) < CFG.minAmountMan*10000) return false;
+    const dd = Number(c.days_since_last_order); const d0 = isNaN(dd) ? 0 : dd;
+    if(d0 < CFG.minDays) return false;
+    if(CFG.maxDays>0 && d0 > CFG.maxDays) return false;
+    return true; }) : [];
+  const ym = new Date().toISOString().slice(0,7);
+  const newThis = list.filter(c=>String(c.first_date||'').slice(0,7)===ym);
+  el.innerHTML = '<div class="panel"><p class="small muted">불러오는 중…</p></div>';
+  let acts = [];
+  try{ const r = await sb.from('activities').select('id,kind,created_at').gte('created_at', ym+'-01T00:00:00'); acts = r.data||[]; }catch(e){}
+  const actBy = {call:0,visit:0,sms:0}; acts.forEach(a=>{ if(a.kind in actBy) actBy[a.kind]++; });
+  const top = list.filter(c=>['이탈의심','주의'].includes(c.status)).sort((a,b)=>(Number(b.total_amount)||0)-(Number(a.total_amount)||0)).slice(0,8);
+  const ents = Object.entries(byStatus).sort((a,b)=>{ const ia=STATUS_ORDER.indexOf(a[0]), ib=STATUS_ORDER.indexOf(b[0]); return (ia<0?999:ia)-(ib<0?999:ib); });
+  const tot = ents.reduce((s,e)=>s+e[1],0)||1;
+  el.innerHTML = `
+  <div class="td-hero">
+    <div class="td-main"><div class="td-k">🔥 영업대상 후보 <span>${esc(todayStr())} 기준</span></div>
+      <div class="td-v">${num(pool.length)}<small>곳</small></div>
+      <div class="td-s">${CFG?esc(CFG.statuses.join('·')):'이탈의심·주의'} 거래처 중 기준에 맞는 곳</div>
+      <button class="btn td-go" id="tsGoCore" type="button">🔥 영업대상 보기</button></div>
+    <div class="td-side">
+      <div class="td-t ${(byStatus['이탈의심']||0)?'bad':''}"><b>${num(byStatus['이탈의심']||0)}</b><span>이탈의심</span></div>
+      <div class="td-t"><b>${num(byStatus['주의']||0)}</b><span>주의</span></div>
+      <div class="td-t"><b>${num(newThis.length)}</b><span>이번달 신규 거래처</span></div>
+      <div class="td-t"><b>${num(acts.length)}</b><span>이번달 영업활동<small>전화 ${actBy.call} · 방문 ${actBy.visit} · 문자 ${actBy.sms}</small></span></div>
+    </div>
+  </div>
+  <div class="panel"><div class="panel-h"><h2>🧭 거래처 상태 분포</h2><span class="period-tag">전체 ${num(list.length)}곳</span></div>
+    <div class="stbar">${ents.map(([k,v])=>`<i data-sc="${esc(k)}" style="width:${(v/tot*100).toFixed(2)}%" title="${esc(k)} ${v}곳"></i>`).join('')}</div>
+    <div class="stcards">${ents.map(([k,v])=>`<button class="stc" type="button" data-sc="${esc(k)}" data-goto-st="${esc(k)}"><span class="stc-k">${statusPill(k)}</span><span class="stc-v">${v}<small>곳</small></span><span class="stc-p">전체의 ${(v/tot*100).toFixed(1)}%</span></button>`).join('')}</div>
+  </div>
+  <div class="panel"><div class="panel-h"><h2>📉 놓치면 아쉬운 거래처</h2><span class="period-tag">이탈의심·주의 중 누적 매출 큰 순</span></div>
+    ${top.length?`<div class="tbl-wrap"><table><thead><tr><th>거래처</th><th>상태</th><th class="num">마지막 판매</th><th class="num">누적 매출</th></tr></thead><tbody>${top.map(c=>`<tr class="click" data-goto-cust="${c.customer_id}"><td>${esc(c.name)}</td><td>${statusPill(c.status)}</td><td class="num small">${isNaN(Number(c.days_since_last_order))?'-':num(c.days_since_last_order)+'일 전'}</td><td class="num">${won(c.total_amount)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small muted">해당 거래처가 없어요.</p>'}
+  </div>
+  <div class="panel"><div class="panel-h"><h2>🛠️ 앞으로 만들 영업 업무</h2><span class="period-tag">눌러서 설명 보기</span></div>
+    <div class="td-phs">${TD_PH('g-strat','newcust','🌱','신규거래처 발굴','매출 데이터로 신규 타깃 선정·영업 기록')}${TD_PH('g-strat','channel','🧭','판로 확대','새 판로 후보와 진행 현황')}</div></div>`;
+  el.querySelector('#tsGoCore').onclick = ()=> grpGo('g-strat','coretarget');
+  el.querySelectorAll('[data-goto-st]').forEach(b=> b.onclick = ()=> gotoCustomersByStatus(b.dataset.gotoSt));
+  el.querySelectorAll('[data-goto-cust]').forEach(tr=> tr.onclick = ()=> openDrawer(Number(tr.dataset.gotoCust)));
+  tdBindPh(el);
+}
+
+// ===== v4.32 팀별 메뉴: 대시보드 / 영업관리 / 물류관리 / 전략영업 =====
+// 위쪽 큰 메뉴는 4개, 눌렀을 때 아래에 그 팀의 세부 메뉴가 나온다.
+// 기존 화면(주문·배송·영업·시청·리포트…)은 그대로 두고, 어느 팀 메뉴로 들어가는지만 정리한 것.
+const GRP_DEFS = {
+  'g-sales': { label:'영업관리', items:[
+    {id:'dash',t:'📊 영업관리 대시보드', tab:'summary'},
+    {id:'inq', t:'📨 문의/견적',   tab:'order', wo:'inq'},
+    {id:'ord', t:'📋 주문',        tab:'order', wo:'orders'},
+    {id:'stmt',t:'🧾 거래명세서',  tab:'delivery', dlv:'stmt'},
+    {id:'pay', t:'💰 입금·미수금', tab:'order', wo:'pay', admin:true},
+    {id:'txn', t:'🏦 입출금 내역', tab:'order', wo:'txn', admin:true},
+    {id:'inv', t:'🧾 계산서',      tab:'order', wo:'invoice', admin:true},
+    {id:'cus', t:'🏢 거래처',      tab:'order', wo:'customers'},
+    {id:'itm', t:'📦 품목',        tab:'order', wo:'items'},
+    {id:'set', t:'⚙️ 설정·연동',   tab:'order', wo:'settings', admin:true},
+    {id:'cs',  t:'🎧 C/S',         ph:true, d:'고객 문의·요청·불만을 접수하고, 처리 결과까지 기록하는 곳이에요. 지금의 문의/견적과 이어서 쓰게 돼요.', need:['접수 내용과 처리 상태','거래처·주문과 연결','담당자와 처리 기한']},
+    {id:'rev', t:'📊 총매출 정리', ph:true, d:'입금이 확인된 주문을 월별·거래처별로 모아서 총매출을 정리하는 곳이에요.', need:['입금·미수금과 계산서 데이터 연결','월별·거래처별 합계','대시보드 매출과 맞춰보기']} ]},
+  'g-logi': { label:'물류관리', items:[
+    {id:'dash',  t:'📊 물류관리 대시보드', tab:'ldash'},
+    {id:'wmap',  t:'🗺️ 배송지도',      tab:'delivery', dlv:'wmap'},
+    {id:'mine',  t:'✍️ 내 배송·사인', tab:'delivery', dlv:'map'},
+    {id:'music', t:'🎵 음악·라디오',  tab:'delivery', dlv:'music'},
+    {id:'ship',  t:'📦 납품 처리',    ph:true, d:'받은 주문 중에서 우리 회사가 직접 납품할 건을 골라 출고·납품 처리하는 곳이에요.', need:['주문에서 납품할 건 고르기','재고에서 자동 차감','배송지도와 연결']},
+    {id:'direct',t:'🏭 직납 요청',    ph:true, d:'생산시설이 고객에게 직접 납품하는 건을 생산시설에 요청하고, 진행 상태를 확인하는 곳이에요.', need:['생산시설별 요청서','요청·확인·납품 완료 상태','주문서와 연결']},
+    {id:'stock', t:'🗃️ 재고관리',    ph:true, d:'품목별 현재고·입고 예정·재고조사 결과를 관리하는 곳이에요.', need:['품목별 재고 수량','입고·출고 기록','부족 품목 알림']} ]},
+  'g-strat': { label:'전략영업', items:[
+    {id:'dash',       t:'📊 전략영업 대시보드', tab:'sdash'},
+    {id:'coretarget', t:'🔥 영업대상',     tab:'sales', sub:'coretarget'},
+    {id:'churn',      t:'📉 이탈 감지',    tab:'sales', sub:'churn'},
+    {id:'schools',    t:'🏫 학교 분석',    tab:'sales', sub:'schools'},
+    {id:'dong',       t:'🏘️ 주민센터 분석',tab:'sales', sub:'dong'},
+    {id:'assembly',   t:'🏛️ 국회 분석',    tab:'sales', sub:'assembly'},
+    {id:'mofa',       t:'🌐 외교부 분석',  tab:'sales', sub:'mofa'},
+    {id:'contact',    t:'📈 영업 성과',    tab:'sales', sub:'contact'},
+    {id:'city',       t:'🏙️ 시청 영업현황',tab:'cityhall', ch:true},
+    {id:'cust',       t:'🏢 거래처 분석',  tab:'customers'},
+    {id:'prod',       t:'🏷️ 생산품 분석',  tab:'products'},
+    {id:'newcust',    t:'🌱 신규거래처 발굴', ph:true, d:'매출 데이터에서 신규 거래처 후보를 뽑고, 영업 진행 과정을 기록하는 곳이에요.', need:['타깃 후보 목록','통화·방문 같은 영업활동 기록','첫 주문·계약까지 연결']},
+    {id:'channel',    t:'🧭 판로 확대',    ph:true, d:'새로운 판로(공공기관·기업 등)를 후보로 정리하고, 확대 현황을 보는 곳이에요.', need:['판로 후보 분류','진행 단계','성과 집계']} ]},
+  'g-mgmt': { label:'경영', items:[
+    {id:'report', t:'📑 경영 리포트', tab:'report'},
+    {id:'all',    t:'🏢 전체 현황',   ph:true, d:'영업관리·물류관리·전략영업 세 팀의 핵심 숫자를 한 화면에 모아, 부장·대표가 회사 전체를 한눈에 보는 곳이에요.', need:['팀별 핵심 지표 요약','매출·미수금·배송·영업활동 한 줄 요약','팀별 대시보드로 바로가기']} ]}
+};
+const GRP = { last:{}, ph:null };
+const GRP_SALES_SUBS = ['coretarget','churn','schools','dong','assembly','mofa','contact'];
+const GRP_WO_ID = {inq:'inq', orders:'ord', pay:'pay', txn:'txn', invoice:'inv', customers:'cus', items:'itm', settings:'set'};
+
+function grpItemOk(it){
+  if(it.ph) return true;
+  if(it.admin && !(typeof woIsAdmin==='function' && woIsAdmin())) return false;
+  return canTab(it.tab);
+}
+function grpVisibleItems(g){
+  const d = GRP_DEFS[g]; if(!d) return [];
+  const real = d.items.filter(it=>!it.ph && grpItemOk(it));
+  if(!real.length) return [];               // 이 팀에서 볼 수 있는 화면이 하나도 없으면 팀 메뉴를 숨김
+  return d.items.filter(it=>grpItemOk(it));
+}
+// 현재 화면이 어느 팀의 어느 메뉴인지
+function grpOfTab(t){
+  if(t==='ph' && GRP.ph) return GRP.ph;
+  if(t==='report') return {g:'g-mgmt', id:'report'};
+  if(t==='ldash') return {g:'g-logi', id:'dash'};
+  if(t==='sdash') return {g:'g-strat', id:'dash'};
+  if(t==='order') return {g:'g-sales', id: GRP_WO_ID[WO.sub] || 'ord'};
+  if(t==='delivery' || t==='stmt'){
+    if(dlvSub==='stmt') return {g:'g-sales', id:'stmt'};
+    return {g:'g-logi', id: dlvSub==='map' ? 'mine' : dlvSub==='music' ? 'music' : 'wmap'};
+  }
+  if(t==='sales') return {g:'g-strat', id: GRP_SALES_SUBS.includes(currentSalesSub) ? currentSalesSub : 'coretarget'};
+  if(t==='cityhall') return {g:'g-strat', id:'city'};
+  if(t==='customers') return {g:'g-strat', id:'cust'};
+  if(t==='products') return {g:'g-strat', id:'prod'};
+  return {g:'g-sales', id:'dash'};
+}
+// 메뉴 항목에 맞게 하위 상태를 맞추고, 열어야 할 화면(tab)을 돌려줌
+function grpApply(g, it){
+  GRP.last[g] = it.id;
+  if(it.ph){ GRP.ph = {g, id:it.id}; return 'ph'; }
+  if(it.wo){ WO.sub = it.wo; WO.openId = undefined; WO.ed = null; }
+  if(it.dlv){ dlvSub = it.dlv; try{ dlvStop(); }catch(e){} }
+  if(it.sub){ currentSalesSub = it.sub; }
+  if(it.ch){ chSub = 'main'; }
+  return it.tab;
+}
+function grpGo(g, id){
+  const it = (GRP_DEFS[g]||{items:[]}).items.find(x=>x.id===id); if(!it) return;
+  goSection(grpApply(g, it));
+}
+function grpEntryTab(g){            // 권한 때문에 첫 화면을 다시 정할 때
+  const items = grpVisibleItems(g); const it = items.find(x=>!x.ph) || items[0];
+  return it ? grpApply(g, it) : 'summary';
+}
+function grpRenderSub(){
+  const host = document.getElementById('grpSub'); if(!host) return;
+  if(!ME || currentTab==='admin'){ host.hidden = true; host.dataset.sig=''; return; }
+  const cur = grpOfTab(currentTab), def = GRP_DEFS[cur.g];
+  const items = grpVisibleItems(cur.g);
+  const sig = cur.g+'|'+cur.id+'|'+items.map(x=>x.id).join(',');
+  if(host.dataset.sig===sig && !host.hidden) return;
+  host.dataset.sig = sig; host.hidden = !items.length;
+  host.innerHTML = `<div class="gs-in" role="tablist" aria-label="${def.label} 메뉴"><span class="gs-name">${def.label}</span>${items.map(it=>`<button type="button" role="tab" data-g="${cur.g}" data-i="${it.id}" aria-selected="${it.id===cur.id}"${it.ph?' class="ph"':''}>${it.t}${it.ph?'<em>준비중</em>':''}</button>`).join('')}</div>`;
+  const on = host.querySelector('button[aria-selected="true"]'); const sc = host.querySelector('.gs-in');
+  if(on && sc) sc.scrollLeft = Math.max(0, on.offsetLeft - 90);
+}
+function grpBind(){
+  const host = document.getElementById('grpSub');
+  if(host && !host.dataset.bound){
+    host.dataset.bound = '1';
+    host.addEventListener('click', e=>{ const b=e.target.closest('button[data-g]'); if(!b) return; grpGo(b.dataset.g, b.dataset.i); });
+  }
+  const nav = document.getElementById('tabs');
+  if(nav && !nav.dataset.grpBound){
+    nav.dataset.grpBound = '1';
+    nav.addEventListener('click', e=>{
+      const b = e.target.closest('button[data-tab]'); if(!b || !GRP_DEFS[b.dataset.tab]) return;
+      e.stopImmediatePropagation();
+      const g = b.dataset.tab, items = grpVisibleItems(g);
+      const last = items.find(x=>x.id===GRP.last[g] && !x.ph); const it = last || items.find(x=>!x.ph) || items[0]; if(!it) return;
+      goSection(grpApply(g, it));
+    }, true);
+  }
+}
+function grpRenderPh(){
+  const el = document.getElementById('view-ph'); if(!el) return;
+  const cur = GRP.ph || {g:'g-sales', id:'cs'};
+  const it = GRP_DEFS[cur.g].items.find(x=>x.id===cur.id) || {t:'', d:'', need:[]};
+  el.innerHTML = `<div class="panel gph">
+    <div class="gph-ic">🛠️</div>
+    <h2 class="gph-t">${it.t} <span class="gph-b">준비중</span></h2>
+    <p class="gph-d">${it.d}</p>
+    <div class="gph-n"><b>만들 때 들어갈 내용</b><ul>${(it.need||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <p class="muted small">${GRP_DEFS[cur.g].label} 팀 메뉴의 자리만 먼저 잡아둔 칸이에요. 아직 눌러도 기능은 없어요.</p>
+  </div>`;
 }
 
 </script>
