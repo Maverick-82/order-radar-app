@@ -2533,6 +2533,13 @@ html,body{overscroll-behavior-y:contain}
 #ptr.go{background:#e5171f}
 html[data-theme="dark"] .rfbtn{background:#1c1f2c;border-color:#333848;color:#e6e8ef}
 
+/* v4.39 결제조건 태그 */
+.wo-st.kind{background:rgba(120,130,150,.14);color:var(--ink-soft,#556)}
+.wo-st.kind.k-card{background:rgba(20,150,110,.14);color:#0b7a58}
+.wo-st.kind.k-visit{background:rgba(230,140,20,.16);color:#a35f00}
+.wo-st.kind.k-nara{background:rgba(70,100,220,.14);color:#2f4cc4}
+.ws-act .btn.p{background:var(--accent,#2f6df6);color:#fff;border-color:transparent;white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -2605,7 +2612,7 @@ html[data-theme="dark"] .rfbtn{background:#1c1f2c;border-color:#333848;color:#e6
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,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" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.38</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.39</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
@@ -3375,10 +3382,10 @@ function upParseOrders(rows, fname){
   const hi = rows.findIndex(r=>r && upNorm(r[0])==='일자-No.');
   if(hi<0) throw new Error('헤더(일자-No.)를 찾지 못했습니다. 주문서현황 파일이 맞습니까?');
   const H = (rows[hi]||[]).map(upNorm), f = n=>H.indexOf(n);
-  const ix = {cust:f('거래처명'),icode:f('품목코드'),iname:f('품목명(규격)'),sup:f('구매처명'),qty:f('수량'),price:f('단가'),amt:f('공급가액'),summ:f('적요'),addr:f('주소1'),note:f('비고(배송지)'),contact:f('담당자/연락처'),ref:f('참조'),status:f('진행상태')};
+  const ix = {cust:f('거래처명'),icode:f('품목코드'),iname:f('품목명(규격)'),sup:f('구매처명'),qty:f('수량'),price:f('단가'),amt:f('공급가액'),summ:f('적요'),addr:f('주소1'),note:f('비고(배송지)'),contact:f('담당자/연락처'),ref:f('참조'),status:f('진행상태'),terms:(f('결제조건')>=0?f('결제조건'):f('결제 조건'))};
   const miss = ['cust','icode','iname','qty','amt'].filter(k=>ix[k]<0); if(miss.length) throw new Error('필요한 열을 못 찾았습니다: '+miss.join(', '));
   const g = (r,k)=>ix[k]>=0 ? upClean(r[ix[k]]) : null;
-  const map = new Map(); let total=null, skipped=0, allQ=0, allA=0, bad=0;
+  const map = new Map(), termMap = new Map(); let total=null, skipped=0, allQ=0, allA=0, bad=0;
   for(let i=hi+1;i<rows.length;i++){
     const r = rows[i]; if(!r) continue; const key = upClean(r[0]); if(!key) continue;
     if(key==='총합계'){ total = {qty:upNum(r[ix.qty]), amt:upNum(r[ix.amt])}; continue; }
@@ -3387,6 +3394,7 @@ function upParseOrders(rows, fname){
     allQ += q; allA += a;
     const cust = g(r,'cust'); if(!cust){ skipped++; continue; }
     const date = `${m[1]}-${m[2]}-${m[3]}`, no = +m[4], icode = g(r,'icode')||'';
+    { const tv = g(r,'terms'); if(tv && !termMap.has(date+'|'+no)) termMap.set(date+'|'+no, {order_date:date, order_no:no, pay_terms:String(tv).trim()}); }
     const k = date+'|'+no+'|'+cust+'|'+icode;
     const price = ix.price>=0 ? upNum(r[ix.price]) : null;
     const cur = map.get(k);
@@ -3399,7 +3407,7 @@ function upParseOrders(rows, fname){
   const lines = [...map.values()];
   const sumQ = lines.reduce((s,l)=>s+l.quantity,0), sumA = lines.reduce((s,l)=>s+l.supply_amount,0);
   const dates = lines.map(l=>l.order_date).sort();
-  return {name:fname,lines,skipped,total,sumQ,sumA,bad,allQ,allA,from:dates[0],to:dates[dates.length-1],
+  return {name:fname,lines,skipped,total,sumQ,sumA,bad,allQ,allA,from:dates[0],to:dates[dates.length-1],terms:[...termMap.values()],hasTerms:ix.terms>=0,
     check: total ? (total.qty===allQ && total.amt===allA ? 'ok' : 'bad') : 'none'};
 }
 
@@ -3568,6 +3576,11 @@ async function upRunOrders(){
       await upCall('주문서 입력',()=>sb.from('orders').upsert(part,{onConflict:'order_date,order_no,customer_name,item_code'}));
       done += part.length; upLog(`주문서 입력 ${upFmt(done)} / ${upFmt(rows.length)}`);
     }
+    // 결제조건(신용카드완료·방문카드·나라빌·무통장)은 별도 표(wo_order_terms)에 저장 → 앱 주문(wo_orders)의 결제조건에 반영
+    if(p.hasTerms){
+      try{ let n=0; for(const part of upChunk(p.terms||[],500)){ const r=await sb.from('wo_order_terms').upsert(part.map(t=>({...t,updated_at:now})),{onConflict:'order_date,order_no'}); if(r.error) throw r.error; n+=part.length; } upLog(`결제조건 ${upFmt(n)}건 저장`); }
+      catch(e){ upLog('결제조건 저장 실패(주문서 자체는 정상 입력됨): '+(e&&e.message||e)); }
+    } else upLog('※ 이 파일에서 "결제조건" 열을 찾지 못했어요 (결제조건 구분 없이 입력됨)');
   }
 }
 async function upRunSales(){
@@ -9006,8 +9019,26 @@ const woSyncOrd = { t:0, busy:null };
 async function woSyncOrders(force){
   if(!force && Date.now()-woSyncOrd.t < 60000) return null;
   if(woSyncOrd.busy) return woSyncOrd.busy;
-  woSyncOrd.busy = (async()=>{ try{ const r = await sb.rpc('wo_sync_orders',{p_from:'2026-12-01'}); woSyncOrd.t = Date.now(); if(r.error) return {error:r.error}; const d=r.data||{}; if((d.new_orders||0)>0 || (d.marked_sold||0)>0){ WO.orders=null; WO.pay=null; WO.inv=null; try{ woFlowCache.t=0; }catch(e){} } return d; }catch(e){ return {error:e}; } finally{ woSyncOrd.busy=null; } })();
+  woSyncOrd.busy = (async()=>{ try{ const r = await sb.rpc('wo_sync_orders',{p_from:'2026-12-01'}); woSyncOrd.t = Date.now(); if(r.error) return {error:r.error}; const d=r.data||{}; if((d.new_orders||0)>0 || (d.marked_sold||0)>0 || (d.terms||0)>0 || (d.card_paid||0)>0){ WO.orders=null; WO.pay=null; WO.inv=null; try{ woFlowCache.t=0; }catch(e){} } return d; }catch(e){ return {error:e}; } finally{ woSyncOrd.busy=null; } })();
   return woSyncOrd.busy;
+}
+// ---- 결제조건 (주문현황의 결제조건 → wo_orders.pay_terms) ----
+//  신용카드완료: 이미 결제됨(입금확인·계산서 불필요) / 방문카드: 현장 결제 → 영수증 확인 후 입금확인 버튼 / 나라빌: 청구(계산서) 후 입금확인 / 무통장: 통장 입출금 내역으로 확인
+const WO_PAYK = { bank:{l:'무통장',ic:'🏦'}, card:{l:'신용카드완료',ic:'💳'}, visit:{l:'방문카드',ic:'🧾'}, nara:{l:'나라빌',ic:'🏛️'} };
+function woPayKind(o){ const s=String((o&&o.pay_terms)||'').replace(/\s/g,''); if(/방문/.test(s)) return 'visit'; if(/신용|카드/.test(s)) return 'card'; if(/나라/.test(s)) return 'nara'; return 'bank'; }
+const woNoInv = o => { const k=woPayKind(o); return k==='card'||k==='visit'; };   // 세금계산서가 필요 없는 결제
+const woKindTag = o => { const k=woPayKind(o), m=WO_PAYK[k]; return `<span class="wo-st kind k-${k}">${m.ic} ${m.l}</span>`; };
+// 방문카드(영수증 확인) · 나라빌(청구 후) 입금확인 버튼으로 처리
+async function woConfirmPay(o){
+  const k=woPayKind(o), bal=woBal(o);
+  if(!(bal>0)){ toast('이미 입금 처리된 주문이에요'); return false; }
+  if(k==='nara' && o.status!=='청구' && o.status!=='입금완료'){ toast('나라빌은 먼저 계산서를 청구한 뒤에 입금확인을 할 수 있어요'); return false; }
+  const msg = k==='visit' ? `${o.customer_name} · ${woWon(bal)}원\n현장 카드 결제 영수증을 확인했나요?\n확인했으면 입금 확인으로 처리해요. (세금계산서는 필요 없어요)` : `${o.customer_name} · ${woWon(bal)}원\n나라빌 입금을 확인했나요?\n확인했으면 입금 확인으로 처리해요.`;
+  if(!confirm(msg)) return false;
+  const r = await sb.from('wo_payments').insert({order_id:o.id, method:k==='visit'?'카드':'계좌이체', amount:bal, paid_date:woToday(), matched_by:'manual', note:k==='visit'?'방문카드 - 현장 결제·영수증 확인':'나라빌 청구 후 입금 확인'});
+  if(r.error){ toast('저장 실패: '+woMsg(r.error)); return false; }
+  WO.orders=null; WO.pay=null; WO.inv=null; try{ woFlowCache.t=0; }catch(e){}
+  toast('입금 확인으로 처리했어요'); return true;
 }
 const woIsAdmin = ()=> !!(ME && ME.role==='admin');
 const woBal = o => Math.max(0, (Number(o.total)||0) - (Number(o.paid_total)||0));
@@ -9486,7 +9517,7 @@ function woOrderRow(o){
     <div><div class="no">${esc(o.doc_no)}</div><div class="dt">${esc(o.doc_date||'')}</div></div>
     <div class="nm">${esc(o.customer_name)}${o.dept?` <span class="muted" style="font-weight:700">· ${esc(o.dept)}</span>`:''}<small>${esc(o.channel)}${o.mall_order_no?' · 쇼핑몰 '+esc(o.mall_order_no):''}${o.contact?' · '+esc(o.contact):''}</small><small class="muted">🕘 ${esc(woWho(o.updated_by_name||o.created_by_name, o.updated_at||o.created_at))}</small>${(o._dq&&o._dq.length)?`<small class="wo-dq">⚠ 정리 필요 · ${o._dq.map(esc).join(' · ')}</small>`:''}</div>
     <div class="am">${woWon(o.total)}원${ps==='part'||ps==='none'?`<small>미수금 ${woWon(woBal(o))}원</small>`:''}</div>
-    <div class="st"><span class="wo-st">${esc(o.status)}</span>${o.sold_date?'<span class="wo-st sold">판매완료</span>':''}${ps==='part'?'<span class="wo-st pay part">일부입금</span>':ps==='none'?'<span class="wo-st pay">미입금</span>':''}<small class="nh">${esc(woNextHint(o))}</small></div></div>`;
+    <div class="st"><span class="wo-st">${esc(o.status)}</span>${o.sold_date?'<span class="wo-st sold">판매완료</span>':''}${(o.pay_terms && woPayKind(o)!=='bank')?woKindTag(o):''}${ps==='part'?'<span class="wo-st pay part">일부입금</span>':ps==='none'?'<span class="wo-st pay">미입금</span>':''}<small class="nh">${esc(woNextHint(o))}</small></div></div>`;
 }
 async function woRenderList(){
   const body = document.getElementById('woBody');
@@ -9645,7 +9676,7 @@ function woRenderEdit(){
       <div><label class="wo-lb">주문 경로</label><select class="wo-in" data-o="channel"${dis}>${WO_CHANNELS.map(c=>`<option${o.channel===c?' selected':''}>${c}</option>`).join('')}</select></div>
       <div><label class="wo-lb">쇼핑몰 주문번호 <span class="muted">(쇼핑몰 주문일 때)</span></label>${inp('mall_order_no','예: 20261126-15351918')}</div>
       <div><label class="wo-lb">주문 날짜</label><input class="wo-in" type="date" data-o="doc_date" value="${esc(o.doc_date)}"${dis}></div>
-      <div><label class="wo-lb">결제조건</label>${inp('pay_terms','')}</div>
+      <div><label class="wo-lb">결제조건</label>${inp('pay_terms','신용카드완료 · 방문카드 · 나라빌 · 무통장','list="woPT"')}<datalist id="woPT"><option value="무통장"><option value="신용카드완료"><option value="방문카드"><option value="나라빌"></datalist></div>
       <div><label class="wo-lb">납품기한</label>${inp('due_period','예: 12.01~12.18')}</div>
       <div><label class="wo-lb">납품지정일</label><input class="wo-in" type="date" data-o="due_date" value="${esc(o.due_date)}"${dis}></div>
       <div><label class="wo-lb">과세 구분</label><select class="wo-in" data-o="tax_type"${dis}><option${o.tax_type==='면세'?' selected':''}>면세</option><option${o.tax_type==='과세'?' selected':''}>과세</option></select></div>
@@ -10471,7 +10502,8 @@ async function woLoadPay(){
   for(let i=0;i<oids.length;i+=100){ const r=await sb.from('wo_orders').select('id,doc_no,customer_name').in('id',oids.slice(i,i+100)); (r.data||[]).forEach(o=>onames.set(o.id,o)); }
   allPay.forEach(({k,p})=>{ const o=onames.get(p.order_id)||{}; if(!links.has(k)) links.set(k,[]); links.get(k).push({order_id:p.order_id,doc_no:o.doc_no,customer_name:o.customer_name,amount:p.amount}); });
   const aliasMap=new Map(); (al.data||[]).forEach(a=>{ if(!aliasMap.has(a.customer_id)) aliasMap.set(a.customer_id,[]); aliasMap.get(a.customer_id).push(woNorm(a.alias)); });
-  WO.pay={bank,card,open,unpaid:open.filter(o=>(o.status==='납품'||o.status==='청구')&&woBal(o)>0),assigned,aliasMap,links};
+  const unpaid=open.filter(o=>(o.status==='납품'||o.status==='청구')&&woBal(o)>0);
+  WO.pay={bank,card,open,unpaid,matchable:unpaid.filter(o=>woPayKind(o)==='bank'),assigned,aliasMap,links};
 }
 const woTxKey = (k,t)=> (k==='bank'?'b':'c')+t.id;
 function woPendingTx(){
@@ -10494,7 +10526,7 @@ function woTxCard(p){
   if(p.cancel) return `<div class="wo-card" data-tx="${key}"><div class="wo-row"><span class="wo-st pay" style="--sc:var(--cat-orange)">카드 취소</span><b>${esc(t.approved_date)}</b><b>${esc(who)}</b><b style="color:var(--bad)">${woWon(t.amount)}원</b><span class="wo-sp"></span>
     <button class="wo-btn sm" type="button" data-cancelpay="1">연결된 입금 취소하기</button><button class="wo-btn sm" type="button" data-ign="1">확인 끝</button></div>
     <div class="small muted" style="margin-top:6px">이 취소와 같은 승인번호(${esc(t.approval_no||'-')})로 확인 처리한 입금이 있으면 취소해야 미수금이 바로잡혀요.</div></div>`;
-  const m = woMatchTx({amount:p.rem, depositor:t.depositor, buyer:t.buyer, memo:t.memo}, WO.pay.unpaid, WO.pay.aliasMap);
+  const m = woMatchTx({amount:p.rem, depositor:t.depositor, buyer:t.buyer, memo:t.memo}, WO.pay.matchable, WO.pay.aliasMap);
   p.m=m;
   return `<div class="wo-card" data-tx="${key}"><div class="wo-row" style="gap:6px 14px"><span class="wo-st" style="--sc:${isBank?'var(--accent)':'var(--cat-violet)'}">${isBank?'🏦 통장':'💳 카드'}</span><b>${esc(isBank?t.tx_date:t.approved_date)}</b><b style="font-size:16px">${esc(who)}</b>
     <span class="wo-sp"></span><b style="font-size:20px;font-variant-numeric:tabular-nums">${woWon(p.rem)}원</b>${p.rem!==Number(t.amount)?`<span class="small muted">(전체 ${woWon(t.amount)}원 중 남은 금액)</span>`:''}</div>
@@ -10517,9 +10549,10 @@ async function woRenderPay(force){
   <div class="wo-card"><h2>2. 입금 확인 대상 <small>${pend.length?pend.length+'건':'모두 확인 완료'}</small></h2>
     ${pend.length?`<div id="wpPend">${pend.slice(0,30).map(woTxCard).join('')}${pend.length>30?`<div class="small muted">앞 30건만 보여요 (전체 ${pend.length}건)</div>`:''}</div>`:'<div class="wo-hint">등록된 입금은 전부 주문과 확인 처리됐어요. 새 내역을 등록하면 여기에 나타나요.</div>'}</div>
   <div class="wo-card"><h2>3. 미수금 <small>납품 또는 청구까지 했는데 아직 입금이 없는 주문</small></h2>
-    ${P.unpaid.length?`<div class="wo-list">${P.unpaid.slice().sort((a,b)=>a.doc_date<b.doc_date?-1:1).slice(0,60).map(o=>{ const d=woAge(o.doc_date); return woOrderRow(o).replace('<div class="st">',`<div class="st"><span class="wo-st pay${d>=30?'':' part'}">${d}일 경과</span>`); }).join('')}</div>`:'<div class="wo-hint">미수금이 없어요.</div>'}</div>
+    ${P.unpaid.length?`<div class="wo-list">${P.unpaid.slice().sort((a,b)=>a.doc_date<b.doc_date?-1:1).slice(0,60).map(o=>{ const d=woAge(o.doc_date); const k=woPayKind(o); const btn=(k==='visit'||(k==='nara'&&o.status==='청구'))?`<button class="wo-btn sm" type="button" data-oconf="${o.id}">${k==='visit'?'🧾 영수증 확인 → 입금확인':'🏛️ 입금확인'}</button>`:(k==='nara'?'<small class="muted">청구(계산서) 후 입금확인</small>':''); return woOrderRow(o).replace('<div class="st">',`<div class="st"><span class="wo-st pay${d>=30?'':' part'}">${d}일 경과</span>${btn}`); }).join('')}</div>`:'<div class="wo-hint">미수금이 없어요.</div>'}</div>
   <details class="wo-more"><summary>🧾 등록된 거래내역 보기 (통장 ${P.bank.length} · 카드 ${P.card.length})</summary><div>${woTxLog()}</div></details>`;
   body.onclick = async e=>{
+    const oc=e.target.closest('[data-oconf]'); if(oc){ e.stopPropagation(); const o=P.unpaid.find(x=>x.id===Number(oc.dataset.oconf)); if(o && await woConfirmPay(o)) woRenderPay(true); return; }
     const card=e.target.closest('[data-tx]'); const act=e.target;
     if(card){
       const key=card.dataset.tx; const p=pend.find(x=>woTxKey(x.kind,x.t)===key); if(!p) return;
@@ -10637,7 +10670,7 @@ async function woAutoRun(newRows, kind){
   const P=WO.pay; let done=0, need=0;
   const list=newRows.filter(t=>kind==='bank'?t.kind==='in':t.kind==='approve').sort((a,b)=>(kind==='bank'?a.tx_date:a.approved_date)<(kind==='bank'?b.tx_date:b.approved_date)?-1:1);
   for(const t of list){
-    const m=woMatchTx({amount:t.amount,depositor:t.depositor,buyer:t.buyer,memo:t.memo}, P.unpaid.filter(o=>woBal(o)>0), P.aliasMap);
+    const m=woMatchTx({amount:t.amount,depositor:t.depositor,buyer:t.buyer,memo:t.memo}, P.matchable.filter(o=>woBal(o)>0), P.aliasMap);
     if(m.auto){ const c=m.cands[0], o=c.orders[0], a=Math.min(Number(t.amount),woBal(o));
       const r=await sb.from('wo_payments').insert({order_id:o.id,method:kind==='bank'?'계좌이체':'카드',amount:a,paid_date:kind==='bank'?t.tx_date:t.approved_date,bank_tx_id:kind==='bank'?t.id:null,card_tx_id:kind==='card'?t.id:null,matched_by:'auto',score:c.score});
       if(!r.error){ o.paid_total=(Number(o.paid_total)||0)+a; done++; P.assigned.set((kind==='bank'?'b':'c')+t.id,a); continue; }
@@ -10783,7 +10816,7 @@ async function woLoadInvoice(){
   if(a.error||b.error) throw (a.error||b.error);
   const ids=[...new Set((b.data||[]).map(i=>i.customer_id).filter(Boolean).concat((a.data||[]).map(o=>o.customer_id).filter(Boolean)))];
   const c=ids.length ? await sb.from('wo_customers').select('id,code,name,biz_no,rep,addr,email').in('id',ids) : {data:[]};
-  WO.inv={pending:a.data||[], list:b.data||[], cust:new Map((c.data||[]).map(x=>[x.id,x])), sel:new Set(), selInv:new Set(), mode:'group'};
+  WO.inv={pending:(a.data||[]).filter(o=>!woNoInv(o)), list:b.data||[], cust:new Map((c.data||[]).map(x=>[x.id,x])), sel:new Set(), selInv:new Set(), mode:'group'};
 }
 const woInvSt = {발행대기:'var(--cat-orange)',발행요청:'var(--cat-violet)',발행완료:'var(--good)',취소:'var(--bad)'};
 async function woRenderInvoice(force){
@@ -11139,21 +11172,21 @@ document.addEventListener('click', e=>{ const b=e.target.closest('[data-flow]');
 async function woFlowLoad(force){
   if(!force && woFlowCache.c && Date.now()-woFlowCache.t<15000) return woFlowCache.c;
   try{ await woSyncOrders(); }catch(e){}
-  const q = await woAll(()=>sb.from('wo_orders').select('id,status,sold_date,ship_type,total,paid_total').neq('status','견적').neq('status','취소').gte('doc_date',WD_FROM).order('id'));
+  const q = await woAll(()=>sb.from('wo_orders').select('id,status,sold_date,ship_type,total,paid_total,pay_terms').neq('status','견적').neq('status','취소').gte('doc_date',WD_FROM).order('id'));
   const R = q.data||[], sold = R.filter(o=>o.sold_date), unsold = R.filter(o=>!o.sold_date);
   const inv = new Map(); const ids = sold.map(o=>o.id);
   for(let i=0;i<ids.length;i+=100){ try{ const r = await sb.from('wo_invoice_orders').select('order_id, wo_invoices(status)').in('order_id',ids.slice(i,i+100)); (r.data||[]).forEach(x=>{ const st=x.wo_invoices&&x.wo_invoices.status; if(st && st!=='취소'){ const cur=inv.get(x.order_id); if(!cur||st==='발행완료') inv.set(x.order_id,st); } }); }catch(e){} }
   const payDone = o => o.status==='입금완료' || (Number(o.total)||0)-(Number(o.paid_total)||0)<=0;
-  const invSt = o => inv.get(o.id) || ((o.status==='청구'||o.status==='입금완료') ? '발행완료' : '미발행');
+  const invSt = o => woNoInv(o) ? '불필요' : inv.get(o.id) || ((o.status==='청구'||o.status==='입금완료') ? '발행완료' : '미발행');
   const c = {
     sort: unsold.filter(o=>o.status==='주문' && !o.ship_type).length,
     our:  unsold.filter(o=>o.status==='주문' && o.ship_type==='우리배송').length,
     fac:  unsold.filter(o=>o.status==='주문' && o.ship_type==='시설직납').length,
     wait: unsold.filter(o=>o.status!=='주문').length,
     sold: sold.length,
-    pay:  sold.filter(o=>!payDone(o)).length,
+    pay:  sold.filter(o=>!payDone(o) && !(woPayKind(o)==='nara' && invSt(o)==='미발행')).length,
     inv:  sold.filter(o=>invSt(o)==='미발행').length,
-    done: sold.filter(o=>payDone(o) && invSt(o)==='발행완료').length };
+    done: sold.filter(o=>payDone(o) && (invSt(o)==='발행완료'||invSt(o)==='불필요')).length };
   woFlowCache.c = c; woFlowCache.t = Date.now(); return c;
 }
 function woFlowHtml(c, active){
@@ -11277,28 +11310,32 @@ async function wsdLoad(){
 }
 // 입금 상태 / 계산서 상태 (판매완료 주문 기준)
 const wsdPay = o => o.status==='입금완료' || woBal(o)<=0 ? 'done' : ((Number(o.paid_total)||0)>0 ? 'part' : 'none');
-const wsdInv = o => WSD.inv.get(o.id) || (o.status==='청구'||o.status==='입금완료' ? '발행완료' : '미발행');
+const wsdInv = o => woNoInv(o) ? '불필요' : WSD.inv.get(o.id) || (o.status==='청구'||o.status==='입금완료' ? '발행완료' : '미발행');
+const wsdIvOk = v => v==='발행완료' || v==='불필요';
+// 입금 확인이 필요한 주문 (나라빌은 청구 후에 입금확인)
+const wsdPayNeed = o => wsdPay(o)!=='done' && !(woPayKind(o)==='nara' && wsdInv(o)==='미발행');
 function wsdFiltered(){
   const q = woNorm(WSD.q);
   return WSD.rows.filter(o=>{
     const p = wsdPay(o), iv = wsdInv(o);
-    if(WSD.f==='need' && !(p!=='done' || iv==='미발행' || iv==='발행대기' || iv==='발행요청')) return false;
-    if(WSD.f==='pay' && p==='done') return false;
+    if(WSD.f==='need' && !(p!=='done' || !wsdIvOk(iv))) return false;
+    if(WSD.f==='pay' && !wsdPayNeed(o)) return false;
     if(WSD.f==='inv' && !(iv==='미발행')) return false;
-    if(WSD.f==='done' && !(p==='done' && iv==='발행완료')) return false;
+    if(WSD.f==='done' && !(p==='done' && wsdIvOk(iv))) return false;
     if(q && !woNorm([o.doc_no,o.customer_name,o.dept,o.sold_no].join(' ')).includes(q)) return false;
     return true; });
 }
-const wsdPayTag = o => { const p = wsdPay(o); return p==='done' ? '<span class="wo-st pay done">입금완료</span>' : p==='part' ? `<span class="wo-st pay part">일부입금 · 미수 ${woWon(woBal(o))}원</span>` : '<span class="wo-st pay">미입금</span>'; };
-const wsdInvTag = o => { const v = wsdInv(o); return `<span class="wo-st ${v==='발행완료'?'inv done':'inv'}">${v==='미발행'?'계산서 미발행':'계산서 '+v}</span>`; };
+const wsdPayTag = o => { const p = wsdPay(o); if(p!=='done' && woPayKind(o)==='nara' && wsdInv(o)==='미발행') return '<span class="wo-st pay">청구 후 입금확인</span>'; return p==='done' ? '<span class="wo-st pay done">입금완료</span>' : p==='part' ? `<span class="wo-st pay part">일부입금 · 미수 ${woWon(woBal(o))}원</span>` : '<span class="wo-st pay">미입금</span>'; };
+const wsdInvTag = o => { const v = wsdInv(o); if(v==='불필요') return '<span class="wo-st inv done">계산서 불필요</span>'; return `<span class="wo-st ${v==='발행완료'?'inv done':'inv'}">${v==='미발행'?'계산서 미발행':'계산서 '+v}</span>`; };
+const wsdConfBtn = o => { const k=woPayKind(o); if(wsdPay(o)==='done') return ''; if(k==='visit') return `<button class="btn p" type="button" data-pconf="${o.id}" title="현장에서 카드 결제 후 영수증을 확인했을 때">🧾 영수증 확인 → 입금확인</button>`; if(k==='nara' && wsdInv(o)!=='미발행') return `<button class="btn p" type="button" data-pconf="${o.id}" title="나라빌 청구 후 입금을 확인했을 때">🏛️ 입금확인</button>`; return ''; };
 function wsdDraw(){
   const el = document.getElementById('view-wsold'); if(!el) return;
   const R = WSD.rows;
-  const nPay = R.filter(o=>wsdPay(o)!=='done'), nInv = R.filter(o=>wsdInv(o)==='미발행'), nDone = R.filter(o=>wsdPay(o)==='done' && wsdInv(o)==='발행완료');
+  const nPay = R.filter(wsdPayNeed), nInv = R.filter(o=>wsdInv(o)==='미발행'), nDone = R.filter(o=>wsdPay(o)==='done' && wsdIvOk(wsdInv(o)));
   const sum = (a,f)=>a.reduce((s,o)=>s+(f?f(o):Number(o.total)||0),0);
   const P = wsdFiltered(), isAdm = woIsAdmin();
   const chip = (k,l)=>`<button class="chip" type="button" data-wf="${k}" aria-pressed="${WSD.f===k}">${l}</button>`;
-  const canMake = P.filter(o=>WSD.sel.has(o.id) && o.status==='납품' && wsdInv(o)==='미발행');
+  const canMake = P.filter(o=>WSD.sel.has(o.id) && o.status==='납품' && wsdInv(o)==='미발행' && !woNoInv(o));
   el.innerHTML = `${woFlowHtml(WSD.flow,'sold')}
   <div class="wo-kv wsd-kv">
     <div><div class="k">판매완료 (판매현황 반영)</div><div class="v">${num(R.length)}건</div><div class="small muted">${woWon(sum(R))}원</div></div>
@@ -11307,7 +11344,7 @@ function wsdDraw(){
     <div><div class="k">모두 끝난 주문</div><div class="v good">${num(nDone.length)}건</div><div class="small muted">입금·계산서 완료</div></div></div>
   <div class="wo-card">
     <h2>✅ 판매완료 주문 <small>판매 업로드로 판매가 확인된 주문 · 여기서 입금·계산서로 넘겨요</small></h2>
-    <div class="ws-chips">${chip('need',`처리 필요 ${num(R.filter(o=>wsdPay(o)!=='done'||wsdInv(o)!=='발행완료').length)}`)}${chip('pay',`입금 확인 ${nPay.length}`)}${chip('inv',`계산서 미발행 ${nInv.length}`)}${chip('done',`모두 끝남 ${nDone.length}`)}${chip('all',`전체 ${R.length}`)}${chip('wait',`⏳ 판매 입력 대기 ${(WSD.wait||[]).length}`)}
+    <div class="ws-chips">${chip('need',`처리 필요 ${num(R.filter(o=>wsdPay(o)!=='done'||!wsdIvOk(wsdInv(o))).length)}`)}${chip('pay',`입금 확인 ${nPay.length}`)}${chip('inv',`계산서 미발행 ${nInv.length}`)}${chip('done',`모두 끝남 ${nDone.length}`)}${chip('all',`전체 ${R.length}`)}${chip('wait',`⏳ 판매 입력 대기 ${(WSD.wait||[]).length}`)}
       <input class="pf-in" id="wsd-q" placeholder="거래처 · 주문번호 · 판매번호 검색" value="${esc(WSD.q)}" style="max-width:260px"></div>
     ${WSD.f==='wait' ? wsdWaitHtml() : `
     ${isAdm?`<div class="ws-bulk"><label class="ws-all"><input type="checkbox" id="wsd-all"> 보이는 주문 전체 선택</label>
@@ -11317,13 +11354,14 @@ function wsdDraw(){
       <label class="ws-ck">${isAdm?`<input type="checkbox" data-ck="${o.id}" ${WSD.sel.has(o.id)?'checked':''}>`:''}</label>
       <div class="ws-bd"><div class="ws-nm">${esc(o.customer_name)}${o.dept?` <span class="muted">· ${esc(o.dept)}</span>`:''} <span class="small muted">${esc(o.doc_no)}</span></div>
         <div class="small muted">판매 ${esc(woMd(o.sold_date))}${o.sold_no?'-'+esc(o.sold_no):''} · 주문 ${esc(woMd(o.doc_date))} · <b>${woWon(o.total)}원</b>${o.ship_type?` · ${o.ship_type==='우리배송'?'🚚':'🏭'} ${esc(o.ship_type)}`:''}</div>
-        <div class="wsd-tags">${wsdPayTag(o)}${wsdInvTag(o)}</div></div>
-      <div class="ws-act"><button class="btn" type="button" data-go="${wsdPay(o)==='done'?'txn':'pay'}" title="입금 확인">💰</button><button class="btn" type="button" data-go="inv" title="계산서">🧾</button><button class="btn" type="button" data-open="${o.id}" title="주문서 열기">📋</button></div></div>`).join('')}</div>${P.length>WSD.lim?`<div style="padding:10px;text-align:center"><button class="btn" type="button" id="wsd-more">더 보기 (${WSD.lim}/${P.length})</button></div>`:''}`
+        <div class="wsd-tags">${woKindTag(o)}${wsdPayTag(o)}${wsdInvTag(o)}</div></div>
+      <div class="ws-act">${wsdConfBtn(o)}<button class="btn" type="button" data-go="${wsdPay(o)==='done'?'txn':'pay'}" title="입금 확인">💰</button>${woNoInv(o)?'':'<button class="btn" type="button" data-go="inv" title="계산서">🧾</button>'}<button class="btn" type="button" data-open="${o.id}" title="주문서 열기">📋</button></div></div>`).join('')}</div>${P.length>WSD.lim?`<div style="padding:10px;text-align:center"><button class="btn" type="button" id="wsd-more">더 보기 (${WSD.lim}/${P.length})</button></div>`:''}`
       : `<div class="dlv-empty" style="padding:22px 6px"><b>${WSD.f==='need'?'처리할 주문이 없어요 🎉':'조건에 맞는 주문이 없어요'}</b></div>`}`}
   </div>`;
   el.onclick = async e=>{
     const wf = e.target.closest('[data-wf]'); if(wf){ WSD.f = wf.dataset.wf; WSD.lim = 200; return wsdDraw(); }
     if(e.target.id==='wsd-more'){ WSD.lim += 300; return wsdDraw(); }
+    const pc = e.target.closest('[data-pconf]'); if(pc){ const o = WSD.rows.find(x=>x.id===Number(pc.dataset.pconf)); if(o && await woConfirmPay(o)) await renderWoSold(true); return; }
     const go = e.target.closest('[data-go]'); if(go) return grpGo('g-sales', go.dataset.go);
     const op = e.target.closest('[data-open]'); if(op) return wdOpenOrder(Number(op.dataset.open));
     const ck = e.target.closest('[data-ck]'); if(ck){ const id = Number(ck.dataset.ck); if(ck.checked) WSD.sel.add(id); else WSD.sel.delete(id); return wsdDraw(); }
