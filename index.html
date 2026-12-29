@@ -2540,6 +2540,39 @@ html[data-theme="dark"] .rfbtn{background:#1c1f2c;border-color:#333848;color:#e6
 .wo-st.kind.k-nara{background:rgba(70,100,220,.14);color:#2f4cc4}
 .ws-act .btn.p{background:var(--accent,#2f6df6);color:#fff;border-color:transparent;white-space:nowrap}
 
+/* v4.40 업로드 상자 */
+.uf-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed var(--line-2);border-radius:16px;padding:30px 18px;background:var(--surface-2);cursor:pointer;transition:border-color .15s,background .15s}
+.uf-drop:hover,.uf-drop.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.uf-drop.over{border-style:solid}
+.uf-ic{font-size:30px;line-height:1;filter:grayscale(.15)}
+.uf-t{font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.4}
+.uf-s{font-size:12.5px;color:var(--muted);font-weight:600}
+.uf-drop.compact{flex-direction:row;gap:8px;padding:9px 16px;border-radius:12px}
+.uf-drop.compact .uf-ic{font-size:18px}.uf-drop.compact .uf-t{font-size:13px}
+.uf-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:10px 2px 0}
+.wo-g>.uf-drop{min-width:0}
+/* v4.40 가입자 관리 카드 */
+.adm-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.adm-top h2{margin:0;font-size:18px}
+.adm-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.adm-st{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:2px}
+.adm-st b{font-size:22px;font-variant-numeric:tabular-nums;line-height:1.1}.adm-st span{font-size:12px;color:var(--muted);font-weight:700}
+.adm-st.ok b{color:var(--good,#1a8f4a)}.adm-st.wait.on{border-color:var(--warn,#e0a100);background:color-mix(in srgb,var(--warn,#e0a100) 10%,var(--surface))}.adm-st.wait.on b{color:var(--warn,#b07d00)}
+.adm-grp{font-size:13.5px;font-weight:800;margin:16px 2px 8px}.adm-grp b{color:var(--accent-ink,var(--accent))}
+.adm-card{padding:14px 16px}
+.adm-card .adm-head{flex-wrap:nowrap;gap:12px}
+.adm-av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent-soft,#e8eefc);color:var(--accent-ink,#2f4cc4);display:grid;place-items:center;font-weight:800;font-size:16px}
+.adm-av.adm{background:#1b1f2a;color:#fff}
+.adm-who{flex:1;min-width:0}.adm-who .adm-nameinp{width:100%;max-width:14em;font-size:15.5px}
+.adm-meta{font-size:12px;color:var(--muted);margin:2px 6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.adm-badge.adm{color:#fff;background:#1b1f2a;border-color:#1b1f2a}
+.adm-allok{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.adm-perm{margin-top:10px;border-top:1px dashed var(--line-2);padding-top:8px}
+.adm-perm summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2,var(--ink));list-style:none}
+.adm-perm summary::-webkit-details-marker{display:none}.adm-perm summary::before{content:'▸ ';color:var(--muted)}.adm-perm[open] summary::before{content:'▾ '}
+.adm-perm summary b{color:var(--accent-ink,var(--accent))}
+@media(max-width:560px){.adm-sum{grid-template-columns:repeat(2,1fr)}.adm-card .adm-head{flex-wrap:wrap}.adm-badges{justify-content:flex-start}}
+
 </style>
 </head>
 <body>
@@ -2612,7 +2645,7 @@ html[data-theme="dark"] .rfbtn{background:#1c1f2c;border-color:#333848;color:#e6
     <div class="titlegrp">
       <img class="logo" width="137" height="64" src="data:image/png;base64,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" alt="AbleMarket">
       <span class="divider" aria-hidden="true"></span>
-      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.39</span></span></div>
+      <div class="titletxt"><h1 class="sr-only">able market</h1><span class="cap"><span class="cap-name">Maverick</span><span class="ver-pill">v4.40</span></span></div>
     </div>
     <div class="whoami">
       <div class="legacy-btns" style="display:none"><div class="row"><button class="btn icon-btn" id="btn-theme" title="테마: 자동" aria-label="테마 전환">🌓</button><button class="btn icon-btn" id="btn-refresh" title="새로고침" aria-label="새로고침">↻</button><button class="btn icon-btn" id="btn-pw" title="비밀번호 변경" aria-label="비밀번호 변경">🔑</button><span id="who-name"></span><span class="role" id="who-role"></span><button class="btn" id="btn-logout">로그아웃</button></div></div>
@@ -3230,22 +3263,30 @@ async function renderAdminUsers(){
   const pending = rows.filter(r=>!r.approved).length;
   setAdminBadge(pending);
   const fmtD = d=>{ try{ return new Date(d).toLocaleDateString('ko-KR',{year:'2-digit',month:'numeric',day:'numeric'}); }catch(e){ return ''; } };
-  v.innerHTML = `<div class="panel">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><h2 style="margin:0;font-size:17px">가입자 관리</h2><button class="btn" id="adm-back">← 돌아가기</button></div>
-    <div class="adm-note">가입한(또는 관리자가 만든) 계정은 <b>승인</b>해야 데이터를 볼 수 있습니다. 승인한 뒤 아래 체크로 볼 수 있는 화면을 정합니다. 체크를 바꾸면 바로 저장됩니다. (화면 단위 제한이고, 승인을 취소하면 모든 데이터가 차단됩니다)</div>
-    <div class="adm-list">${rows.map(r=>{
+  const nOk = rows.filter(r=>r.approved).length, nAdm = rows.filter(r=>r.role==='admin').length;
+  const TEAMS = ['영업관리팀','물류관리팀','전략영업팀','전략영업부'];
+  const card = r=>{
       const me = r.id===ME.id;
       const tabsOn = Array.isArray(r.tabs) ? r.tabs : ALL_TABS.map(t=>t[0]).filter(k=>k!=='order');
-      return `<div class="adm-row ${r.approved?'':'pending'}" data-id="${esc(r.id)}">
-        <div class="adm-head"><input class="adm-nameinp" data-act="name" value="${esc(r.name||'')}" placeholder="이름" aria-label="이름" maxlength="30"><span class="adm-id">${esc(r.login_id||'')}</span><span class="adm-id">${esc(fmtD(r.created_at))} 가입</span>
-          <span class="adm-badge ${r.approved?'ok':'wait'}">${r.approved?'승인됨':'승인 대기'}</span>${me?'<span class="adm-badge">나</span>':''}</div>
+      const ini = esc((r.name||r.login_id||'?').trim().charAt(0));
+      return `<div class="adm-row adm-card ${r.approved?'':'pending'}" data-id="${esc(r.id)}">
+        <div class="adm-head"><span class="adm-av ${r.role==='admin'?'adm':''}">${ini}</span>
+          <div class="adm-who"><input class="adm-nameinp" data-act="name" value="${esc(r.name||'')}" placeholder="이름" aria-label="이름" maxlength="30"><div class="adm-meta">${esc(r.login_id||'')}${r.login_id?' · ':''}${esc(fmtD(r.created_at))} 가입 · ${r.team?esc(r.team):'팀 미지정'}</div></div>
+          <span class="adm-badges"><span class="adm-badge ${r.approved?'ok':'wait'}">${r.approved?'승인됨':'승인 대기'}</span>${r.role==='admin'?'<span class="adm-badge adm">관리자</span>':''}${me?'<span class="adm-badge">나</span>':''}</span></div>
         <div class="adm-ctl">
-          ${me ? '' : `<button class="btn ${r.approved?'':'primary'}" data-act="approve">${r.approved?'승인 취소':'승인'}</button>`}
-          <select data-act="team" aria-label="소속 팀"><option value="">소속 팀 없음</option>${['영업관리팀','물류관리팀','전략영업팀','전략영업부'].map(t=>`<option value="${t}"${r.team===t?' selected':''}>${t==='전략영업부'?'전략영업부 (부장님 · 전체 열람)':t}</option>`).join('')}</select>
+          ${me ? '' : `<button class="btn ${r.approved?'':'primary'}" data-act="approve">${r.approved?'승인 취소':'✔ 승인하기'}</button>`}
+          <select data-act="team" aria-label="소속 팀"><option value="">소속 팀 없음</option>${TEAMS.map(t=>`<option value="${t}"${r.team===t?' selected':''}>${t==='전략영업부'?'전략영업부 (부장님 · 전체 열람)':t}</option>`).join('')}</select>
           ${me ? '' : `<select data-act="role" aria-label="역할"><option value="member"${r.role!=='admin'?' selected':''}>팀원</option><option value="admin"${r.role==='admin'?' selected':''}>관리자</option></select>`}
         </div>
-        ${(r.role==='admin') ? '<div class="adm-note" style="margin:8px 0 0">관리자는 모든 화면을 볼 수 있습니다.</div>' : `<div class="adm-tabs">${ALL_TABS.map(([k,l])=>`<label class="${tabsOn.includes(k)?'on':''}"><input type="checkbox" data-act="tab" value="${k}"${tabsOn.includes(k)?' checked':''}>${l}</label>`).join('')}</div>`}
-      </div>`; }).join('')}</div>
+        ${(r.role==='admin') ? '<div class="adm-allok">🔓 관리자는 모든 화면을 볼 수 있어요</div>' : `<details class="adm-perm"><summary>화면 권한 <b class="adm-pc">${tabsOn.length} / ${ALL_TABS.length}</b> 허용</summary><div class="adm-tabs">${ALL_TABS.map(([k,l])=>`<label class="${tabsOn.includes(k)?'on':''}"><input type="checkbox" data-act="tab" value="${k}"${tabsOn.includes(k)?' checked':''}>${l}</label>`).join('')}</div></details>`}
+      </div>`; };
+  const wait = rows.filter(r=>!r.approved), okRows = rows.filter(r=>r.approved);
+  v.innerHTML = `<div class="panel">
+    <div class="adm-top"><h2>가입자 관리</h2><button class="btn" id="adm-back">← 돌아가기</button></div>
+    <div class="adm-sum"><div class="adm-st"><b>${rows.length}</b><span>전체</span></div><div class="adm-st ok"><b>${nOk}</b><span>승인됨</span></div><div class="adm-st wait${pending?' on':''}"><b>${pending}</b><span>승인 대기</span></div><div class="adm-st"><b>${nAdm}</b><span>관리자</span></div></div>
+    <div class="adm-note">가입한 계정은 <b>승인</b>해야 데이터를 볼 수 있어요. 승인 후 소속 팀과 볼 수 있는 화면을 정해요. 바꾸면 바로 저장돼요.</div>
+    ${wait.length?`<div class="adm-grp">⏳ 승인 대기 <b>${wait.length}</b></div><div class="adm-list">${wait.map(card).join('')}</div>`:''}
+    <div class="adm-grp">👥 승인된 사용자 <b>${okRows.length}</b></div><div class="adm-list">${okRows.map(card).join('')}</div>
   </div>`;
   document.getElementById('adm-back').onclick = closeAdmin;
   v.querySelectorAll('.adm-row').forEach(row=>{
@@ -3273,7 +3314,7 @@ async function renderAdminUsers(){
     });
     row.querySelectorAll('[data-act="tab"]').forEach(cb=> cb.onchange = async ()=>{
       const on = [...row.querySelectorAll('[data-act="tab"]:checked')].map(x=>x.value);
-      cb.parentElement.classList.toggle('on', cb.checked);
+      cb.parentElement.classList.toggle('on', cb.checked); { const pc=row.querySelector('.adm-pc'); if(pc) pc.textContent = row.querySelectorAll('[data-act="tab"]:checked').length+' / '+ALL_TABS.length; }
       await save({tabs: on}, '화면 권한을 저장했습니다');
     });
   });
@@ -3414,11 +3455,11 @@ function upParseOrders(rows, fname){
 /* --- 화면 --- */
 function upRender(body){
   body.innerHTML = `<div class="panel" id="up-panel">
-    <div class="panel-h"><h2 style="margin:0;font-size:17px">판매현황 · 주문서현황 업로드</h2><span class="note">관리자만 · 이카운트 엑셀 그대로</span></div>
-    <div class="adm-note" style="margin:0 0 12px">이카운트에서 뽑은 <b>판매현황</b>·<b>주문서현황</b> 엑셀을 고르면 알아서 구분합니다. 두 종류를 한꺼번에 골라도 됩니다. 서울판매시설(2020년 자료는 영업관리과) 판매만 넣고 다른 부서(카페사업단 등)는 자동으로 제외합니다. 같은 기간에 이미 들어 있던 데이터는 지우고 새로 입력합니다.</div>
-    <div id="up-now" class="small muted" style="margin-bottom:12px">지금 들어있는 데이터 불러오는 중…</div>
-    <label class="btn primary" id="up-pick" style="display:inline-block;cursor:pointer">📂 엑셀 파일 선택<input type="file" id="up-file" accept=".xlsx" multiple style="display:none"></label>
-    <span class="small muted" id="up-pickmsg" style="margin-left:8px"></span>
+    <div class="panel-h"><h2 style="margin:0;font-size:17px">판매현황 · 주문서현황 업로드</h2><span class="note">관리자만</span></div>
+    ${ufDrop({id:'up-file',icon:'📊',title:'이카운트 엑셀을 여기로 끌어다 놓거나 눌러서 선택',sub:'판매현황 · 주문서현황 (.xlsx) — 같이 올려도 알아서 구분해요',accept:'.xlsx',multiple:true})}
+    <span class="small muted" id="up-pickmsg"></span>
+    <div class="uf-note">서울판매시설 판매만 넣고 다른 부서(카페사업단 등)는 자동으로 빼요. 같은 기간에 이미 있던 데이터는 지우고 새로 입력해요.</div>
+    <div id="up-now" class="uf-note" style="margin:10px 0 0">지금 들어있는 데이터 불러오는 중…</div>
     <div id="up-files" class="tbl-wrap" style="margin-top:12px"></div>
     <div id="up-sum" class="small" style="margin-top:8px"></div>
     <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn primary" id="up-run" type="button" disabled>DB에 넣기</button><span id="up-runmsg" class="small muted"></span></div>
@@ -9269,6 +9310,25 @@ function woMeta(o){
   return [cr?`등록 ${cr}`:'', up?`최종 수정 ${up}`:''].filter(Boolean).join('  /  ');
 }
 
+// ===== v4.40 업로드 상자 (공통) =====
+// 엑셀 파일을 끌어다 놓거나 눌러서 고르는 점선 상자. 앱 어디서든 같은 모양으로 써요.
+//  ufDrop({id, icon, title, sub, accept, multiple, compact}) → HTML (안의 <input type=file id=...>는 기존 코드가 그대로 읽어요)
+function ufDrop(o){
+  const acc = o.accept||'.xlsx,.csv', id = o.id?` id="${o.id}"`:'';
+  return `<label class="uf-drop${o.compact?' compact':''}" data-uf="1"><input type="file"${id} accept="${acc}"${o.multiple?' multiple':''} hidden>
+    <span class="uf-ic">${o.icon||'📄'}</span><b class="uf-t">${o.title||'파일을 끌어다 놓거나 눌러서 선택'}</b>${o.sub?`<span class="uf-s">${o.sub}</span>`:''}</label>`;
+}
+(function(){
+  const pick = e => e.target.closest && e.target.closest('.uf-drop');
+  document.addEventListener('dragover', e=>{ const z=pick(e); if(!z) return; e.preventDefault(); z.classList.add('over'); });
+  document.addEventListener('dragleave', e=>{ const z=pick(e); if(z && !z.contains(e.relatedTarget)) z.classList.remove('over'); });
+  document.addEventListener('drop', e=>{
+    const z=pick(e); if(!z) return; e.preventDefault(); z.classList.remove('over');
+    const inp=z.querySelector('input[type=file]'), fl=e.dataTransfer&&e.dataTransfer.files; if(!inp||!fl||!fl.length) return;
+    try{ const dt=new DataTransfer(); [...fl].slice(0, inp.multiple?50:1).forEach(f=>dt.items.add(f)); inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true})); }catch(err){ toast('이 브라우저는 끌어다 놓기를 지원하지 않아요. 눌러서 골라 주세요'); }
+  });
+})();
+
 // ---------- 문서 세트: 견적서 · 주문서 · 거래명세서 ----------
 const WO_Q_ROWS = 20, WO_O_ROWS = 14;
 function woSupplier(){
@@ -10543,9 +10603,8 @@ async function woRenderPay(force){
     <div><div class="k">입금 확인 대상</div><div class="v ${pend.length?'':'good'}">${pend.filter(p=>!p.cancel).length}건</div><div class="small muted">${woWon(pendSum)}원</div></div>
     <div><div class="k">30일 초과 미수금</div><div class="v ${old.length?'bad':'good'}">${old.length}건</div><div class="small muted">${woWon(old.reduce((s,o)=>s+woBal(o),0))}원</div></div></div>
   <div class="wo-card"><h2>1. 입금 내역 등록 <small>은행·카드사 사이트에서 내려받은 엑셀(.xlsx) 또는 CSV</small></h2>
-    <div class="wo-g"><label class="wo-drop"><input type="file" id="wpBank" accept=".xlsx,.csv,.txt,.tsv" style="display:none">🏦 통장 거래내역 등록<br><span class="small muted" style="font-weight:600">입금·출금 내역 엑셀</span></label>
-      <label class="wo-drop"><input type="file" id="wpCard" accept=".xlsx,.csv,.txt,.tsv" style="display:none">💳 카드 승인내역 등록<br><span class="small muted" style="font-weight:600">가맹점 매출·승인 내역 엑셀</span></label></div>
-    <div class="wo-hint" style="margin-top:10px">등록하면 <b>이미 등록된 거래는 제외</b>하고(같은 파일을 다시 등록해도 중복되지 않아요), 입금자명과 금액으로 주문을 자동 조회해 입금 확인해요. <b>금액과 기관명이 모두 일치하고 후보가 하나일 때만 자동 확정</b>하고, 불분명하면 아래에서 담당자가 확인해요. 카드번호는 저장하지 않고 끝 4자리만 남겨요.</div></div>
+    <div class="wo-g">${ufDrop({id:'wpBank',icon:'🏦',title:'통장 거래내역 엑셀을 끌어다 놓거나 눌러서 선택',sub:'은행에서 받은 입금·출금 내역 (.xlsx · .csv)'})}${ufDrop({id:'wpCard',icon:'💳',title:'카드 승인내역 엑셀을 끌어다 놓거나 눌러서 선택',sub:'카드사 가맹점 매출·승인 내역 (.xlsx · .csv)'})}</div>
+    <div class="uf-note">같은 파일을 다시 올려도 중복되지 않아요. 금액·입금자가 딱 맞는 주문은 자동으로 입금 확인하고, 애매한 건 아래에서 직접 확인해요. 카드번호는 끝 4자리만 저장해요.</div></div>
   <div class="wo-card"><h2>2. 입금 확인 대상 <small>${pend.length?pend.length+'건':'모두 확인 완료'}</small></h2>
     ${pend.length?`<div id="wpPend">${pend.slice(0,30).map(woTxCard).join('')}${pend.length>30?`<div class="small muted">앞 30건만 보여요 (전체 ${pend.length}건)</div>`:''}</div>`:'<div class="wo-hint">등록된 입금은 전부 주문과 확인 처리됐어요. 새 내역을 등록하면 여기에 나타나요.</div>'}</div>
   <div class="wo-card"><h2>3. 미수금 <small>납품 또는 청구까지 했는데 아직 입금이 없는 주문</small></h2>
@@ -10738,7 +10797,7 @@ function woDrawTxn(){
   <div class="wo-card"><div class="wo-row" style="justify-content:space-between;gap:10px">
     <div><div class="wo-h1">${bank?'🏦 통장 입출금 내역':'💳 카드 승인 내역'}</div><div class="wo-sub">${rf>'0001'?esc(rf.slice(0,10))+' ~ '+esc(rt>'9999'?'':(rt.replace('-31','').length===7?rt:rt)):'전체 기간'} · 등록된 거래 ${woWon(all.length)}건</div></div>
     <div class="wo-row"><div class="seg" id="wtKind"><button type="button" data-k="bank" aria-pressed="${bank}">🏦 통장</button><button type="button" data-k="card" aria-pressed="${!bank}">💳 카드</button></div>
-      <label class="wo-btn p" style="cursor:pointer">${bank?'🏦 통장 거래내역 등록':'💳 카드 승인내역 등록'}<input type="file" id="wtFile" accept=".xlsx,.csv,.txt,.tsv" style="display:none"></label>
+      ${ufDrop({id:'wtFile',compact:true,icon:bank?'🏦':'💳',title:bank?'통장 거래내역 엑셀 끌어다 놓기 · 눌러서 선택':'카드 승인내역 엑셀 끌어다 놓기 · 눌러서 선택',accept:'.xlsx,.csv,.txt,.tsv'})}
       <button class="wo-btn" type="button" id="wtXls">📥 엑셀 다운로드</button></div></div></div>
   <div class="wo-kv wo-kv4">
     <div><div class="k">${bank?'입금 합계':'승인 합계'}</div><div class="v">${woWon(sumIn)}원</div><div class="small muted">${inRange.filter(r=>r.dir==='in').length}건</div></div>
@@ -10839,7 +10898,7 @@ async function woRenderInvoice(force){
       <div class="wo-row" style="margin-top:10px"><button class="wo-btn" type="button" id="viXls">📤 홈택스 일괄발급용 엑셀 (예시 양식)</button><span class="small muted">예시 양식이에요. 공급자·공급받는자·품목(최대 4개)·금액이 홈택스 일괄발급 구성대로 들어가요. 실제 홈택스 양식 파일을 받으면 열 이름과 순서를 그대로 맞출 수 있어요.</span></div>`
       : '<div class="wo-hint">아직 계산서가 없어요.</div>'}</div>
   <div class="wo-card"><h2>3. 홈택스 발행내역 등록 <small>홈택스 → 전자(세금)계산서 목록조회 → 엑셀 내려받기</small></h2>
-    <label class="wo-drop"><input type="file" id="viHt" accept=".xlsx,.csv" style="display:none">📥 홈택스 목록 엑셀 등록</label>
+    ${ufDrop({id:'viHt',icon:'📥',title:'홈택스 세금계산서 목록 엑셀을 끌어다 놓거나 눌러서 선택',sub:'발행 내역을 불러와 계산서 상태를 맞춰요 (.xlsx · .csv)'})}
     <div class="wo-hint" style="margin-top:10px">등록하면 승인번호를 <b>발행대기 계산서와 자동 대조하고</b>(거래처의 사업자번호 또는 이름 + 금액), 맞는 게 없으면 새 기록으로 남겨요. 같은 승인번호는 한 번만 들어가요.</div></div>`;
   const upd=()=>{ const s=document.getElementById('viSel'); if(s) s.textContent=`선택 ${V.sel.size}건`; };
   body.onchange=e=>{
